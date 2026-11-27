@@ -1,5 +1,5 @@
 /* 아침 순환운동 타이머 · 오프라인 캐시 */
-const VERSION = 'lymph-timer-v1';
+const VERSION = 'lymph-timer-v2';
 const CORE = [
   './',
   './index.html',

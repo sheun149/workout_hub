@@ -43,12 +43,21 @@ lymph-timer-web/
 | 화면 유지 | `navigator.wakeLock` 지원 시 운동 중 화면 꺼짐 방지(일시정지·완료 시 해제) |
 | PWA | 홈 화면 추가, 오프라인 실행(서비스 워커가 앱·이미지 캐시) |
 
-### 음악 · 효과음 (Web Audio API, 외부 파일 0개)
+### 음악 · 효과음 (외부 오디오 파일 0개)
 - 124 BPM 4/4 업비트 루프: 킥·스네어·하이햇·펑키 베이스·밝은 신스 아르페지오·코드 스탭.
-  `C – G – Am – F` 진행을 4마디 단위로 스케줄러(25ms lookahead)가 실시간 합성합니다.
-- 시작 버튼 탭과 동시에 `AudioContext` 를 `resume()` 해 iOS Safari 자동재생 정책을 통과합니다.
+  `C – G – Am – F` 진행 **8마디(15.48초)** 를 순수 자바스크립트 신스로 계산해
+  **16-bit PCM WAV(모노 44.1kHz, 약 1.37MB)** 로 즉석 생성하고 Blob URL 로 `<audio loop>` 에 물립니다.
+- **왜 WAV + `<audio>` 인가**: iOS Safari 는 `AudioContext`(Web Audio) 단독 출력을 측면 **무음 스위치**가
+  켜져 있을 때 완전히 막습니다. `<audio>` 요소 재생은 미디어 채널로 나가 무음 스위치를 타지 않습니다.
+  (iOS 16.4+ 에서는 `navigator.audioSession.type = 'playback'` 도 함께 설정)
+- `시작` 탭 핸들러 안에서 동기적으로 `audio.play()` 를 호출해 자동재생 정책을 통과하고,
+  화면 복귀·재생 중단 시 스스로 복구하는 워치독이 있습니다.
+- 볼륨: `HTMLMediaElement.volume` 이 먹는 브라우저는 슬라이더를 그대로 연결하고,
+  iOS 처럼 `volume` 이 읽기 전용인 곳은 **볼륨을 WAV 진폭에 구워** 다시 만듭니다(재생 위치 유지).
 - 음악 ON/OFF(헤더 ♪ · 하단 스피커)와 볼륨 슬라이더, 설정은 저장됩니다.
-- 효과음: 동작 전환 딩동 차임, 마지막 3초 비프, 완주 팡파르. (음악을 꺼도 효과음은 유지)
+- 효과음: 동작 전환 딩동 차임, 마지막 3초 비프, 완주 팡파르 — 제스처에서 깨운 `AudioContext` 로 재생.
+  (음악을 꺼도 효과음은 유지)
+- 서비스 워커 캐시 버전(`lymph-timer-v2`)을 올려 새 버전이 바로 반영됩니다.
 
 ### 디자인
 - 화이트·민트·블루 기반의 밝은 피트니스 톤, 390×844 한 화면에 일러스트·타이머·컨트롤이 모두 들어갑니다.
@@ -76,12 +85,14 @@ lymph-timer-web/
 export LD_LIBRARY_PATH=/workspace/.sysroot/usr/lib/x86_64-linux-gnu
 export TMPDIR=/workspace/.tmp
 export FONTCONFIG_FILE=/workspace/.config/fontconfig/fonts.conf
-python3 tools/verify.py     # 결과: 54/54 통과
+python3 tools/verify.py     # 결과: 63/63 통과
 ```
 
 - 가로 넘침 0px · 세로 스크롤 없음(390×844, 360×640, 390×740, 430×932)
 - 시작 → 카운트다운 → 일시정지 → 재개, 이전/다음/리셋, 모드 전환
-- 음악 토글·볼륨, AudioContext running, 신스 마디 스케줄링, 효과음 실행 횟수
+- 음악 토글·볼륨, AudioContext running, 효과음 실행 횟수
+- `<audio loop>` · Blob WAV 디코드(15.48초 · RIFF/WAVE · peak/RMS), 실제 재생(paused=false · currentTime>0)
+- iOS 대응 경로(?volmode=baked): 볼륨이 WAV 진폭에 반영되고 재생이 유지되는지
 - 7동작 자동 전환과 완주, 완료 화면, localStorage 기록·연속 일수
 - 인터벌 휴식 화면, 3·2·1 카운트다운 표시
 - `file://` 실행 시 이미지 표시, manifest·아이콘·서비스 워커 등록
@@ -93,6 +104,7 @@ python3 tools/verify.py     # 결과: 54/54 통과
 
 - `?sec=3` → 동작 시간을 3초로
 - `?restsec=1` → 휴식 시간을 1초로
+- `?volmode=baked` → iOS 처럼 `audio.volume` 이 읽기 전용인 환경을 흉내 (볼륨을 WAV에 굽는 경로)
 - `window.__lymph.state / .audio / .record` → 현재 상태 읽기 전용 노출
 
 ## 참고
