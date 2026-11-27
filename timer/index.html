@@ -876,11 +876,20 @@ img{display:block;max-width:100%}
     A.noise = buf;
     return ctx;
   }
+  let unlocked = false;
   function resumeAudio(){
     setSession();
     const ctx = initAudio();
     if (!ctx) return null;
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (!unlocked){                      // iOS: 제스처 안에서 무음 버퍼를 한 번 재생해 오디오를 완전히 연다
+      unlocked = true;
+      try {
+        const b = ctx.createBuffer(1, 1, ctx.sampleRate);
+        const s = ctx.createBufferSource();
+        s.buffer = b; s.connect(ctx.destination); s.start(0);
+      } catch (e) {}
+    }
     return ctx;
   }
   function env(g, t, peak, attack, decay){
