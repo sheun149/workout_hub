@@ -738,7 +738,7 @@ const CH = (function(){
     const e = 0.5 - 0.5*Math.cos(TAU * t);
     const hip = { x: CX, y: HIP0 - 9*e };
     const hy = lerp(hip.y + 8, 46, e);
-    const hx = lerp(18, 27, e);
+    const hx = lerp(18, 33, e);
     return build({
       hip, lean: 0, headDY: -1.2*e,
       feet:[{x:CX-15,y:ANKLE-8*e,ang:-18*e},{x:CX+15,y:ANKLE-8*e,ang:18*e}],
