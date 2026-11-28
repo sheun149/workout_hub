@@ -1,12 +1,26 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v4 · 실제 MP3 음원 + SVG 캐릭터) */
-const VERSION = 'lymph-timer-v4';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v5 · 3D 클레이 애니메이션 WebP + 실제 MP3) */
+const VERSION = 'lymph-timer-v5';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './icon-maskable-512.png'
+  './icon-maskable-512.png',
+  './anim/step-01.webp',
+  './anim/step-02.webp',
+  './anim/step-03.webp',
+  './anim/step-04.webp',
+  './anim/step-05.webp',
+  './anim/step-06.webp',
+  './anim/step-07.webp',
+  './anim/step-01.png',
+  './anim/step-02.png',
+  './anim/step-03.png',
+  './anim/step-04.png',
+  './anim/step-05.png',
+  './anim/step-06.png',
+  './anim/step-07.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -42,12 +56,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* 음원(mp3)은 한 번 재생된 뒤 오프라인에서도 나오도록 런타임 캐시 */
   e.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res.ok && /\.(mp3|png|webp|json)$/.test(url.pathname)) {
+        if (res.ok && /\.(mp3|png|webp|json|html)$/.test(url.pathname)) {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));
         }

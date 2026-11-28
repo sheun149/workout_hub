@@ -115,7 +115,7 @@ img{display:block;max-width:100%}
 .timeline li{flex:1;min-width:0}
 .tl-btn{position:relative;display:block;width:100%;aspect-ratio:.84;border-radius:11px;overflow:hidden;background:var(--warm);box-shadow:inset 0 0 0 1px rgba(11,33,28,.06);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
 .tl-btn .tl-fig{position:absolute;inset:0;display:block;filter:grayscale(.62) saturate(.55);opacity:.68;transition:opacity .3s,filter .3s}
-.tl-btn .tl-fig svg{width:100%;height:100%;display:block}
+.tl-btn .tl-fig svg,.tl-btn .tl-fig img{width:100%;height:100%;object-fit:cover;display:block;border-radius:9px}
 .tl-btn .n{position:absolute;top:3px;left:4px;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
 .timeline li.is-now .tl-btn{box-shadow:0 0 0 2px var(--mint),0 8px 16px rgba(20,211,163,.28);transform:translateY(-2px)}
 .timeline li.is-now .tl-btn .tl-fig{filter:none;opacity:1}
@@ -136,8 +136,25 @@ img{display:block;max-width:100%}
   box-shadow:0 1px 2px rgba(11,33,28,.04),0 10px 30px rgba(11,33,28,.07);
   transform:translateZ(0);
 }
-.figure svg.stage{width:100%;height:100%;display:block;transition:opacity .34s var(--ease)}
-.figure.is-rest svg.stage{opacity:.5;filter:saturate(.35)}
+.figure svg.stage{display:none}
+.figure .p-img,.figure .a-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s var(--ease)}
+.figure .a-img{opacity:0}
+.figure .a-img.is-on{opacity:1}
+.figure.is-rest .p-img,.figure.is-rest .a-img{opacity:.55;filter:saturate(.4)}
+.figure.is-rest .a-img{opacity:0}
+/* 동작 설명 */
+.copy{position:relative}
+.copy .guide{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin-top:4px;font-weight:500;letter-spacing:-.01em}
+.copy .more{margin-top:6px;font-size:11px;font-weight:800;color:var(--ink-3);display:inline-flex;align-items:center;gap:4px;padding:3px 0}
+.copy .more i{font-style:normal;transition:transform .2s var(--ease);font-size:9px}
+.copy .more[aria-expanded="true"] i{transform:rotate(180deg)}
+.copy .bullets{list-style:none;margin:6px 0 0;padding:9px 11px;border-radius:14px;background:#F6F4F0;display:grid;gap:5px;max-height:150px;overflow:auto;-webkit-overflow-scrolling:touch}
+.copy .bullets li{font-size:11px;line-height:1.48;color:var(--ink-2);display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:start}
+.copy .bullets li b{color:var(--ink);font-size:10px;font-weight:800;letter-spacing:-.01em;line-height:1.9}
+.app.is-desc{height:auto;min-height:100dvh}
+.app.is-desc .main{justify-content:flex-start;padding-bottom:6px}
+.app.is-desc .copy .bullets{max-height:none}
+.copy .bullets[hidden]{display:none}
 .figure::after{
   content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), inset 0 -60px 60px -40px rgba(11,33,28,.08);
@@ -303,7 +320,7 @@ img{display:block;max-width:100%}
 .sheet-row+.sheet-row{border-top:1px solid var(--line)}
 .sheet-row.is-now{background:rgba(20,211,163,.08)}
 .sheet-row .r-thumb{width:44px;height:54px;border-radius:10px;background:var(--warm);flex:none;overflow:hidden;display:grid;place-items:center}
-.sheet-row .r-thumb svg{width:42px;height:52px;display:block}
+.sheet-row .r-thumb svg,.sheet-row .r-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .sheet-row .r-txt{flex:1;min-width:0}
 .sheet-row .r-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-row .r-txt span{display:block;font-size:11px;color:var(--ink-3);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -475,6 +492,8 @@ img{display:block;max-width:100%}
 
         <line id="c-club" x1="120" y1="180" x2="150" y2="200" stroke="#7C8F8A" stroke-width="3" stroke-linecap="round" opacity="0"/>
       </svg>
+      <img class="p-img" id="posterImg" alt="" aria-hidden="true">
+      <img class="a-img" id="animImg" alt="">
       <span class="counter" id="counter">1 / 7</span>
       <span class="rest-tag" id="restTag">휴식 중</span>
     </figure>
@@ -507,8 +526,10 @@ img{display:block;max-width:100%}
   </section>
 
   <div class="copy">
-    <h2 id="stepName">제자리 바운스 <span class="tag" id="repsTag">60~80회</span></h2>
-    <p id="stepCue">발뒤꿈치를 살짝 들고 줄넘기하듯 가볍게 통통 튀기</p>
+    <h2 id="stepName">Lymphatic Hop <span class="tag" id="repsTag">60~80회</span></h2>
+    <p class="guide" id="stepCue">무릎을 살짝 풀면서 발뒤꿈치만 1~2cm 들었다 톡 내려놓아요. 1초에 두 번, 점프가 아닌 가벼운 통통 튀기.</p>
+    <button class="more" id="moreBtn" aria-expanded="false" aria-controls="stepBullets">동작 자세히 <i>&#9662;</i></button>
+    <ul class="bullets" id="stepBullets" hidden></ul>
   </div>
   </div>
 
@@ -975,13 +996,54 @@ function mmssOf(sec){
 
   /* ---------------- data ---------------- */
   const STEPS = [
-    { key:'bounce', name:'제자리 바운스',     reps:'60~80회',   cue:'발뒤꿈치를 살짝 들고 줄넘기하듯 가볍게 통통 튀기', bg:'#FDFBF7', shot:0.13, cyc:0.78 },
-    { key:'reach',  name:'까치발 팔 뻗기',    reps:'12~15회',   cue:'무릎 살짝 굽혔다 숨 내쉬며 까치발 들고 팔 쭉 뻗기', bg:'#FBF4EE', shot:0.5, cyc:5.4 },
-    { key:'swing',  name:'암 스윙',           reps:'20~25회',   cue:'뒤꿈치 살짝 든 채 양팔을 위아래로 크게 흔들기', bg:'#FCF8F5', shot:0.25, cyc:1.6 },
-    { key:'twist',  name:'상체 비틀기',       reps:'15~20세트', cue:'골반은 정면 고정, 어깨 힘 빼고 상체만 좌우로 돌리기', bg:'#FCF8F4', shot:0.25, cyc:4.2 },
-    { key:'golf',   name:'골프 스윙',         reps:'12~15세트', cue:'시선 정면, 발끝과 몸통을 함께 크게 대각선 회전', bg:'#FCF7F5', shot:0.6, cyc:5.6 },
-    { key:'squat',  name:'와이드 스쿼트 호흡', reps:'12~15회',   cue:'무릎 바깥으로 벌려 앉았다 일어나며 팔 크게 벌리기', bg:'#FAF7F4', shot:0.5, cyc:4.8 },
-    { key:'sway',   name:'골반 흔들기',       reps:'40~50회',   cue:'발목 힘 빼고 리듬 타듯 골반을 좌우로 가볍게 흔들기', bg:'#FBF7F4', shot:0.25, cyc:1.2 }
+    { key:'bounce', name:'Lymphatic Hop', ko:'제자리 바운스', reps:'60~80회', bg:'#FDFBF7',
+      guide:'무릎을 살짝 풀면서 발뒤꿈치만 1~2cm 들었다 톡 내려놓아요. 1초에 두 번, 점프가 아닌 가벼운 통통 튀기. 팔은 몸 옆에 두고 손가락 힘을 완전히 뺀 채 손목을 탈탈 털어 주세요.',
+      details:[['발','골반 너비로 서서 발볼은 바닥에 붙이고 뒤꿈치만 들기. 양발이 공중에 떠서는 안 돼요.'],
+               ['무릎','내려올 때 5~10도만 살짝 굽혔다 펴기. 깊게 앉지 않습니다.'],
+               ['팔·손','팔은 몸에서 10~20cm 띄워 힘을 빼고, 손가락은 쫙 편 채 손목만 좌우로 탈탈. 바운스보다 조금 빠르게요.'],
+               ['시선·호흡','정면을 보고 턱은 수평. 코로 들이쉬고 입으로 내쉬며 리듬 유지.'],
+               ['주의','어깨를 으쓱 올리지 말고, 뒤꿈치를 소리 나게 찍지 않기.']] },
+    { key:'reach', name:'Side to Side Push', ko:'좌우 밀기', reps:'좌우 12~15회', bg:'#FBF4EE',
+      guide:'두 발을 어깨보다 넓게 벌리고 두 손을 아랫배 앞에 모아요. 한쪽 무릎을 굽히며 골반과 상체를 그쪽으로 밀고, 반대쪽 다리는 쭉 펴 주세요. 좌우로 천천히 번갈아.',
+      details:[['발','어깨너비 1.5배로 벌리고 발끝은 살짝 바깥. 미는 쪽 발바닥은 전체로 바닥을 누르고 반대쪽은 뒤꿈치가 살짝 들려도 괜찮아요.'],
+               ['상체','미는 쪽으로 10~15도만 기울이고 가슴은 열어 두기. 등이 굽지 않게.'],
+               ['손','손은 배 앞에서 모은 채 몸과 같이 이동. 미는 쪽으로 손끝이 밀리듯.'],
+               ['호흡','밀 때 숨 내쉬고 가운데로 돌아올 때 들이쉬기.'],
+               ['주의','무릎이 발끝보다 안쪽으로 들어가지 않게, 허리를 꺾지 않기.']] },
+    { key:'swing', name:'Arm Swing', ko:'한팔씩 위로 스윙', reps:'20~25회', bg:'#FCF8F5',
+      guide:'한쪽 팔을 머리 위로 크게 들어 올리고 반대쪽 팔은 옆에 내려 둬요. 좌우 번갈아 1초에 한 번씩. 팔이 올라갈 때 숨을 들이쉬고 내려올 때 내쉬세요.',
+      details:[['팔','손바닥은 펴고 손끝은 위로. 팔꿈치를 살짝 굽힌 채 머리 옆을 스치듯 올리기.'],
+               ['어깨','올라가는 쪽 어깨가 귀에 붙지 않게 낮게 유지.'],
+               ['몸통','올라가는 팔 쪽으로 5~10도만 살짝 돌리기. 골반은 정면.'],
+               ['호흡','팔 올리며 들이쉬기, 내리며 내쉬기.'],
+               ['주의','허리를 젖히지 말고 반동으로 휘두르지 않기.']] },
+    { key:'twist', name:'High Twist', ko:'상체 비틀기', reps:'좌우 15~20세트', bg:'#FCF8F4',
+      guide:'무릎은 부드럽게, 골반은 정면에 고정해요. 팔꿈치를 굽혀 손을 가슴 높이에 두고 허리에서 상체만 좌우로 돌려 주세요. 시선은 가슴을 따라가되 턱은 수평.',
+      details:[['하체','발은 골반 너비, 무릎 살짝 굽힘. 골반과 발은 정면 고정(뒤꿈치는 살짝 돌아가도 됨).'],
+               ['상체','갈비뼈부터 회전, 한쪽 어깨는 뒤로 다른 쪽은 앞으로. 30~40도면 충분해요.'],
+               ['팔','손은 가슴 앞에 두고 돌 때 자연스럽게 벌어지기. 팔로 반동을 주지 않기.'],
+               ['호흡','돌 때 내쉬고 돌아올 때 들이쉬기.'],
+               ['주의','허리만 홱 돌리지 말고 목과 어깨 힘은 빼기.']] },
+    { key:'golf', name:'Golf Swing', ko:'골프 스윙', reps:'좌우 12~15세트', bg:'#FCF7F5',
+      guide:'두 손을 배 앞에서 모으고 클럽을 쥔 것처럼 두 팔로 크게 대각선을 그려요. 한쪽 골반 아래에서 반대쪽 어깨 위까지 올라갔다가 다시 내려옵니다. 상체 회전과 체중 이동을 함께.',
+      details:[['손','두 손을 붙여 모으고 팔은 살짝 굽힌 채 함께 움직이기.'],
+               ['궤적','한쪽 골반 아래에서 반대쪽 어깨 위까지 대각선. 팔이 올라가면 몸통이 같이 돌고 반대쪽 뒤꿈치가 들려요.'],
+               ['시선','정면 고정, 턱 들지 않기.'],
+               ['호흡','팔이 올라갈 때 들이쉬고 내려올 때 내쉬기.'],
+               ['주의','목을 젖히지 말고 허리 대신 갈비뼈를 회전.']] },
+    { key:'squat', name:'Good Morning Squat', ko:'굿모닝 스쿼트', reps:'12~15회', bg:'#FAF7F4',
+      guide:'발을 넓게 벌리고 앉았다 일어나요(스쿼트). 이어서 엉덩이를 뒤로 빼며 상체를 숙였다 일어나요(굿모닝). 앉을 때 들이쉬고 숙일 때 내쉰다 생각하세요.',
+      details:[['스쿼트','발은 어깨보다 넓게, 무릎은 발끝 방향으로 벌려 엉덩이를 뒤로. 허벅지가 바닥과 거의 평행까지.'],
+               ['굿모닝','무릎은 살짝 굽힌 채 엉덩이를 뒤로 빼고 등을 길게 편 채 상체를 45~70도 숙이기. 손은 허리 뒤로.'],
+               ['호흡','내려갈 때 내쉬고 올라올 때 들이쉬기.'],
+               ['주의','등을 굽히지 말고 무릎이 안쪽으로 모이지 않게.']] },
+    { key:'sway', name:'Body Wave', ko:'바디 웨이브', reps:'12~15회', bg:'#FBF7F4',
+      guide:'무릎을 살짝 굽히며 골반을 가볍게 감고, 허리-가슴 순서로 상체를 아래로 말아요. 이어서 팔을 옆에서 위로 쓸어 올리며 척추를 한 칸씩 세워요. 물결처럼 천천히.',
+      details:[['내려갈 때','숨 내쉬며 골반을 살짝 말고 척추를 순서대로 아래로. 팔은 다리 옆으로 내려뜨리기.'],
+               ['올라올 때','숨 들이쉬며 꼬리뼈→허리→가슴→머리 순으로 세우고 팔은 옆에서 위로 크게.'],
+               ['무릎','내려갈 때 살짝 굽히고 올라올 때 펴기.'],
+               ['시선','내려갈 땐 바닥, 올라올 땐 정면.'],
+               ['주의','허리를 꺾어 젖히지 말고, 어지러우면 속도를 줄이기.']] }
   ];
   const N = STEPS.length;
 
@@ -1033,7 +1095,8 @@ function mmssOf(sec){
     closeDone:$('closeDone'), restTag:$('restTag'), nowBtn:$('nowBtn'), nowName:$('nowName'),
     nowMeta:$('nowMeta'), trackPrev:$('trackPrev'), trackNext:$('trackNext'),
     musicWrap:$('musicWrap'), musicList:$('musicList'), musicScrim:$('musicScrim'),
-    musicClose:$('musicClose'), sfxBtn:$('sfxBtn')
+    musicClose:$('musicClose'), sfxBtn:$('sfxBtn'),
+    posterImg:$('posterImg'), animImg:$('animImg'), moreBtn:$('moreBtn'), stepBullets:$('stepBullets')
   };
 
   /* ---------------- time helpers ---------------- */
@@ -1288,7 +1351,7 @@ function mmssOf(sec){
     const P = CH.pose(st ? st.key : 'idle', ph, { blink: AN.blinkT > 4.53 });
     P.phase = ph;
     AN.pose = P;
-    CH.draw(P);
+    /* 캐릭터는 anim/step-0N.webp 애니메이션으로 표시 (SVG는 숨김) */
   }
 
   /* ---------------- render ---------------- */
@@ -1300,7 +1363,7 @@ function mmssOf(sec){
   function buildTimeline(){
     el.timeline.innerHTML = STEPS.map((s, k) =>
       '<li><button class="tl-btn" data-i="' + k + '" aria-label="' + (k+1) + '. ' + s.name + '">' +
-      '<span class="tl-fig">' + CH.mini(s.key, s.shot) + '</span>' +
+      '<span class="tl-fig"><img src="anim/step-' + String(k+1).padStart(2,'0') + '.png" alt=""></span>' +
       '<span class="n">' + (k+1) + '</span>' + TICK + '</button></li>'
     ).join('');
   }
@@ -1327,12 +1390,35 @@ function mmssOf(sec){
     el.ringBar.style.strokeDashoffset = (C*clamp(prog, 0, 1)).toFixed(2);
   }
 
+  let descIdx = -1, figIdx = -1;
+  function paintDesc(idx){
+    if (descIdx === idx) return;
+    descIdx = idx;
+    const st = STEPS[idx];
+    el.stepBullets.innerHTML = (st.details || []).map((d) =>
+      '<li><b>' + d[0] + '</b><span>' + d[1] + '</span></li>').join('');
+    el.stepBullets.hidden = el.moreBtn.getAttribute('aria-expanded') !== 'true';
+  }
+  function paintFigures(idx, rest){
+    const base = 'anim/step-' + String(idx + 1).padStart(2, '0');
+    if (el.posterImg.dataset.base !== base){
+      el.posterImg.src = base + '.png';
+      el.posterImg.dataset.base = base;
+    }
+    const live = S.running && !rest;
+    if (live && el.animImg.dataset.base !== base){
+      el.animImg.src = base + '.webp';
+      el.animImg.dataset.base = base;
+      el.animImg.alt = STEPS[idx].name + ' 동작 애니메이션';
+    }
+    el.animImg.classList.toggle('is-on', live);
+  }
+
   let painted = -1;
   function paintStep(idx){
     const st = STEPS[idx];
     if (!st) return;
     if (el.bg) el.bg.setAttribute('fill', st.bg || '#FCF8F4');
-    if (el.stage) el.stage.setAttribute('aria-label', st.name + ' 동작 애니메이션');
     el.figure.style.background = st.bg || '#FCF8F4';
   }
 
@@ -1345,7 +1431,9 @@ function mmssOf(sec){
     el.counter.textContent = (idx+1) + ' / ' + N;
     el.stepName.firstChild.nodeValue = st.name + ' ';
     el.repsTag.textContent = st.reps;
-    el.stepCue.textContent = st.cue;
+    el.stepCue.textContent = st.guide;
+    paintDesc(idx);
+    paintFigures(idx, rest);
 
     el.figure.classList.toggle('is-rest', rest);
     el.ring.classList.toggle('is-rest', rest);
@@ -1623,8 +1711,8 @@ function mmssOf(sec){
       const dur = S.mode === 'interval' ? '45초 + 15초' : '60초';
       return '<li><button class="sheet-row' + (k === displayIndex() ? ' is-now' : '') + '" data-i="' + k + '">' +
         '<span class="r-no">' + (k+1) + '</span>' +
-        '<span class="r-thumb">' + CH.mini(s.key, s.shot) + '</span>' +
-        '<span class="r-txt"><b>' + s.name + '</b><span>' + s.cue + '</span></span>' +
+        '<span class="r-thumb"><img src="anim/step-' + String(k+1).padStart(2,'0') + '.png" alt=""></span>' +
+        '<span class="r-txt"><b>' + s.name + '</b><span>' + s.ko + ' · ' + s.reps + '</span></span>' +
         '<span class="r-time">' + s.reps + '<br>' + dur + '</span>' +
         '</button></li>';
     }).join('');
@@ -1732,6 +1820,13 @@ function mmssOf(sec){
     applyTrack(MUSIC.order[MUSIC.qi], true);
   });
 
+  el.moreBtn.addEventListener('click', () => {
+    const on = el.moreBtn.getAttribute('aria-expanded') === 'true';
+    el.moreBtn.setAttribute('aria-expanded', on ? 'false' : 'true');
+    el.stepBullets.hidden = on;
+    el.app.classList.toggle('is-desc', !on);
+    el.moreBtn.firstChild.nodeValue = on ? '동작 자세히 ' : '접기 ';
+  });
   el.preview.addEventListener('click', () => openSheet(el.sheetWrap));
   el.nextUp.addEventListener('click', () => openSheet(el.sheetWrap));
   el.sheetClose.addEventListener('click', () => closeSheet(el.sheetWrap));
