@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 */
-const VERSION = 'lymph-timer-v2';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v3 · 캐릭터는 SVG로 그려서 이미지 캐시 없음) */
+const VERSION = 'lymph-timer-v3';
 const CORE = [
   './',
   './index.html',
@@ -8,14 +8,10 @@ const CORE = [
   './icon-512.png',
   './icon-maskable-512.png'
 ];
-const IMAGES = [
-  '01-bounce', '02-tiptoe-reach', '03-arm-swing', '04-torso-twist',
-  '05-golf-swing', '06-wide-squat', '07-hip-sway'
-].flatMap((n) => [`./images/${n}.webp`, `./images/${n}.png`]);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((c) => c.addAll([...CORE, ...IMAGES])).then(() => self.skipWaiting())
+    caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())
   );
 });
 
@@ -50,7 +46,7 @@ self.addEventListener('fetch', (e) => {
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res.ok && (url.pathname.includes('/images/') || /\.(png|webp|json)$/.test(url.pathname))) {
+        if (res.ok && /\.(png|webp|json)$/.test(url.pathname)) {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));
         }
