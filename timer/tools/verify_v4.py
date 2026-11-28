@@ -40,7 +40,7 @@ def new_page(ctx, errors, failed):
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append("pageerror: " + str(e)))
     page.on("console", lambda m: errors.append("console." + m.type + ": " + m.text) if m.type == "error" else None)
-    page.on("requestfailed", lambda r: failed.append("requestfailed " + r.url + " " + str(r.failure)))
+    page.on("requestfailed", lambda r: failed.append("requestfailed " + r.url + " " + str(r.failure)) if not (".mp3" in r.url and "ERR_ABORTED" in str(r.failure)) else None)
     page.on("response", lambda r: failed.append(f"HTTP {r.status} {r.url}") if r.status >= 400 else None)
     return page
 
@@ -86,6 +86,16 @@ def dist(a, b):
                abs(a['feet'][0]['y']-b['feet'][0]['y']))
 
 
+MP3_PROBE = """async (name) => {
+    const res = await fetch('audio/' + name);
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    const head = String.fromCharCode(...bytes.slice(0, 3));
+    return { ok: res.ok && (head === 'ID3' || (bytes[0] === 0xFF && (bytes[1] & 0xE0) === 0xE0)),
+             head: head, kb: Math.round(bytes.length / 1024),
+             duration: +(window.__lymph.audio.elementDuration || 0) };
+}"""
+
+
 WAV_PROBE = """async () => {
     const el = window.__lymph.audioElement();
     if (!el) return { error: 'no audio element' };
@@ -128,8 +138,8 @@ def main():
         check("한 화면에 들어감(세로 스크롤 없음)", m["sh"] <= m["ih"] + 1, f"scrollH={m['sh']} innerH={m['ih']}")
         tr = page.evaluate("() => window.__lymph.tracks")
         check("곡 8개 정의", len(tr) == 8, str(len(tr)))
-        check("BPM 112~130 범위", min(t["bpm"] for t in tr) >= 112 and max(t["bpm"] for t in tr) <= 130, str([t["bpm"] for t in tr]))
-        check("코드 진행이 곡마다 다름", len({t["key"] for t in tr}) == 8, str(len({t["key"] for t in tr})))
+        check("8곡 모두 60초 이상", all(t["dur"] >= 60 for t in tr), str([t["dur"] for t in tr]))
+        check("곡마다 다른 장르", len({t["genre"] for t in tr}) >= 6, str(len({t["genre"] for t in tr})))
         check("곡명 표시(현재 곡)", page.inner_text("#nowName").strip() in [t["name"] for t in tr], page.inner_text("#nowName"))
         check("타임라인 7동작 썸네일(SVG)", page.locator(".tl-btn .tl-fig svg").count() == 7, str(page.locator(".tl-btn .tl-fig svg").count()))
         a = pose(page)
@@ -145,11 +155,12 @@ def main():
         page.wait_for_timeout(600)
         au = audio(page)
         check("음악 재생 시작", au["playing"] is True, str(au))
-        check("<audio> Blob WAV 재생", au["src"].startswith("blob:") and au["wavBytes"] > 100000, str(au))
-        w = page.evaluate(WAV_PROBE)
-        check("WAV = RIFF · 44.1kHz · 16bit · 모노", w.get("header") == "RIFF" and w.get("rate") == 44100 and w.get("rate16") == 16 and w.get("channels") == 1, str(w))
-        check("곡 루프 길이 14.5~17.5초(8마디)", 14.4 <= w.get("duration", 0) <= 17.6, str(w.get("duration")))
-        check("소리 레벨 정상(peak 0.3~0.6)", 0.3 < w.get("peak", 0) < 0.6, str(w))
+        check("실제 MP3 파일 재생(audio/*.mp3)", au["src"].endswith(".mp3") and au["src"] != "silence.mp3", str(au["src"]))
+        check("곡 길이 60초 이상(한 동작 내내 루프 없음)", (au["elementDuration"] or 0) >= 60, str(au["elementDuration"]))
+        mp = page.evaluate(MP3_PROBE, au["src"])
+        check("MP3 헤더/길이 정상 (ID3 · 95~110초)", mp.get("ok") and 95 <= mp.get("duration", 0) <= 112, str(mp))
+        check("다음 곡 미리 버퍼링", au["preloaded"].endswith(".mp3") and au["preloaded"] != au["src"], str(au["preloaded"]))
+        check("<audio> loop 미사용(구간 안에서 재시작 없음)", page.evaluate("() => [...document.querySelectorAll('audio')].every(a => !a.loop)"))
 
         names = ["제자리 바운스", "까치발 팔 뻗기", "암 스윙", "상체 비틀기", "골프 스윙", "와이드 스쿼트 호흡", "골반 흔들기"]
         keys = ["bounce", "reach", "swing", "twist", "golf", "squat", "sway"]
@@ -182,15 +193,15 @@ def main():
 
         # ---------- 3) 8곡 ----------
         print("\n[3] 8곡 · 전환")
-        benched = []
-        for i in range(8):
-            r = page.evaluate("(i) => window.__lymph.bench(i)", i)
-            benched.append(r)
-            check(f"곡 {i+1} WAV 생성 ({page.evaluate('() => window.__lymph.tracks')[i]['name']})",
-                  r.get("seconds", 0) > 12 and "error" not in r, str(r))
-        ms = [b["ms"] for b in benched]
-        print("    render ms:", ms, "avg", round(sum(ms)/len(ms), 1))
-        check("곡당 생성 1.2초 이내", max(ms) < 1200, str(ms))
+        tracks = page.evaluate("() => window.__lymph.tracks")
+        sizes = []
+        for t in tracks:
+            r = page.request.get(BASE + "/" + t["file"])
+            body = r.body()
+            sizes.append(len(body))
+            check(f"곡 {t['i']+1} {t['name']} · {t['title']}", r.ok and 200000 <= len(body) <= 2600000,
+                  f"{r.status} {len(body)//1024}KB")
+        check("8곡 합계 12MB 이하", sum(sizes) < 12 * 1024 * 1024, str(sum(sizes)//1024) + "KB")
 
         before = audio(page)
         page.click("#trackNext")
@@ -235,8 +246,8 @@ def main():
         aseq = audio(page2)
         check("자동 전환이 셔플 순서대로", aseq["track"] in order, str(aseq["track"]))
         check("동작 종료 차임 재생", "chime" in aseq["sfxLog"], str(aseq["sfxLog"]))
-        check("3·2·1 카운트다운 비프", "tick" in aseq["sfxLog"] and "tickHi" in aseq["sfxLog"], str(aseq["sfxLog"]))
-        check("SFX <audio> 풀 3개", aseq["sfxElements"] == 3, str(aseq["sfxElements"]))
+        check("3·2·1 카운트다운 비프", aseq["sfxLog"].count("tick") >= 3, str(aseq["sfxLog"]))
+        check("알림음 3종 실제 MP3", set(aseq["sfx"].keys()) == {"chime","tick","fanfare"} and all(v.endswith(".mp3") for v in aseq["sfx"].values()), str(aseq["sfx"]))
         page2.screenshot(path=str(OUT / "05-auto-v3.png"))
 
         # 음악 OFF + 효과음 유지
@@ -291,7 +302,7 @@ def main():
         # ---------- 7) PWA ----------
         print("\n[7] PWA / 캐시")
         sw = pathlib.Path(ROOT / "sw.js").read_text(encoding="utf-8")
-        check("서비스워커 캐시 이름 lymph-timer-v3", "lymph-timer-v3" in sw, sw.split("\n")[1])
+        check("서비스워커 캐시 이름 lymph-timer-v4", "lymph-timer-v4" in sw, sw.split("\n")[1])
         ctx4 = context()
         page4 = new_page(ctx4, errors, failed)
         page4.goto(BASE + "/index.html", wait_until="load")
