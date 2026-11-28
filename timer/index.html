@@ -1712,7 +1712,7 @@ function mmssOf(sec){
       return '<li><button class="sheet-row' + (k === displayIndex() ? ' is-now' : '') + '" data-i="' + k + '">' +
         '<span class="r-no">' + (k+1) + '</span>' +
         '<span class="r-thumb"><img src="anim/step-' + String(k+1).padStart(2,'0') + '.png" alt=""></span>' +
-        '<span class="r-txt"><b>' + s.name + '</b><span>' + s.ko + ' · ' + s.reps + '</span></span>' +
+        '<span class="r-txt"><b>' + s.name + '</b><span>' + s.ko + '</span></span>' +
         '<span class="r-time">' + s.reps + '<br>' + dur + '</span>' +
         '</button></li>';
     }).join('');
