@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v3 · 캐릭터는 SVG로 그려서 이미지 캐시 없음) */
-const VERSION = 'lymph-timer-v3';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v4 · 실제 MP3 음원 + SVG 캐릭터) */
+const VERSION = 'lymph-timer-v4';
 const CORE = [
   './',
   './index.html',
@@ -42,11 +42,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  /* 음원(mp3)은 한 번 재생된 뒤 오프라인에서도 나오도록 런타임 캐시 */
   e.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res.ok && /\.(png|webp|json)$/.test(url.pathname)) {
+        if (res.ok && /\.(mp3|png|webp|json)$/.test(url.pathname)) {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));
         }

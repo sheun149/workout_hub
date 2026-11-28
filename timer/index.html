@@ -308,6 +308,7 @@ img{display:block;max-width:100%}
 .sheet-row .r-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-row .r-txt span{display:block;font-size:11px;color:var(--ink-3);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-row .r-time{font-size:11px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;flex:none;text-align:right;line-height:1.5}
+.sheet-list .m-credit{padding:12px 6px 6px;margin-top:6px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.5;color:var(--ink-3);font-weight:600;list-style:none}
 .sheet-row .r-no{width:16px;font-size:10px;font-weight:800;color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums}
 
 /* ---------- done ---------- */
@@ -940,593 +941,31 @@ const CH = (function(){
 })();
 
 /* ==================================================================
-   2. 사운드 — 순수 JS 신스로 만드는 8곡(WAV) + 효과음(SFX WAV)
+   2. 음원 목록 — Mixkit Stock Music Free License (상업·개인 사용 무료)
+   곡 길이 98~108초 · 96kbps MP3 · 한 동작(60초) 동안 루프 없이 재생
    ================================================================== */
-const MX = (function(){
-  'use strict';
-  const SR = 44100, TAU = Math.PI * 2;
-  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  const clamp = (v,a,b) => v < a ? a : (v > b ? b : v);
+const TRACKS = [
+  { slug:'funk',      file:'audio/funk.mp3',      name:'펑키 팝',      title:'Midnight Funk',          genre:'Funk · Pop',    dur:107 },
+  { slug:'house',     file:'audio/house.mp3',     name:'에너지 하우스', title:'House Vibez',            genre:'House',         dur:108 },
+  { slug:'disco',     file:'audio/disco.mp3',     name:'레트로 디스코', title:"Disco Ain't Old School", genre:'Disco',         dur:98  },
+  { slug:'morning',   file:'audio/morning.mp3',   name:'상큼 모닝 칠',  title:'Aerobic Fashion',        genre:'Pop · Aerobic', dur:97  },
+  { slug:'latin',     file:'audio/latin.mp3',     name:'라틴 그루브',   title:'Spanish Heart',          genre:'Latin',         dur:107 },
+  { slug:'synthwave', file:'audio/synthwave.mp3', name:'신스웨이브',    title:'Electro Dreams',         genre:'Electro · House', dur:108 },
+  { slug:'tropical',  file:'audio/tropical.mp3',  name:'트로피컬 댄스', title:'Summer Dream',           genre:'Tropical · EDM', dur:108 },
+  { slug:'swing',     file:'audio/swing.mp3',     name:'와우 펑크',     title:'My Mind Goes Wah Wah',   genre:'Funk · Wah',    dur:108 }
+];
 
-  /* ---- biquad (RBJ) ---- */
-  function bq(type, f, Q){
-    const w = TAU * clamp(f, 20, SR*0.45) / SR;
-    const cw = Math.cos(w), sw = Math.sin(w), al = sw / (2*Q);
-    let b0, b1, b2;
-    if (type === 'lp'){ b0 = (1-cw)/2; b1 = 1-cw; b2 = (1-cw)/2; }
-    else if (type === 'hp'){ b0 = (1+cw)/2; b1 = -(1+cw); b2 = (1+cw)/2; }
-    else { b0 = al; b1 = 0; b2 = -al; }
-    const a0 = 1 + al, a1 = -2*cw, a2 = 1 - al;
-    return { b0:b0/a0, b1:b1/a0, b2:b2/a0, a1:a1/a0, a2:a2/a0 };
-  }
-  const dec = (tau) => Math.exp(-1 / (tau * SR));
+const SFX_FILES = {
+  chime:   'audio/chime.mp3',     /* 동작 종료 — 딩동 차임 */
+  tick:    'audio/tick.mp3',      /* 3·2·1 카운트다운 비프 */
+  fanfare: 'audio/fanfare.mp3',   /* 7동작 완주 팡파르 */
+  silence: 'audio/silence.mp3'    /* 오디오 unlock 용 무음 */
+};
 
-  /* ---- 드럼 ---- */
-  function kick(buf, at, v){
-    const n = Math.min(buf.length - at, Math.floor(0.36*SR));
-    const atk = Math.max(2, Math.round(0.0015*SR));
-    const ampD = dec(0.10), clkD = dec(0.0022), fD = dec(0.035);
-    let ph = 0, clkPh = 0, fk = 1, amp = 0, clk = 1;
-    for (let i = 0; i < n; i++){
-      const f = 46 + 104*fk; fk *= fD;
-      ph += TAU*f/SR; clkPh += TAU*1900/SR;
-      if (i < atk) amp = i/atk; else amp *= ampD;
-      clk *= clkD;
-      buf[at+i] += (Math.sin(ph)*amp*0.95 + Math.sin(clkPh)*clk*0.16) * v;
-    }
-  }
-  function snare(buf, at, v, tone){
-    const n = Math.min(buf.length - at, Math.floor(0.26*SR));
-    const f0 = tone || 190;
-    const c = bq('bp', 1900, 0.7);
-    const atk = Math.max(2, Math.round(0.002*SR)), atkB = Math.max(2, Math.round(0.0015*SR));
-    const nD = dec(0.075), bD = dec(0.05);
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, ph = 0, eN = 0, eB = 0;
-    for (let i = 0; i < n; i++){
-      const x = Math.random()*2 - 1;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      ph += TAU*f0/SR;
-      if (i < atk) eN = i/atk; else eN *= nD;
-      if (i < atkB) eB = i/atkB; else eB *= bD;
-      buf[at+i] += (y*eN*1.5 + Math.sin(ph)*eB*0.30) * v;
-    }
-  }
-  function clap(buf, at, v){
-    const n = Math.min(buf.length - at, Math.floor(0.30*SR));
-    const c = bq('bp', 1500, 0.9);
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-    const bursts = [0, 0.010, 0.021, 0.032];
-    const d = dec(0.085);
-    let e = 0;
-    for (let i = 0; i < n; i++){
-      const x = Math.random()*2 - 1;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      const t = i / SR;
-      let g = 0;
-      for (let k = 0; k < bursts.length; k++){
-        const dt = t - bursts[k];
-        if (dt >= 0) g = Math.max(g, Math.exp(-dt/0.012));
-      }
-      e *= d;
-      buf[at+i] += y * (g*0.9 + e*0.25) * v;
-    }
-  }
-  function hat(buf, at, open, v){
-    const n = Math.min(buf.length - at, Math.floor((open ? 0.28 : 0.08)*SR));
-    const c = bq('hp', 8200, 0.85);
-    const d = dec(open ? 0.085 : 0.019);
-    const amp = (open ? 1.0 : 0.7) * v;
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 1;
-    for (let i = 0; i < n; i++){
-      const x = Math.random()*2 - 1;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      e *= d;
-      buf[at+i] += y*e*amp;
-    }
-  }
-  function shaker(buf, at, v){
-    const n = Math.min(buf.length - at, Math.floor(0.07*SR));
-    const c = bq('hp', 6200, 0.9);
-    const atk = Math.max(2, Math.round(0.006*SR));
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 0;
-    for (let i = 0; i < n; i++){
-      const x = Math.random()*2 - 1;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      if (i < atk) e = i/atk; else e *= 0.99955;
-      buf[at+i] += y*e*0.5*v;
-    }
-  }
-  function rim(buf, at, v){
-    const n = Math.min(buf.length - at, Math.floor(0.09*SR));
-    const d = dec(0.012);
-    let p1 = 0, p2 = 0, e = 1;
-    for (let i = 0; i < n; i++){
-      p1 += TAU*2380/SR; p2 += TAU*1620/SR;
-      e *= d;
-      buf[at+i] += (Math.sin(p1)*0.55 + Math.sin(p2)*0.35) * e * v;
-    }
-  }
-  function tom(buf, at, midi, v){
-    const n = Math.min(buf.length - at, Math.floor(0.26*SR));
-    const f0 = hz(midi);
-    const d = dec(0.075);
-    let ph = 0, e = 0;
-    const atk = Math.max(2, Math.round(0.002*SR));
-    for (let i = 0; i < n; i++){
-      ph += TAU*f0*(1 + 0.35*Math.exp(-i/(0.03*SR)))/SR;
-      if (i < atk) e = i/atk; else e *= d;
-      buf[at+i] += Math.sin(ph)*e*0.55*v;
-    }
-  }
-
-  /* ---- 베이스 ---- */
-  function bass(buf, at, midi, dur, v){
-    const n = Math.min(buf.length - at, Math.floor((dur + 0.06)*SR));
-    const f0 = hz(midi);
-    const atk = Math.max(2, Math.round(0.006*SR));
-    const eD = dec(dur*0.85), cutD = dec(0.11);
-    let ph = 0, c = bq('lp', 760, 6), x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 0, cut = 520;
-    for (let i = 0; i < n; i++){
-      if ((i & 31) === 0){ c = bq('lp', 240 + cut, 6); cut *= cutD; }
-      ph += f0/SR; if (ph >= 1) ph -= 1;
-      const x = 2*ph - 1;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      if (i < atk) e = i/atk; else e *= eD;
-      buf[at+i] += y*e*0.30*v;
-    }
-  }
-  function bassPluck(buf, at, midi, dur, v){
-    const n = Math.min(buf.length - at, Math.floor((dur + 0.05)*SR));
-    const f0 = hz(midi);
-    const atk = Math.max(2, Math.round(0.004*SR));
-    const eD = dec(dur*0.55), cutD = dec(0.05);
-    let ph = 0, c = bq('lp', 1400, 4), x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 0, cut = 900;
-    for (let i = 0; i < n; i++){
-      if ((i & 63) === 0){ c = bq('lp', 300 + cut, 4); cut *= cutD; }
-      ph += f0/SR; if (ph >= 1) ph -= 1;
-      const x = (ph < 0.5 ? 0.9 : -0.9);
-      const sq = x*0.6 + (2*ph-1)*0.4;
-      const y = c.b0*sq + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = sq; y2 = y1; y1 = y;
-      if (i < atk) e = i/atk; else e *= eD;
-      buf[at+i] += y*e*0.34*v;
-    }
-  }
-  function sawBass(buf, at, midi, dur, v){
-    const n = Math.min(buf.length - at, Math.floor((dur + 0.04)*SR));
-    const f0 = hz(midi), f1 = f0*1.006;
-    const atk = Math.max(2, Math.round(0.005*SR));
-    const eD = dec(dur*0.9), cutD = dec(0.08);
-    let p1 = 0, p2 = 0, c = bq('lp', 900, 3), x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 0, cut = 700;
-    for (let i = 0; i < n; i++){
-      if ((i & 31) === 0){ c = bq('lp', 220 + cut, 3); cut *= cutD; }
-      p1 += f0/SR; if (p1 >= 1) p1 -= 1;
-      p2 += f1/SR; if (p2 >= 1) p2 -= 1;
-      const x = (2*p1-1)*0.5 + (2*p2-1)*0.5;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      if (i < atk) e = i/atk; else e *= eD;
-      buf[at+i] += y*e*0.26*v;
-    }
-  }
-
-  /* ---- 리드 · 건반 ---- */
-  function lead(buf, at, midi, dur, v){
-    const n = Math.min(buf.length - at, Math.floor(0.32*SR));
-    const f1 = hz(midi), f2 = f1 * Math.pow(2, 8/1200);
-    const c = bq('lp', 3600, 0.8);
-    const atk = Math.max(2, Math.round(0.005*SR));
-    const eD = dec(clamp(dur, 0.08, 0.22));
-    let p1 = 0, p2 = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 0;
-    for (let i = 0; i < n; i++){
-      p1 += f1/SR; if (p1 >= 1) p1 -= 1;
-      p2 += f2/SR; if (p2 >= 1) p2 -= 1;
-      const sq = p1 < 0.5 ? 0.7 : -0.7;
-      const tri = 4*Math.abs(p2 - 0.5) - 1;
-      const x = sq*0.55 + tri*0.45;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      if (i < atk) e = i/atk; else e *= eD;
-      buf[at+i] += y*e*0.36*v;
-    }
-  }
-  function marimba(buf, at, midi, dur, v){
-    const n = Math.min(buf.length - at, Math.floor(clamp(dur, 0.2, 0.9)*SR));
-    const f = hz(midi);
-    const atk = Math.max(2, Math.round(0.004*SR));
-    let p1 = 0, p2 = 0, e1 = 0, e2 = 0;
-    const d1 = dec(0.19), d2 = dec(0.06);
-    for (let i = 0; i < n; i++){
-      p1 += f/SR; if (p1 >= 1) p1 -= 1;
-      p2 += f*3.98/SR; if (p2 >= 1) p2 -= 1;
-      if (i < atk){ e1 = i/atk; e2 = i/atk; } else { e1 *= d1; e2 *= d2; }
-      buf[at+i] += (Math.sin(TAU*p1)*e1*0.5 + Math.sin(TAU*p2)*e2*0.16) * v;
-    }
-  }
-  function bellV(buf, at, midi, v, dur){
-    const n = Math.min(buf.length - at, Math.floor(clamp(dur, 0.3, 2.2)*SR));
-    const f = hz(midi);
-    const parts = [[1, 1, 1], [2.01, 0.42, 0.55], [3.0, 0.22, 0.34], [4.21, 0.12, 0.2]];
-    const ph = [0, 0, 0, 0], am = [1, 1, 1, 1];
-    const atk = Math.max(2, Math.round(0.003*SR));
-    for (let i = 0; i < n; i++){
-      let x = 0;
-      for (let k = 0; k < 4; k++){
-        ph[k] += f*parts[k][0]/SR; if (ph[k] >= 1) ph[k] -= 1;
-        x += Math.sin(TAU*ph[k]) * parts[k][1] * am[k];
-        am[k] *= 1 / (1 + 1/(parts[k][2]*dur*SR));
-      }
-      const e = i < atk ? i/atk : 1;
-      buf[at+i] += x*e*v*0.24;
-    }
-  }
-  function stab(buf, at, notes, v, dur, cut){
-    const n = Math.min(buf.length - at, Math.floor((dur || 0.3)*SR));
-    const c = bq('lp', cut || 2600, 0.7);
-    const atk = Math.max(2, Math.round(0.006*SR));
-    const eD = dec((dur || 0.3)*0.28);
-    const ph = [], fr = [];
-    notes.forEach((m) => { ph.push(0); fr.push(hz(m)); });
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = 0;
-    for (let i = 0; i < n; i++){
-      let x = 0;
-      for (let k = 0; k < fr.length; k++){
-        ph[k] += fr[k]/SR; if (ph[k] >= 1) ph[k] -= 1;
-        x += 4*Math.abs(ph[k]-0.5) - 1;
-      }
-      x /= fr.length;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      if (i < atk) e = i/atk; else e *= eD;
-      buf[at+i] += y*e*1.05*v;
-    }
-  }
-  function pad(buf, at, notes, dur, v){
-    const n = Math.min(buf.length - at, Math.floor(dur*SR));
-    const c = bq('lp', 1900, 0.7);
-    const atk = Math.round(0.12*SR);
-    const rel = Math.round(0.35*SR);
-    const ph = [], fr = [];
-    notes.forEach((m) => { ph.push(0, 0.5); fr.push(hz(m), hz(m)*1.004); });
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-    for (let i = 0; i < n; i++){
-      let x = 0;
-      for (let k = 0; k < fr.length; k++){
-        ph[k] += fr[k]/SR; if (ph[k] >= 1) ph[k] -= 1;
-        x += 4*Math.abs(ph[k]-0.5) - 1;
-      }
-      x /= fr.length;
-      const y = c.b0*x + c.b1*x1 + c.b2*x2 - c.a1*y1 - c.a2*y2;
-      x2 = x1; x1 = x; y2 = y1; y1 = y;
-      let e = i < atk ? i/atk : 1;
-      if (i > n - rel) e *= (n - i)/rel;
-      buf[at+i] += y*e*0.5*v;
-    }
-  }
-
-  /* ---- 마디 정리(테일 접기 · 정규화 · DC · 라우드니스) ---- */
-  function finishLoop(buf, loopS, tailS){
-    const out = new Float32Array(loopS);
-    out.set(buf.subarray(0, loopS));
-    for (let i = 0; i < tailS; i++) out[i] += buf[loopS + i];
-    let peak = 0;
-    for (let i = 0; i < loopS; i++){ const a = Math.abs(out[i]); if (a > peak) peak = a; }
-    if (peak > 0){ const pre = 1.35/peak; for (let i = 0; i < loopS; i++) out[i] = Math.tanh(out[i]*pre); }
-    let prev = 0, lp = 0, p2 = 0;
-    for (let i = 0; i < loopS; i++){
-      const x = out[i];
-      lp = x - prev + 0.997*lp; prev = x; out[i] = lp;
-      const a = Math.abs(lp); if (a > p2) p2 = a;
-    }
-    if (p2 > 0){ const k = 0.89/p2; for (let i = 0; i < loopS; i++) out[i] *= k; }
-    let sum = 0;
-    for (let i = 0; i < loopS; i++) sum += out[i]*out[i];
-    const rms = Math.sqrt(sum/loopS) || 1;
-    let g = clamp(0.105/rms, 0.7, 1.35);
-    let pk = 0;
-    for (let i = 0; i < loopS; i++){ const a = Math.abs(out[i]*g); if (a > pk) pk = a; }
-    if (pk > 0.95) g *= 0.95/pk;
-    for (let i = 0; i < loopS; i++) out[i] *= g;
-    return out;
-  }
-
-  function ch(root, notes){ return { root: root, notes: notes }; }
-
-  /* ---------------- 곡별 편곡 ---------------- */
-  function buildFunk(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(36,[60,64,67,71]), ch(43,[55,59,62,65]), ch(45,[57,60,64,67]), ch(41,[53,57,60,64])];
-    const ARP = [0,2,4,6,3,1,2,4,5,3,2,4,6,4,3,1];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4], second = bar >= 4;
-      [0,6,10,14].forEach((s) => kick(buf, at(bar,s), s === 0 ? 1 : 0.85));
-      [4,12].forEach((s) => snare(buf, at(bar,s), 1));
-      for (let s = 0; s < 16; s += 2) hat(buf, at(bar,s), false, (s % 4 === 0 ? 1 : 0.62)*(second ? 1.06 : 1));
-      hat(buf, at(bar,15), true, 0.8);
-      if (second) hat(buf, at(bar,11.5), false, 0.45);
-      [[0,3],[3,1],[6,2],[8,1],[10,2],[13,1],[14,1]].forEach((p) => {
-        const midi = h.root + (p[0] === 10 ? 12 : (p[0] === 14 ? 7 : 0));
-        bass(buf, at(bar,p[0]), midi, p[1]*SIX*0.92, 1);
-      });
-      ARP.forEach((idx, s) => {
-        if (s % 2 === 1 && s % 4 !== 3) return;
-        const midi = h.notes[idx % 4] + 12 + ((second && s > 11) ? 12 : 0);
-        lead(buf, at(bar,s), midi, SIX*1.4, s % 4 === 0 ? 1 : 0.72);
-      });
-      stab(buf, at(bar,7), h.notes.map((n) => n+12), 0.85, 0.3, 2600);
-      stab(buf, at(bar,15), h.notes.map((n) => n+12), 0.5, 0.3, 2600);
-      if (bar === 7){ snare(buf, at(bar,13), 0.5); snare(buf, at(bar,14), 0.65); snare(buf, at(bar,14.6), 0.55); snare(buf, at(bar,15.2), 0.85); }
-    }
-  }
-
-  function buildHouse(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(45,[57,60,64,67]), ch(41,[53,57,60,64]), ch(48,[55,60,64,67]), ch(43,[55,59,62,67])];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4];
-      for (let s = 0; s < 16; s += 4) kick(buf, at(bar,s), s === 0 ? 1 : 0.95);
-      [2,6,10,14].forEach((s) => hat(buf, at(bar,s), true, 0.5));
-      for (let s = 0; s < 16; s++) shaker(buf, at(bar,s), (s % 4 === 2) ? 0.75 : 0.35);
-      clap(buf, at(bar,4), 1); clap(buf, at(bar,12), 1);
-      [2,6,10,14].forEach((s, i) => bassPluck(buf, at(bar,s), h.root + (i % 2 ? 12 : 0), SIX*1.4, 0.95));
-      [2,6,10,14].forEach((s, i) => stab(buf, at(bar,s), h.notes.map((n) => n+12), i === 3 ? 0.62 : 0.46, 0.16, 3000));
-      if (bar % 2 === 1){
-        [0,1,2,3,2,1].forEach((k, i) => { if (i % 2) return; lead(buf, at(bar, 8 + i*0.75), h.notes[k] + 24, SIX*1.2, 0.5); });
-      }
-      if (bar === 7){ clap(buf, at(bar,14), 0.7); clap(buf, at(bar,15), 0.85); }
-    }
-  }
-
-  function buildDisco(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(36,[60,64,67,71]), ch(45,[57,60,64,67]), ch(38,[53,57,60,65]), ch(43,[55,59,62,65])];
-    const riff = [[3,0],[6,1],[7,2],[10,3],[13,1],[14,2]];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4];
-      kick(buf, at(bar,0), 1); kick(buf, at(bar,8), 0.95);
-      if (bar % 2 === 1) kick(buf, at(bar,7), 0.62);
-      snare(buf, at(bar,4), 0.95); snare(buf, at(bar,12), 0.95);
-      clap(buf, at(bar,4), 0.45); clap(buf, at(bar,12), 0.45);
-      for (let s = 0; s < 16; s += 2) hat(buf, at(bar,s), false, s % 4 === 0 ? 0.45 : 0.72);
-      hat(buf, at(bar,14), true, 0.65);
-      [0,2,4,6,8,10,12,14].forEach((s, i) => bassPluck(buf, at(bar,s), h.root + (i % 2 ? 12 : 0), SIX*0.85, i % 2 ? 0.8 : 1));
-      riff.forEach((p) => lead(buf, at(bar,p[0]), h.notes[p[1]] + 12, SIX*0.9, 0.8));
-      stab(buf, at(bar,4), h.notes.map((n) => n+12), 0.42, 0.5, 2200);
-      stab(buf, at(bar,12), h.notes.map((n) => n+12), 0.38, 0.5, 2200);
-      if (bar === 7){ snare(buf, at(bar,14.5), 0.6); snare(buf, at(bar,15.25), 0.8); }
-    }
-  }
-
-  function buildMorning(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(41,[53,57,60,64]), ch(43,[55,59,62,67]), ch(40,[52,55,59,62]), ch(45,[57,60,64,67])];
-    const MEL = [
-      [[0,76],[2,79],[4,81],[6,79],[8,76],[10,74],[12,72],[14,74]],
-      [[0,74],[2,79],[4,83],[6,86],[8,83],[10,79],[12,81],[14,79]],
-      [[0,76],[2,79],[4,84],[6,83],[8,79],[10,76],[12,74],[14,76]],
-      [[0,81],[2,79],[4,76],[6,72],[8,74],[10,76],[12,79],[14,81]]
-    ];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4];
-      kick(buf, at(bar,0), 0.8); kick(buf, at(bar,8), 0.75);
-      if (bar % 2 === 1) kick(buf, at(bar,14), 0.5);
-      rim(buf, at(bar,4), 0.55); rim(buf, at(bar,12), 0.55);
-      for (let s = 0; s < 16; s += 2) shaker(buf, at(bar,s), (s % 4 === 0) ? 0.85 : 0.5);
-      bass(buf, at(bar,0), h.root, SIX*7, 0.8);
-      bass(buf, at(bar,8), h.root + (bar % 2 ? 7 : 0), SIX*6, 0.7);
-      pad(buf, at(bar,0), h.notes.map((n) => n+12), 1.9, 0.5);
-      MEL[bar % 4].forEach((p) => marimba(buf, at(bar,p[0]), p[1], SIX*2.4, 0.95));
-      if (bar === 7) bellV(buf, at(bar,15), 88, 0.5, 0.6);
-      if (bar === 3) bellV(buf, at(bar,14), 84, 0.4, 0.5);
-    }
-  }
-
-  function buildLatin(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(38,[50,53,57,60]), ch(43,[55,59,62,65]), ch(36,[48,52,55,59]), ch(45,[57,61,64,67])];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4];
-      [0,3,6,10,12].forEach((s) => rim(buf, at(bar,s), 0.85));          // 3-2 클라베
-      kick(buf, at(bar,0), 0.75); kick(buf, at(bar,8), 0.7);
-      if (bar % 2 === 1) kick(buf, at(bar,6), 0.5);
-      tom(buf, at(bar,3), 55, 0.5); tom(buf, at(bar,7), 50, 0.5);
-      tom(buf, at(bar,11), 55, 0.45); tom(buf, at(bar,14), 52, 0.5);
-      for (let s = 0; s < 16; s++) shaker(buf, at(bar,s), s % 4 === 0 ? 0.8 : (s % 2 ? 0.3 : 0.5));
-      [[0,3,0],[3,1,5],[6,2,0],[10,1,-5],[12,0,0],[14,3,7]].forEach((p) => {
-        bass(buf, at(bar,p[0]), h.root + p[2], SIX*p[1], 0.9);
-      });
-      [4,12].forEach((s) => stab(buf, at(bar,s), h.notes.map((n) => n+12), 0.5, 0.2, 2400));
-      [2,4,6,7,10,12,14].forEach((s, i) => marimba(buf, at(bar,s), h.notes[(i + bar) % 4] + 12, SIX*1.8, 0.7));
-      if (bar === 7){ tom(buf, at(bar,13), 57, 0.55); tom(buf, at(bar,14), 55, 0.6); tom(buf, at(bar,15), 52, 0.7); }
-    }
-  }
-
-  function buildSynthwave(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(45,[57,60,64]), ch(41,[53,57,60]), ch(48,[52,55,60]), ch(43,[55,59,62])];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4];
-      for (let s = 0; s < 16; s += 4) kick(buf, at(bar,s), s === 0 ? 1 : 0.9);
-      snare(buf, at(bar,4), 1.05, 160); snare(buf, at(bar,12), 1.05, 160);
-      for (let s = 2; s < 16; s += 4) hat(buf, at(bar,s), true, 0.4);
-      for (let s = 0; s < 16; s += 2) hat(buf, at(bar,s), false, 0.3);
-      for (let s = 0; s < 16; s++) if (s % 2 === 0) sawBass(buf, at(bar,s), h.root + (s % 8 === 6 ? 12 : 0), SIX*0.9, 0.9);
-      [0, 4, 8, 12].forEach((s) => stab(buf, at(bar,s), h.notes.map((n) => n+12), 0.4, 0.16, 1600));
-      const seq = [0,1,2,1,0,2,1,2, 0,1,2,1,2,0,1,2];
-      seq.forEach((k, s) => lead(buf, at(bar,s), h.notes[k] + 24, SIX*0.8, s % 4 === 0 ? 0.72 : 0.5));
-      if (bar % 4 === 0) pad(buf, at(bar,0), h.notes.map((n) => n+12), SIX*16*0.98, 0.42);
-      if (bar === 7){ snare(buf, at(bar,14), 0.6); snare(buf, at(bar,15), 0.8); }
-    }
-  }
-
-  function buildTropical(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(36,[60,64,67]), ch(43,[59,62,67]), ch(45,[57,60,64]), ch(41,[57,60,65])];
-    const MEL = [
-      [[0,79],[3,84],[6,79],[8,76],[11,79],[14,84]],
-      [[0,79],[2,83],[4,86],[8,83],[10,79],[12,76],[14,79]],
-      [[0,81],[3,84],[6,88],[8,84],[11,81],[14,79]],
-      [[0,77],[2,81],[4,84],[8,81],[10,79],[12,77],[14,79]]
-    ];
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4];
-      [0,3.5,8,11.5].forEach((s) => kick(buf, at(bar,s), 0.9));
-      [4,12].forEach((s) => snare(buf, at(bar,s), 0.7));
-      [2,6,10,14].forEach((s) => rim(buf, at(bar,s), 0.6));
-      for (let s = 0; s < 16; s++) shaker(buf, at(bar,s), s % 4 === 0 ? 0.75 : 0.32);
-      [0,3,6,8,11,14].forEach((s, i) => bassPluck(buf, at(bar,s), h.root + (i % 2 ? 12 : 0), SIX*1.1, 0.85));
-      [2,6,10,14].forEach((s) => stab(buf, at(bar,s), h.notes.map((n) => n+12), 0.32, 0.14, 3400));
-      MEL[bar % 4].forEach((p) => bellV(buf, at(bar,p[0]), p[1], 0.55, 0.45));
-      if (bar === 7) bellV(buf, at(bar,15), 91, 0.4, 0.5);
-    }
-  }
-
-  function buildSwing(c){
-    const { buf, at, SIX } = c;
-    const prog = [ch(40,[52,55,59,62]), ch(45,[57,61,64,67]), ch(38,[50,53,57,60]), ch(43,[55,59,62,65])];
-    const third = { 40:43, 45:49, 38:41, 43:47 };
-    for (let bar = 0; bar < 8; bar++){
-      const h = prog[bar % 4], next = prog[(bar + 1) % 4];
-      kick(buf, at(bar,0), 0.7); kick(buf, at(bar,8), 0.55);
-      snare(buf, at(bar,4), 0.55); snare(buf, at(bar,12), 0.5);
-      for (let b = 0; b < 4; b++){
-        hat(buf, at(bar, b*4), false, 0.55);
-        hat(buf, at(bar, b*4 + 2.6), false, 0.42);
-        hat(buf, at(bar, b*4 + 1.3), false, 0.22);
-      }
-      hat(buf, at(bar,14), true, 0.5);
-      /* 워킹 베이스 — 4분음표 */
-      [h.root, third[h.root] || h.root + 4, h.root + 7, next.root - 1].forEach((m, i) =>
-        bass(buf, at(bar, i*4), m, SIX*3.7, 0.95));
-      [2, 7, 10, 13.2].forEach((s, i) =>
-        stab(buf, at(bar,s), h.notes.map((n) => n+12), 0.42 + (i % 2 ? 0.14 : 0), 0.13, 2800));
-      if (bar % 2 === 1) lead(buf, at(bar, 6), h.notes[2] + 12, SIX*1.6, 0.6);
-      if (bar === 7){ snare(buf, at(bar,13.2), 0.4); snare(buf, at(bar,14.4), 0.55); snare(buf, at(bar,15.4), 0.75); }
-    }
-  }
-
-  const TRACKS = [
-    { id:'funk',      name:'펑키 팝',       tag:'FUNK POP',      bpm:124, key:'Cmaj7 · G · Am7 · Fmaj7', build:buildFunk },
-    { id:'house',     name:'에너지 하우스',  tag:'ENERGY HOUSE',  bpm:128, key:'Am7 · F · C · G',        build:buildHouse },
-    { id:'disco',     name:'레트로 디스코',  tag:'RETRO DISCO',   bpm:120, key:'Cmaj7 · Am7 · Dm7 · G7', build:buildDisco },
-    { id:'morning',   name:'상큼 모닝 칠',   tag:'MORNING CHILL', bpm:112, key:'Fmaj7 · G · Em7 · Am7',  build:buildMorning },
-    { id:'latin',     name:'라틴 그루브',    tag:'LATIN GROOVE',  bpm:118, key:'Dm7 · G7 · Cmaj7 · A7',  build:buildLatin },
-    { id:'synthwave', name:'신스웨이브',     tag:'SYNTHWAVE',     bpm:126, key:'Am · F · C · G',         build:buildSynthwave },
-    { id:'tropical',  name:'트로피컬 댄스',  tag:'TROPICAL',      bpm:116, key:'C · G · Am · F',         build:buildTropical },
-    { id:'swing',     name:'일렉트로 스윙',  tag:'ELECTRO SWING', bpm:130, key:'Em7 · A7 · Dm7 · G7',     build:buildSwing }
-  ];
-
-  /* ---- 렌더(캐시: 최근 3곡 유지) ---- */
-  const cache = new Map();
-  function touch(idx){
-    if (!cache.has(idx)) return null;
-    const v = cache.get(idx);
-    cache.delete(idx); cache.set(idx, v);
-    return v;
-  }
-  function render(idx){
-    const hit = touch(idx);
-    if (hit) return hit;
-    const tr = TRACKS[idx] || TRACKS[0];
-    const SPB = 60/tr.bpm, SIX = SPB/4, BAR = SPB*4, BARS = 8;
-    const barS = Math.round(BAR*SR), loopS = barS*BARS, tailS = Math.round(2.2*SR);
-    const buf = new Float32Array(loopS + tailS);
-    tr.build({ buf, SIX, SPB, at: (bar, step) => Math.round(bar*barS + step*SIX*SR) });
-    const out = finishLoop(buf, loopS, tailS);
-    cache.set(idx, out);
-    while (cache.size > 3) cache.delete(cache.keys().next().value);
-    return out;
-  }
-
-  /* ---- 16bit PCM WAV ---- */
-  function encodeWav(samples, gain){
-    const n = samples.length, g = gain == null ? 1 : gain;
-    const bytes = new Uint8Array(44 + n*2);
-    const dv = new DataView(bytes.buffer);
-    const str = (o, s) => { for (let i = 0; i < s.length; i++) bytes[o+i] = s.charCodeAt(i); };
-    str(0, 'RIFF'); dv.setUint32(4, 36 + n*2, true); str(8, 'WAVE');
-    str(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
-    dv.setUint32(24, SR, true); dv.setUint32(28, SR*2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
-    str(36, 'data'); dv.setUint32(40, n*2, true);
-    let o = 44;
-    for (let i = 0; i < n; i++){
-      let v = samples[i]*g + (Math.random() - Math.random())*(0.5/32768);
-      v = v < -1 ? -1 : (v > 1 ? 1 : v);
-      dv.setInt16(o, Math.round(v*32767), true);
-      o += 2;
-    }
-    return bytes;
-  }
-
-  /* ---------------- 효과음 (16-bit PCM WAV) ---------------- */
-  function blank(sec){ return new Float32Array(Math.floor(sec*SR)); }
-  function normBuf(a, lvl){
-    let p = 0;
-    for (let i = 0; i < a.length; i++){ const x = Math.abs(a[i]); if (x > p) p = x; }
-    if (!p) return a;
-    const k = (lvl || 0.92)/p;
-    for (let i = 0; i < a.length; i++) a[i] *= k;
-    return a;
-  }
-  function sfxChime(){
-    const out = blank(1.5);
-    bellV(out, 0, 84, 1.1, 1.25);
-    bellV(out, Math.floor(0.155*SR), 91, 0.9, 1.05);
-    bellV(out, Math.floor(0.30*SR), 88, 0.35, 0.8);
-    return normBuf(out, 0.9);
-  }
-  function sfxTick(hi){
-    const dur = hi ? 0.30 : 0.16;
-    const out = blank(dur);
-    const f = hi ? 1240 : 880;
-    let ph = 0, ph2 = 0, e = 0;
-    const atk = Math.round(0.002*SR), d = dec(hi ? 0.085 : 0.05);
-    for (let i = 0; i < out.length; i++){
-      ph += TAU*f/SR; ph2 += TAU*f*1.5/SR;
-      if (i < atk) e = i/atk; else e *= d;
-      out[i] = (Math.sin(ph)*0.85 + Math.sin(ph2)*0.18) * e;
-    }
-    return normBuf(out, hi ? 0.85 : 0.7);
-  }
-  function sfxFanfare(){
-    const out = blank(2.4);
-    const sq = Math.floor;
-    [72, 76, 79, 84, 88, 91].forEach((m, k) => bellV(out, sq((k*0.085 + 0.02)*SR), m, 0.85 - k*0.05, 1.0));
-    [60, 64, 67, 72, 76].forEach((m) => {
-      const at = sq(0.52*SR), n = Math.min(out.length - at, sq(1.6*SR));
-      let ph = 0; const f = hz(m), d = dec(0.55);
-      let e = 0; const atk = Math.round(0.02*SR);
-      for (let i = 0; i < n; i++){
-        ph += f/SR; if (ph >= 1) ph -= 1;
-        if (i < atk) e = i/atk; else e *= d;
-        out[at+i] += (4*Math.abs(ph-0.5)-1) * e * 0.10;
-      }
-    });
-    kick(out, sq(0.5*SR), 0.9);
-    shaker(out, sq(0.52*SR), 4);
-    shaker(out, sq(0.62*SR), 3);
-    shaker(out, sq(0.72*SR), 2.4);
-    /* 팡파르는 소리가 드문드문해 RMS가 낮다 → 부드럽게 눌러 차임과 체감 음량을 맞춘다 */
-    for (let i = 0; i < out.length; i++) out[i] = Math.tanh(out[i] * 2.8) * 0.98;
-    normBuf(out, 0.95);
-    for (let i = 0; i < out.length; i++) out[i] *= 0.72;   // 차임(0.24 RMS)과 체감 음량 맞춤
-    return out;
-  }
-  function sfxSilent(){
-    const out = blank(0.12);
-    for (let i = 0; i < out.length; i++) out[i] = Math.sin(TAU*40*i/SR) * 0.00002;
-    return out;
-  }
-
-  function forget(idx){ cache.delete(idx); }
-
-  return { SR, TRACKS, render, forget, encodeWav, sfxChime, sfxTick, sfxFanfare, sfxSilent, cacheSize: () => cache.size };
-})();
+function mmssOf(sec){
+  const s = Math.round(sec);
+  return Math.floor(s/60) + ':' + String(s%60).padStart(2, '0');
+}
 
 /* ==================================================================
    3. 앱 — 타이머 · 음악 8곡 셔플/자동 전환 · 효과음 · 화면
@@ -1627,16 +1066,12 @@ const MX = (function(){
     return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0');
   };
 
-  /* ================= 오디오 ================= */
-  const MUSIC_MAX = 0.55;
-  const FORCE_BAKE = Q.get('volmode') === 'baked';
-
+  /* ================= 오디오 · 실제 MP3 ================= */
   const A = {
     on: db.settings.music !== false,
-    vol: clamp01((db.settings.vol == null ? 72 : db.settings.vol)/100),
-    track: clamp(Math.round(db.settings.track || 0), 0, MX.TRACKS.length - 1),
-    el:null, nativeVol:null, url:null, urlKey:'', wavBytes:0, loopDur:0,
-    playing:false, lastPlayTry:0, bakeTimer:0, urls:new Map()
+    vol: clamp01((db.settings.vol == null ? 80 : db.settings.vol)/100),
+    track: 0,
+    els: [null, null], cur: 0, volWritable: null
   };
 
   function setSession(){
@@ -1646,148 +1081,140 @@ const MX = (function(){
   }
   setSession();
 
-  function volumeIsWritable(elA){
+  function volumeWritable(el){
     try {
-      const keep = elA.volume;
-      elA.volume = 0.42;
-      const ok = Math.abs(elA.volume - 0.42) < 0.02;
-      elA.volume = keep;
+      const keep = el.volume;
+      el.volume = 0.42;
+      const ok = Math.abs(el.volume - 0.42) < 0.02;
+      el.volume = keep;
       return ok;
     } catch (e) { return false; }
   }
-  const musicGain = () => A.vol * MUSIC_MAX;
 
-  function urlOf(samples, gain){
-    const bytes = MX.encodeWav(samples, gain == null ? 1 : gain);
-    return { url: URL.createObjectURL(new Blob([bytes], { type:'audio/wav' })), bytes: bytes.length };
+  function mkAudio(id){
+    const a = document.createElement('audio');
+    a.id = id;
+    a.preload = 'auto';
+    a.setAttribute('playsinline', '');
+    a.setAttribute('aria-hidden', 'true');
+    a.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.appendChild(a);
+    return a;
   }
 
-  /* 곡 WAV — 재생 직전에만 생성, 최근 3곡만 보관 */
-  function musicUrl(idx){
-    const gain = A.nativeVol ? MUSIC_MAX : musicGain();
-    const key = idx + '|' + gain.toFixed(3);
-    let e = A.urls.get(key);
-    if (e){ A.urls.delete(key); A.urls.set(key, e); }
-    else {
-      const mix = MX.render(idx);
-      const made = urlOf(mix, gain);
-      e = { url: made.url, bytes: made.bytes, dur: mix.length / MX.SR };
-      A.urls.set(key, e);
-      while (A.urls.size > 3){
-        const k = A.urls.keys().next().value;
-        const v = A.urls.get(k);
-        A.urls.delete(k);
-        if (k !== key) setTimeout(() => { try { URL.revokeObjectURL(v.url); } catch (err) {} }, 4000);
-      }
-    }
-    A.url = e.url; A.urlKey = key; A.wavBytes = e.bytes; A.loopDur = e.dur;
-    return e.url;
+  /* 음악: <audio> 2개(A/B) — 재생 중인 곡은 그대로 두고 다음 곡을 미리 받아 두었다가 즉시 교체 */
+  function musicEls(){
+    if (A.els[0]) return A.els;
+    A.els[0] = mkAudio('bgmA');
+    A.els[1] = mkAudio('bgmB');
+    A.volWritable = volumeWritable(A.els[0]);
+    if (A.volWritable) A.els.forEach((e) => { try { e.volume = A.vol; } catch (err) {} });
+    return A.els;
+  }
+  const curEl = () => A.els[A.cur];
+
+  function setSrc(el, file){
+    if (!el || el.getAttribute('data-file') === file) return;
+    el.setAttribute('data-file', file);
+    el.src = file;
+    try { el.load(); } catch (e) {}
   }
 
-  function ensureMusic(){
-    if (A.el) return A.el;
-    const elA = document.createElement('audio');
-    elA.id = 'bgm'; elA.loop = true; elA.preload = 'auto';
-    elA.setAttribute('playsinline', ''); elA.setAttribute('aria-hidden', 'true');
-    elA.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
-    document.body.appendChild(elA);
-    A.nativeVol = FORCE_BAKE ? false : volumeIsWritable(elA);
-    A.el = elA;
-    return elA;
+  function playCurrent(){
+    const el = curEl();
+    if (!el) return;
+    el.muted = false;
+    if (A.volWritable) { try { el.volume = A.vol; } catch (e) {} }
+    try {
+      const p = el.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
   }
 
-  function setTrackSrc(play){
-    const elA = ensureMusic();
-    let src = null;
-    try { src = musicUrl(A.track); } catch (e) { return; }
-    elA.src = src;
-    if (A.nativeVol) { try { elA.volume = A.vol; } catch (e) {} }
-    try { elA.load(); } catch (e) {}
-    if (play){
-      try {
-        const p = elA.play();
-        if (p && p.catch) p.catch(() => {});
-      } catch (e) {}
-    }
+  /* 곡 전환 — 이전 곡 정지 + 다음 곡(이미 버퍼링됨) 즉시 재생. 루프·재시작 없음 */
+  function switchTrack(idx, play){
+    musicEls();
+    const prev = curEl();
+    A.cur = 1 - A.cur;
+    const el = curEl();
+    A.track = idx;
+    setSrc(el, TRACKS[idx].file);
+    try { el.currentTime = 0; } catch (e) {}
+    if (play) playCurrent();
+    if (prev) { try { prev.pause(); } catch (e) {} }
+    preloadNext();
+    render();
+  }
+
+  function preloadNext(){
+    if (!A.els[0]) return;
+    const n = TRACKS[MUSIC.peek(1)];
+    const idle = A.els[1 - A.cur];
+    if (n && idle) setSrc(idle, n.file);
   }
 
   function startMusic(){
     if (!A.on) return;
     setSession();
-    setTrackSrc(true);
-    A.playing = !!(A.el && !A.el.paused);
-    warmTracks();
+    musicEls();
+    const el = curEl();
+    if (el.getAttribute('data-file') !== TRACKS[A.track].file){
+      setSrc(el, TRACKS[A.track].file);
+      try { el.currentTime = 0; } catch (e) {}
+    }
+    playCurrent();
   }
   function stopMusic(){
-    if (A.el) { try { A.el.pause(); } catch (e) {} }
-    A.playing = false;
-  }
-
-  function bakeMusic(){
-    const elA = A.el;
-    if (!elA || A.nativeVol || !A.on || A.vol <= 0) return;
-    const wasPlaying = !elA.paused;
-    const pos = elA.currentTime || 0;
-    let src = null;
-    try { src = musicUrl(A.track); } catch (e) { return; }
-    elA.addEventListener('loadedmetadata', () => { try { elA.currentTime = pos % (A.loopDur || 1); } catch (e) {} }, { once:true });
-    elA.src = src;
-    try { elA.load(); } catch (e) {}
-    if (wasPlaying){ const p = elA.play(); if (p && p.catch) p.catch(() => {}); }
-  }
-  function queueBake(){
-    if (!A.el || A.nativeVol) return;
-    clearTimeout(A.bakeTimer);
-    A.bakeTimer = setTimeout(bakeMusic, 170);
+    (A.els || []).forEach((el) => { if (el) { try { el.pause(); } catch (e) {} } });
   }
   function applyVolume(){
-    if (A.el && A.nativeVol) { try { A.el.volume = A.vol; } catch (e) {} }
-    if (!A.nativeVol) queueBake();
+    if (!A.volWritable) return;
+    (A.els || []).forEach((el) => { if (el) { try { el.volume = A.vol; } catch (e) {} } });
   }
 
-  /* ---- 효과음: 16-bit PCM WAV → 전용 <audio> 3개 풀 ---- */
-  const SFX = { built:false, urls:{}, pool:[], i:0, count:0, log:[], silent:null, on: db.settings.sfx !== false };
+  /* ---- 효과음: 실제 MP3 (차임 · 카운트다운 · 팡파르) ---- */
+  const SFX = { on: db.settings.sfx !== false, els: {}, count: 0, log: [] };
 
   function ensureSfx(){
-    if (SFX.built) return;
-    SFX.built = true;
-    try {
-      SFX.silent = urlOf(MX.sfxSilent(), 1).url;
-      SFX.urls.chime = urlOf(MX.sfxChime(), 1).url;
-      SFX.urls.tick = urlOf(MX.sfxTick(false), 1).url;
-      SFX.urls.tickHi = urlOf(MX.sfxTick(true), 1).url;
-      SFX.urls.fanfare = urlOf(MX.sfxFanfare(), 1).url;
-    } catch (e) {}
-    for (let k = 0; k < 3; k++){
-      const a = document.createElement('audio');
-      a.preload = 'auto';
-      a.setAttribute('playsinline', '');
-      a.setAttribute('aria-hidden', 'true');
-      a.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
-      if (SFX.silent) a.src = SFX.silent;
-      document.body.appendChild(a);
-      SFX.pool.push(a);
-    }
-  }
-  function unlockSfx(){
-    ensureSfx();
-    SFX.pool.forEach((a) => {
-      try {
-        if (SFX.silent) a.src = SFX.silent;
-        a.currentTime = 0;
-        const p = a.play();
-        if (p && p.then) p.then(() => { try { a.pause(); a.currentTime = 0; } catch (e) {} }).catch(() => {});
-      } catch (e) {}
+    if (SFX.els.chime) return;
+    ['chime', 'tick', 'fanfare'].forEach((k) => {
+      const a = mkAudio('sfx-' + k);
+      a.src = SFX_FILES[k];
+      SFX.els[k] = a;
     });
   }
+
+  /* 시작 제스처에서 무음 재생으로 오디오 요소를 열어 둔다(iOS 자동재생 정책) */
+  function unlockAudio(){
+    ensureSfx();
+    const idleEl = A.els[1 - A.cur];
+    const list = ['chime', 'tick', 'fanfare'].map((k) => SFX.els[k]).concat(idleEl ? [idleEl] : []);
+    list.forEach((a) => {
+      if (!a || a.getAttribute('data-unlocked')) return;
+      a.setAttribute('data-unlocked', '1');
+      const isMusic = (a === idleEl);
+      const done = () => {
+        try { a.pause(); a.currentTime = 0; } catch (e) {}
+        a.muted = false;
+        if (isMusic){ a.removeAttribute('data-file'); preloadNext(); }
+      };
+      try {
+        a.muted = true;
+        if (isMusic){ a.removeAttribute('data-file'); a.src = SFX_FILES.silence; }
+        const p = a.play();
+        if (p && p.then) p.then(done).catch(() => { a.muted = false; if (isMusic){ a.removeAttribute('data-file'); preloadNext(); } });
+        else done();
+      } catch (e) { a.muted = false; }
+    });
+  }
+
   function playSfx(kind){
     if (!SFX.on) return false;
     ensureSfx();
-    const src = SFX.urls[kind];
-    if (!src) return false;
+    const a = SFX.els[kind];
+    if (!a) return false;
     try {
-      const a = SFX.pool[SFX.i++ % SFX.pool.length];
-      a.src = src;
+      a.muted = false;
       a.currentTime = 0;
       const p = a.play();
       if (p && p.catch) p.catch(() => {});
@@ -1798,11 +1225,11 @@ const MX = (function(){
     } catch (e) { return false; }
   }
 
-  /* ---- 세션 셔플 + 다음 곡 미리 생성 ---- */
+  /* ---- 세션 셔플 (8곡 순서를 시작할 때마다 새로 섞는다) ---- */
   const MUSIC = {
     order: [], qi: 0,
     shuffle(){
-      const a = MX.TRACKS.map((_, i) => i);
+      const a = TRACKS.map((_, i) => i);
       for (let i = a.length - 1; i > 0; i--){
         const j = Math.floor(Math.random()*(i + 1));
         const t = a[i]; a[i] = a[j]; a[j] = t;
@@ -1816,28 +1243,14 @@ const MX = (function(){
   };
   MUSIC.shuffle();
   A.track = MUSIC.order[0];
-
-  function idle(fn, ms){
-    setTimeout(() => {
-      if ('requestIdleCallback' in window) window.requestIdleCallback(() => { try { fn(); } catch (e) {} }, { timeout: 1600 });
-      else { try { fn(); } catch (e) {} }
-    }, ms || 300);
-  }
-  function warmTracks(){
-    const a = MUSIC.peek(1), b = MUSIC.peek(2);
-    const c = MUSIC.peek(3);
-    idle(() => MX.render(a), 700);
-    idle(() => MX.render(b), 2200);
-    idle(() => MX.render(c), 4200);
-  }
+  let ORDER_USED = false;
 
   function applyTrack(idx, playNow){
-    A.track = idx;
+    const playing = playNow || S.running;
     db.settings.track = idx;
     store.write(db);
-    if (A.on && (playNow || S.running)) setTrackSrc(true);
-    warmTracks();
-    render();
+    if (playing && A.on) switchTrack(idx, true);
+    else { A.track = idx; preloadNext(); render(); }
   }
   function musicAdvance(){
     if (!MUSIC.order.length) return;
@@ -1857,7 +1270,7 @@ const MX = (function(){
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     if (S.running) keepAwake();
-    if (S.running && A.on && A.el && A.el.paused){ const p = A.el.play(); if (p && p.catch) p.catch(() => {}); }
+    if (S.running && A.on){ const el = curEl(); if (el && el.paused) playCurrent(); }
   });
 
   /* ================= 캐릭터 애니메이션 루프 ================= */
@@ -1974,10 +1387,10 @@ const MX = (function(){
     const s = streak();
     el.streakNum.textContent = s;
     const todayDone = !!db.days[todayKey()];
-    const tr = MX.TRACKS[A.track];
+    const tr = TRACKS[A.track];
     el.foot.textContent = todayDone
       ? ('오늘 완주 · 연속 ' + s + '일 · 총 ' + db.total + '회')
-      : ('7동작 · 7분 · 음악 ' + MX.TRACKS.length + '곡 셔플');
+      : ('7동작 · 7분 · 음악 ' + TRACKS.length + '곡 셔플');
 
     el.music.setAttribute('aria-pressed', A.on ? 'true' : 'false');
     el.music.setAttribute('aria-label', A.on ? '음악 끄기' : '음악 켜기');
@@ -1988,13 +1401,13 @@ const MX = (function(){
 
     if (el.sfxBtn) el.sfxBtn.setAttribute('aria-pressed', SFX.on ? 'true' : 'false');
     if (el.nowName) el.nowName.textContent = tr.name;
-    if (el.nowMeta) el.nowMeta.textContent = tr.bpm + ' BPM · ' + tr.tag;
+    if (el.nowMeta) el.nowMeta.textContent = tr.genre + ' · ' + mmssOf(tr.dur);
     if (el.nowBtn){
-      el.nowBtn.classList.toggle('is-live', S.running && A.on && !A.el?.paused);
+      el.nowBtn.classList.toggle('is-live', S.running && A.on && !(curEl() && curEl().paused));
       el.nowBtn.classList.toggle('is-off', !A.on);
     }
     if (el.trackNext){
-      const nx = MX.TRACKS[MUSIC.peek(1)];
+      const nx = TRACKS[MUSIC.peek(1)];
       if (nx) el.trackNext.setAttribute('aria-label', '다음 곡 · ' + nx.name);
     }
 
@@ -2020,13 +1433,15 @@ const MX = (function(){
     if (!S.started){
       S.started = true;
       S.startedAt = Date.now();
-      A.track = MUSIC.shuffle();          /* 운동을 시작할 때마다 8곡 순서를 새로 섞는다 */
+      if (ORDER_USED){ A.track = MUSIC.shuffle(); }   /* 새 운동을 시작할 때마다 8곡 순서를 다시 섞는다 */
+      ORDER_USED = true;
       db.settings.track = A.track;
       store.write(db);
       AN.t = 0;
     }
-    unlockSfx();
-    if (A.on) startMusic(); else ensureSfx();
+    musicEls();
+    unlockAudio();
+    if (A.on) startMusic();
     keepAwake();
     if (navigator.vibrate) navigator.vibrate(12);
     render();
@@ -2098,7 +1513,7 @@ const MX = (function(){
     S.remain = S.dur;
     AN.t = 0;
     stopMusic();
-    if (A.el) { try { A.el.currentTime = 0; } catch (e) {} }
+    (A.els || []).forEach((e) => { if (e) { try { e.currentTime = 0; } catch (err) {} } });
     releaseAwake();
     closeSheets();
     hideDone();
@@ -2215,14 +1630,15 @@ const MX = (function(){
     }).join('');
   }
   function buildMusicSheet(){
-    el.musicList.innerHTML = MX.TRACKS.map((t, k) => {
+    el.musicList.innerHTML = TRACKS.map((t, k) => {
       const on = k === A.track;
       return '<li><button class="sheet-row' + (on ? ' is-now' : '') + '" data-t="' + k + '">' +
         '<span class="r-no">' + (k+1) + '</span>' +
-        '<span class="r-txt"><b>' + t.name + (on ? ' · 재생 중' : '') + '</b><span>' + t.tag + ' · ' + t.key + '</span></span>' +
-        '<span class="r-time">' + t.bpm + '<br>BPM</span>' +
+        '<span class="r-txt"><b>' + t.name + (on ? ' · 재생 중' : '') + '</b><span>' + t.title + ' · ' + t.genre + '</span></span>' +
+        '<span class="r-time">' + mmssOf(t.dur) + '</span>' +
         '</button></li>';
-    }).join('');
+    }).join('') +
+    '<li class="m-credit">실제 음원 · Mixkit 무료 라이선스(상업·개인 사용 무료). 8곡을 매번 새로 섞어 동작마다 바꿔 재생합니다.</li>';
   }
 
   /* ---------------- main loop ---------------- */
@@ -2234,11 +1650,6 @@ const MX = (function(){
     animTick(now, dt);
 
     if (!S.running) return;
-    if (A.on && A.el && A.el.paused && now - A.lastPlayTry > 1500){
-      A.lastPlayTry = now;
-      const p = A.el.play();
-      if (p && p.catch) p.catch(() => {});
-    }
     S.remain = S.endAt - performance.now();
     if (S.remain <= 0){ S.remain = 0; advance(); return; }
     const sec = Math.ceil(S.remain/1000);
@@ -2364,10 +1775,15 @@ const MX = (function(){
   render();
   requestAnimationFrame(loop);
 
-  /* 첫 탭 전에 준비: 효과음 WAV + 첫 곡은 바로, 나머지는 유휴 시간에 */
-  setTimeout(() => { try { ensureSfx(); } catch (e) {} }, 200);
-  idle(() => { try { ensureMusic(); musicUrl(A.track); } catch (e) {} }, 350);
-  idle(() => warmTracks(), 1200);
+  /* 첫 탭 전에 준비: 효과음 3종 + 첫 곡·다음 곡 파일을 미리 받아 둔다 */
+  setTimeout(() => {
+    try {
+      ensureSfx();
+      musicEls();
+      setSrc(A.els[A.cur], TRACKS[A.track].file);
+      preloadNext();
+    } catch (e) {}
+  }, 250);
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
@@ -2375,37 +1791,32 @@ const MX = (function(){
 
   /* 검증용 읽기 전용 훅 */
   window.__lymph = {
-    build: 'v3 · 8트랙 · SVG 애니메이션',
-    bench(idx){
-      try {
-        MX.forget(idx);
-        const t0 = performance.now();
-        const mix = MX.render(idx);
-        return { idx: idx, ms: +(performance.now() - t0).toFixed(1), seconds: +(mix.length/MX.SR).toFixed(2) };
-      } catch (e) { return { idx: idx, error: String(e) }; }
-    },
+    build: 'v4 · MP3 8곡 · 실제 알림음 · SVG 애니메이션',
     get state(){
       return { step:S.i, phase:S.phase, running:S.running, remain:Math.round(S.remain),
                dur:S.dur, mode:S.mode, done:[...S.done], started:S.started };
     },
     get audio(){
-      const tr = MX.TRACKS[A.track];
+      const tr = TRACKS[A.track];
+      const el = curEl();
+      const name = (u) => String(u || '').split('/').pop();
+      const sfx = {};
+      Object.keys(SFX.els).forEach((k) => { sfx[k] = name(SFX.els[k].src); });
       return {
-        engine:'wav-audio-element',
+        engine: 'mp3-audio-element',
         session: (navigator.audioSession ? navigator.audioSession.type : 'none'),
-        playing: !!(A.el && !A.el.paused),
+        playing: !!(el && !el.paused),
         musicOn: A.on, sfxOn: SFX.on,
         volume: +A.vol.toFixed(3),
-        elementVolume: A.el ? A.el.volume : null,
-        nativeVolume: A.nativeVol,
-        wavBytes: A.wavBytes,
-        loopSeconds: +(A.loopDur || 0).toFixed(3),
-        currentTime: A.el ? +A.el.currentTime.toFixed(2) : 0,
-        src: A.el ? String(A.el.src).slice(0, 12) : '',
-        track: A.track, trackName: tr ? tr.name : '', bpm: tr ? tr.bpm : 0,
+        elementVolume: el ? el.volume : null,
+        volumeWritable: !!A.volWritable,
+        currentTime: el ? +el.currentTime.toFixed(2) : 0,
+        elementDuration: el && isFinite(el.duration) ? +el.duration.toFixed(1) : 0,
+        src: name(el && el.src),
+        preloaded: name(A.els[1 - A.cur] && A.els[1 - A.cur].src),
+        track: A.track, trackName: tr ? tr.name : '', title: tr ? tr.title : '', trackDur: tr ? tr.dur : 0,
         order: MUSIC.order.slice(), queue: MUSIC.qi,
-        sfxCount: SFX.count, sfxLog: SFX.log.slice(-14), sfxElements: SFX.pool.length,
-        urls: A.urls.size
+        sfxCount: SFX.count, sfxLog: SFX.log.slice(-14), sfx
       };
     },
     get anim(){
@@ -2420,10 +1831,10 @@ const MX = (function(){
       };
     },
     mini(key, t){ return CH.mini(key, t == null ? 0.25 : t); },
-    audioElement(){ return A.el; },
-    sfxElements(){ return SFX.pool; },
-    sfxUrls(){ return Object.assign({}, SFX.urls); },
-    tracks: MX.TRACKS.map((t) => ({ id:t.id, name:t.name, bpm:t.bpm, tag:t.tag, key:t.key })),
+    audioElement(){ const e = curEl(); return e; },
+    sfxElements(){ return Object.keys(SFX.els).map((k) => SFX.els[k]); },
+
+    tracks: TRACKS.map((t, i) => ({ i:i, slug:t.slug, name:t.name, title:t.title, genre:t.genre, dur:t.dur, file:t.file })),
     skip(ms){ if (S.running) S.endAt = performance.now() + Math.max(0, ms); },
     steps: STEPS.map((s) => s.name)
   };
