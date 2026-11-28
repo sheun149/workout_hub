@@ -10,7 +10,8 @@ timer/
 ├── manifest.json         PWA 매니페스트
 ├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v3)
 ├── icon-192.png · icon-512.png · icon-maskable-512.png
-└── images/               (v2까지 쓰던 정적 일러스트 · v3에서는 사용하지 않음)
+├── images/               (v2까지 쓰던 정적 일러스트 · v3에서는 사용하지 않음)
+└── tools/verify_v3.py    실제 Chrome 자동 검증 (63개 항목)
 ```
 
 ## 여는 방법

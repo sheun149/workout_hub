@@ -448,17 +448,7 @@ img{display:block;max-width:100%}
 
         <path id="c-torso" d="M89 183 L111 183 L111 123 Q100 116 89 123 Z" fill="#40D9B5"/>
 
-        <g id="c-arm0">
-          <line x1="84" y1="126" x2="84" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <line x1="84" y1="160" x2="84" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="84" cy="188" r="5.7" fill="#F8CDAC"/>
-        </g>
-        <g id="c-arm1">
-          <line x1="116" y1="126" x2="116" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <line x1="116" y1="160" x2="116" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="116" cy="188" r="5.7" fill="#F8CDAC"/>
-        </g>
-
+                
         <g id="c-head">
           <line id="c-neck" x1="100" y1="115" x2="100" y2="90" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
           <circle id="c-bun" cx="115" cy="72" r="8.8" fill="#3B2C30"/>
@@ -469,6 +459,17 @@ img{display:block;max-width:100%}
           <ellipse id="c-eye0" cx="93.2" cy="94" rx="1.85" ry="2.4" fill="#2A2320"/>
           <ellipse id="c-eye1" cx="106.8" cy="94" rx="1.85" ry="2.4" fill="#2A2320"/>
           <path id="c-smile" d="M95.4 100.6 Q100 104.4 104.6 100.6" fill="none" stroke="#B4634F" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+
+<g id="c-arm0">
+          <line x1="84" y1="126" x2="84" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
+          <line x1="84" y1="160" x2="84" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="84" cy="188" r="5.7" fill="#F8CDAC"/>
+        </g>
+<g id="c-arm1">
+          <line x1="116" y1="126" x2="116" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
+          <line x1="116" y1="160" x2="116" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="116" cy="188" r="5.7" fill="#F8CDAC"/>
         </g>
 
         <line id="c-club" x1="120" y1="180" x2="150" y2="200" stroke="#7C8F8A" stroke-width="3" stroke-linecap="round" opacity="0"/>
@@ -737,7 +738,7 @@ const CH = (function(){
     const e = 0.5 - 0.5*Math.cos(TAU * t);
     const hip = { x: CX, y: HIP0 - 9*e };
     const hy = lerp(hip.y + 8, 46, e);
-    const hx = lerp(21, 10, e);
+    const hx = lerp(18, 27, e);
     return build({
       hip, lean: 0, headDY: -1.2*e,
       feet:[{x:CX-15,y:ANKLE-8*e,ang:-18*e},{x:CX+15,y:ANKLE-8*e,ang:18*e}],
