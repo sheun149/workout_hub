@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v6 · 정적 일러스트 + 실제 MP3) */
-const VERSION = 'lymph-timer-v6';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v7 · 정적 일러스트 + 실제 MP3) */
+const VERSION = 'lymph-timer-v7';
 const CORE = [
   './',
   './index.html',
@@ -8,12 +8,12 @@ const CORE = [
   './icon-512.png',
   './icon-maskable-512.png',
   './images/01-bounce.webp',
-  './images/02-tiptoe-reach.webp',
+  './images/02-side-push.webp',
   './images/03-arm-swing.webp',
-  './images/04-torso-twist.webp',
+  './images/04-high-twist.webp',
   './images/05-golf-swing.webp',
-  './images/06-wide-squat.webp',
-  './images/07-hip-sway.webp'
+  './images/06-good-morning-squat.webp',
+  './images/07-body-wave.webp'
 ];
 
 self.addEventListener('install', (e) => {

@@ -1,4 +1,4 @@
-# 아침 순환운동 · 7분 타이머 (v6)
+# 아침 순환운동 · 7분 타이머 (v7)
 
 림프 순환을 깨우는 아침 7동작을 **1분씩 자동으로 넘겨주는** 모바일 PWA입니다.
 외부 라이브러리 없이 **단일 `index.html` + 음원 MP3 + 정적 일러스트** 로 동작합니다.
@@ -12,11 +12,11 @@
 timer/
 ├── index.html            앱 전체(마크업·스타일·로직 내장, 약 107KB)
 ├── manifest.json         PWA 매니페스트
-├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v6)
+├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v7)
 ├── audio/                실제 음원 MP3 8곡 + 알림음 3종 (10MB)
 ├── icon-192.png · icon-512.png · icon-maskable-512.png
 ├── images/               동작별 정적 일러스트 PNG 7장 + WebP 7개 (720×1192)
-└── tools/verify_v6.py    실제 Chrome 자동 검증 (45개 항목)
+└── tools/verify_v7.py    실제 Chrome 자동 검증 (45개 항목)
 ```
 
 ## 여는 방법
@@ -34,7 +34,7 @@ timer/
 
 | 구간 | 내용 |
 |---|---|
-| 7동작 자동 진행 | ① 제자리 바운스 ② 까치발 팔 뻗기 ③ 암 스윙 ④ 상체 비틀기 ⑤ 골프 스윙 ⑥ 와이드 스쿼트 호흡 ⑦ 골반 흔들기 |
+| 7동작 자동 진행 | ① 제자리 바운스 ② 좌우 밀기 ③ 한팔씩 위로 스윙 ④ 상체 비틀기 ⑤ 골프 스윙 ⑥ 굿모닝 스쿼트 ⑦ 바디 웨이브 |
 | 그림 | **정적 일러스트 7장**만 표시(애니메이션 없음). 동작이 바뀌면 그림이 바뀌고, 휴식에는 흐려짐 |
 | 타이머 | 동작당 60초 기본, 원형 프로그레스 링 + 큰 숫자. 마지막 3초는 큰 카운트다운 |
 | 모드 | `60초 연속`(총 7분) / `45초 운동 + 15초 휴식`(총 6분 45초) |
@@ -86,16 +86,16 @@ timer/
 
 ## 검증
 
-`tools/verify_v6.py` — 실제 Chrome(Playwright)으로 45개 항목 자동 검사.
+`tools/verify_v7.py` — 실제 Chrome(Playwright)으로 45개 항목 자동 검사.
 
 ```bash
 export LD_LIBRARY_PATH=/workspace/.sysroot/usr/lib/x86_64-linux-gnu
 export TMPDIR=/workspace/.tmp
 export FONTCONFIG_FILE=/workspace/.config/fontconfig/fonts.conf
-python3 tools/verify_v6.py
+python3 tools/verify_v7.py
 ```
 
 - 7동작 정적 그림 로딩·전환(7장 모두 다른 파일)·운동 중 그림 고정·애니메이션 파일 요청 0건 확인
 - 8곡 MP3 파일·길이(98~108초)·전환·자동 전환·셔플 순서, 다음 곡 프리로드, loop 미사용 확인
 - 차임·카운트다운·팡파르 트리거, 음악 OFF 시 알림음 유지, 알림음 OFF 확인
-- 콘솔 오류 0건, 가로 넘침 0px(360/390/430), 한 화면에 들어감, PWA 캐시 v6
+- 콘솔 오류 0건, 가로 넘침 0px(360/390/430), 한 화면에 들어감, PWA 캐시 v7
