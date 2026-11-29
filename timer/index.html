@@ -964,7 +964,7 @@ function mmssOf(sec){
   function buildTimeline(){
     el.timeline.innerHTML = STEPS.map((s, k) =>
       '<li><button class="tl-btn" data-i="' + k + '" aria-label="' + (k+1) + '. ' + s.name + '">' +
-      '<span class="tl-fig"><img src="./images/' + s.file + '.png" alt="" loading="lazy"></span>' +
+      '<span class="tl-fig"><img src="./images/' + s.file + '.webp" alt="" loading="lazy"></span>' +
       '<span class="n">' + (k+1) + '</span>' + TICK + '</button></li>'
     ).join('');
   }
@@ -1300,7 +1300,7 @@ function mmssOf(sec){
       const dur = S.mode === 'interval' ? '45초 + 15초' : '60초';
       return '<li><button class="sheet-row' + (k === displayIndex() ? ' is-now' : '') + '" data-i="' + k + '">' +
         '<span class="r-no">' + (k+1) + '</span>' +
-        '<span class="r-thumb"><img src="./images/' + s.file + '.png" alt="" loading="lazy"></span>' +
+        '<span class="r-thumb"><img src="./images/' + s.file + '.webp" alt="" loading="lazy"></span>' +
         '<span class="r-txt"><b>' + s.name + '</b><span>' + s.ko + '</span></span>' +
         '<span class="r-time">' + s.reps + '<br>' + dur + '</span>' +
         '</button></li>';
