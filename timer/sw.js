@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v7 · 정적 일러스트 + 실제 MP3) */
-const VERSION = 'lymph-timer-v7';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v8 · 정적 일러스트 + 실제 MP3) */
+const VERSION = 'lymph-timer-v8';
 const CORE = [
   './',
   './index.html',
