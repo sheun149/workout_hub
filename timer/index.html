@@ -136,12 +136,9 @@ img{display:block;max-width:100%}
   box-shadow:0 1px 2px rgba(11,33,28,.04),0 10px 30px rgba(11,33,28,.07);
   transform:translateZ(0);
 }
-.figure svg.stage{display:none}
-.figure .p-img,.figure .a-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s var(--ease)}
-.figure .a-img{opacity:0}
-.figure .a-img.is-on{opacity:1}
-.figure.is-rest .p-img,.figure.is-rest .a-img{opacity:.55;filter:saturate(.4)}
-.figure.is-rest .a-img{opacity:0}
+.figure picture{position:absolute;inset:0;display:block}
+.figure .p-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;-webkit-touch-callout:none;transition:opacity .28s var(--ease)}
+.figure.is-rest .p-img{opacity:.45;filter:saturate(.35)}
 /* 동작 설명 */
 .copy{position:relative}
 .copy .guide{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin-top:4px;font-weight:500;letter-spacing:-.01em}
@@ -431,69 +428,10 @@ img{display:block;max-width:100%}
 
   <div class="main">
   <section class="hero">    <figure class="figure" id="figure">
-      <svg class="stage" id="stage" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="제자리 바운스 동작 애니메이션">
-        <defs>
-          <radialGradient id="gGlow" cx="0.5" cy="0.18" r="0.8">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
-            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect id="c-bg" x="0" y="0" width="200" height="300" fill="#FDFBF7"/>
-        <rect x="0" y="0" width="200" height="300" fill="url(#gGlow)" opacity=".5" pointer-events="none"/>
-        <ellipse id="c-shadow" cx="100" cy="271" rx="34" ry="7.4" fill="#0B211C" opacity=".11"/>
-
-        <g id="c-leg0">
-          <line x1="86" y1="186" x2="86" y2="228" stroke="#0E8471" stroke-width="14" stroke-linecap="round"/>
-          <line x1="86" y1="228" x2="86" y2="265" stroke="#0E8471" stroke-width="11.5" stroke-linecap="round"/>
-          <ellipse cx="87" cy="268" rx="9.4" ry="4.4" fill="#FFFFFF"/>
-        </g>
-        <g id="c-leg1">
-          <line x1="114" y1="186" x2="114" y2="228" stroke="#0E8471" stroke-width="14" stroke-linecap="round"/>
-          <line x1="114" y1="228" x2="114" y2="265" stroke="#0E8471" stroke-width="11.5" stroke-linecap="round"/>
-          <ellipse cx="113" cy="268" rx="9.4" ry="4.4" fill="#FFFFFF"/>
-        </g>
-
-        <g id="c-armB0">
-          <line x1="84" y1="126" x2="84" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <line x1="84" y1="160" x2="84" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="84" cy="188" r="5.7" fill="#F8CDAC"/>
-        </g>
-        <g id="c-armB1">
-          <line x1="116" y1="126" x2="116" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <line x1="116" y1="160" x2="116" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="116" cy="188" r="5.7" fill="#F8CDAC"/>
-        </g>
-
-        <path id="c-torso" d="M89 183 L111 183 L111 123 Q100 116 89 123 Z" fill="#40D9B5"/>
-
-                
-        <g id="c-head">
-          <line id="c-neck" x1="100" y1="115" x2="100" y2="90" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <circle id="c-bun" cx="115" cy="72" r="8.8" fill="#3B2C30"/>
-          <circle id="c-hair" cx="100" cy="88" r="23.3" fill="#3B2C30"/>
-          <circle id="c-face" cx="100" cy="91.6" r="22" fill="#F8CDAC"/>
-          <ellipse id="c-blush0" cx="88.6" cy="100" rx="3.4" ry="2" fill="#FF9E86" opacity=".33"/>
-          <ellipse id="c-blush1" cx="111.4" cy="100" rx="3.4" ry="2" fill="#FF9E86" opacity=".33"/>
-          <ellipse id="c-eye0" cx="93.2" cy="94" rx="1.85" ry="2.4" fill="#2A2320"/>
-          <ellipse id="c-eye1" cx="106.8" cy="94" rx="1.85" ry="2.4" fill="#2A2320"/>
-          <path id="c-smile" d="M95.4 100.6 Q100 104.4 104.6 100.6" fill="none" stroke="#B4634F" stroke-width="1.6" stroke-linecap="round"/>
-        </g>
-
-<g id="c-arm0">
-          <line x1="84" y1="126" x2="84" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <line x1="84" y1="160" x2="84" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="84" cy="188" r="5.7" fill="#F8CDAC"/>
-        </g>
-<g id="c-arm1">
-          <line x1="116" y1="126" x2="116" y2="160" stroke="#F8CDAC" stroke-width="9" stroke-linecap="round"/>
-          <line x1="116" y1="160" x2="116" y2="186" stroke="#F8CDAC" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="116" cy="188" r="5.7" fill="#F8CDAC"/>
-        </g>
-
-        <line id="c-club" x1="120" y1="180" x2="150" y2="200" stroke="#7C8F8A" stroke-width="3" stroke-linecap="round" opacity="0"/>
-      </svg>
-      <img class="p-img" id="posterImg" alt="" aria-hidden="true">
-      <img class="a-img" id="animImg" alt="">
+      <picture>
+        <source id="figureSrc" type="image/webp" srcset="./images/01-bounce.webp">
+        <img class="p-img" id="figureImg" src="./images/01-bounce.png" alt="제자리 바운스 자세 일러스트" draggable="false">
+      </picture>
       <span class="counter" id="counter">1 / 7</span>
       <span class="rest-tag" id="restTag">휴식 중</span>
     </figure>
@@ -642,326 +580,6 @@ img{display:block;max-width:100%}
 
 <script>
 /* ==================================================================
-   1. 캐릭터 애니메이션 — 7동작 실시간 SVG 리깅
-   ================================================================== */
-const CH = (function(){
-  'use strict';
-  const TAU = Math.PI * 2, D2R = Math.PI / 180;
-  const CX = 100, GROUND = 272, ANKLE = 265, HIP0 = 183;
-  const UA = 34, FA = 33, TH = 43, SH = 40, TORSO = 66, HR = 21.5, SHW = 15, HPW = 15;
-  const COL = {
-    skin:'#F8CDAC', hair:'#3B2C30', hairHi:'#4A383C', shirt:'#40D9B5', shirtS:'#22B492',
-    tight:'#0E8471', shoe:'#FFFFFF', sole:'#31C4A4', blush:'#FF9E86', eye:'#2A2320'
-  };
-  const lerp = (a,b,t) => a + (b-a)*t;
-  const clamp = (v,a,b) => v < a ? a : (v > b ? b : v);
-
-  /* 두 관절 IK — 몸 중심에서 바깥쪽으로 꺾이도록 선택 */
-  function joint(a, tgt, l1, l2, cx){
-    let dx = tgt.x - a.x, dy = tgt.y - a.y;
-    let d = Math.hypot(dx, dy) || 0.0001;
-    const md = l1 + l2 - 0.6;
-    let end = tgt;
-    if (d > md){
-      end = { x: a.x + dx/d*md, y: a.y + dy/d*md };
-      dx = end.x - a.x; dy = end.y - a.y; d = md;
-    }
-    const base = Math.atan2(dy, dx);
-    const al = Math.acos(clamp((l1*l1 + d*d - l2*l2) / (2*l1*d), -1, 1));
-    const e1 = { x: a.x + l1*Math.cos(base + al), y: a.y + l1*Math.sin(base + al) };
-    const e2 = { x: a.x + l1*Math.cos(base - al), y: a.y + l1*Math.sin(base - al) };
-    return { j: Math.abs(e1.x - cx) >= Math.abs(e2.x - cx) ? e1 : e2, end: end };
-  }
-
-  function torsoPath(P){
-    const { hip, shC, nx, ny, ux, uy, shW } = P;
-    const hipHalf = P.bodyHip;
-    const rT = { x: shC.x + nx*shW,        y: shC.y + ny*shW };
-    const lT = { x: shC.x - nx*shW,        y: shC.y - ny*shW };
-    const rH = { x: hip.x + nx*hipHalf,    y: hip.y + ny*hipHalf };
-    const lH = { x: hip.x - nx*hipHalf,    y: hip.y - ny*hipHalf };
-    const mR = { x: (rT.x+rH.x)/2 + nx*2.6, y: (rT.y+rH.y)/2 + ny*2.6 };
-    const mL = { x: (lT.x+lH.x)/2 - nx*2.6, y: (lT.y+lH.y)/2 - ny*2.6 };
-    const topC = { x: shC.x + ux*5.5, y: shC.y + uy*5.5 };
-    const botC = { x: hip.x - ux*4.5, y: hip.y - uy*4.5 };
-    const n = (v) => v.toFixed(1);
-    return `M${n(rH.x)} ${n(rH.y)} Q${n(mR.x)} ${n(mR.y)} ${n(rT.x)} ${n(rT.y)} ` +
-           `Q${n(topC.x)} ${n(topC.y)} ${n(lT.x)} ${n(lT.y)} ` +
-           `Q${n(mL.x)} ${n(mL.y)} ${n(lH.x)} ${n(lH.y)} ` +
-           `Q${n(botC.x)} ${n(botC.y)} ${n(rH.x)} ${n(rH.y)}Z`;
-  }
-
-  function build(o){
-    const lean = o.lean || 0, L = lean * D2R;
-    const ux = Math.sin(L), uy = -Math.cos(L);
-    const nx = Math.cos(L), ny = Math.sin(L);
-    const hip = o.hip;
-    const neck = { x: hip.x + ux*TORSO,        y: hip.y + uy*TORSO };
-    const shC  = { x: hip.x + ux*(TORSO-8),    y: hip.y + uy*(TORSO-8) };
-    const shW  = o.shW || SHW, hipHalf = o.hipHalf || HPW;
-    const shL = { x: shC.x - nx*shW*0.94, y: shC.y - ny*shW*0.94 };
-    const shR = { x: shC.x + nx*shW*0.94, y: shC.y + ny*shW*0.94 };
-    const head = { x: neck.x + ux*(HR+2) + (o.headDX||0), y: neck.y + uy*(HR+2) + (o.headDY||0) };
-    const hipL = { x: hip.x - nx*hipHalf*0.82, y: hip.y - ny*hipHalf*0.82 };
-    const hipR = { x: hip.x + nx*hipHalf*0.82, y: hip.y + ny*hipHalf*0.82 };
-    const feet = o.feet || [{x:CX-14,y:ANKLE,ang:-8},{x:CX+14,y:ANKLE,ang:8}];
-    const legs = [0,1].map((i) => {
-      const hp = i ? hipR : hipL;
-      const k = joint(hp, feet[i], TH, SH, hip.x);
-      return { hip:hp, knee:k.j, ankle:k.end, ang:feet[i].ang||0 };
-    });
-    const arms = [0,1].map((i) => {
-      const s = i ? shR : shL;
-      const h = o.hands[i];
-      const k = joint(s, h, UA, FA, hip.x);
-      return { sh:s, el:k.j, hand:k.end, sc:(h.s||1) };
-    });
-    const P = { hip, neck, shC, shL, shR, head, legs, arms, shW, hipHalf, bodyHip:(o.bodyHip||13),
-                nx, ny, ux, uy, lean, depth:o.depth||1, extra:o.extra||null,
-                gx:(feet[0].x + feet[1].x)/2 };
-    P.torso = torsoPath(P);
-    const footY = Math.max(feet[0].y, feet[1].y);
-    const lift = clamp((ANKLE - footY) / 18, 0, 1);
-    P.shadow = { rx: 34*(1 - 0.16*lift), ry: 7.4*(1 - 0.16*lift), op: 0.11*(1 - 0.45*lift) };
-    return P;
-  }
-
-  /* ---------------- 동작별 포즈 ---------------- */
-  function poseIdle(t){
-    const br = Math.sin(TAU * t / 3.6);
-    const sw = Math.sin(TAU * t / 7.8);
-    const hip = { x: CX + 1.4*sw, y: HIP0 + 0.9*br };
-    return build({
-      hip, lean: 1.1*sw, headDX: 0.9*sw, headDY: -0.5*br,
-      feet:[{x:CX-16,y:ANKLE,ang:-8},{x:CX+16,y:ANKLE,ang:8}],
-      hands:[{x:CX-23-1.2*sw, y:hip.y+9},{x:CX+23-1.2*sw, y:hip.y+9}]
-    });
-  }
-
-  /* 1 · 제자리 바운스 — 두 번 튀고 착지에서 무릎이 살짝 접힌다 */
-  function poseBounce(t){
-    const b = Math.abs(Math.sin(Math.PI * 2 * t));
-    const lift = 17 * Math.pow(b, 0.85);
-    const hip = { x: CX, y: HIP0 - lift + 8*(1-b) };
-    return build({
-      hip, lean: 0, headDY: -1.5*b,
-      feet:[{x:CX-16,y:ANKLE - lift*0.8,ang:-12},{x:CX+16,y:ANKLE - lift*0.8,ang:12}],
-      hands:[-1,1].map((sd,i) => {
-        const sA = Math.sin(TAU*2*t + (i ? Math.PI : 0));
-        const up = Math.max(0, sA) * (0.5 + 0.5*b);
-        return { x: CX + sd*(27 - 2*up), y: hip.y + 10 - 13*up, s: 1 + 0.05*up };
-      }),
-      depth: 1
-    });
-  }
-
-  /* 2 · 까치발 팔 뻗기 — 뒤꿈치 들고 양팔 머리 위로 */
-  function poseReach(t){
-    const e = 0.5 - 0.5*Math.cos(TAU * t);
-    const hip = { x: CX, y: HIP0 - 9*e };
-    const hy = lerp(hip.y + 8, 46, e);
-    const hx = lerp(18, 33, e);
-    return build({
-      hip, lean: 0, headDY: -1.2*e,
-      feet:[{x:CX-15,y:ANKLE-8*e,ang:-18*e},{x:CX+15,y:ANKLE-8*e,ang:18*e}],
-      hands:[{x:CX-hx, y:hy},{x:CX+hx, y:hy}]
-    });
-  }
-
-  /* 3 · 암 스윙 — 앞으로는 가슴 앞, 뒤로는 엉덩이 뒤(깊이로 구분) */
-  function poseSwing(t){
-    const s = Math.sin(TAU * t);
-    const fwd = s >= 0;
-    const th = (fwd ? 80 : 50) * s * D2R;
-    const hip = { x: CX, y: HIP0 - 3*Math.max(0, s) };
-    const shY = hip.y - 58;
-    const hy = shY + 64*Math.cos(th) + (fwd ? 0 : 8);
-    const hx = fwd ? 19 + 3*s : 26;
-    return build({
-      hip, lean: 2.2*s, headDY: -1.5*s,
-      feet:[{x:CX-16,y:ANKLE,ang:-7},{x:CX+16,y:ANKLE,ang:7}],
-      hands:[{x:CX-hx, y:hy, s:fwd?1.06:0.92},{x:CX+hx, y:hy, s:fwd?1.06:0.92}],
-      depth: fwd ? 1 : -1
-    });
-  }
-
-  /* 4 · 상체 비틀기 — 골반 고정, 어깨·팔이 좌우로 회전 */
-  function poseTwist(t){
-    const r = Math.sin(TAU * t);
-    const ph = 44 * r * D2R;
-    const c = Math.cos(ph), sn = Math.sin(ph);
-    const hip = { x: CX, y: HIP0 + 1.6*Math.abs(r) };
-    const shY = hip.y - 58;
-    const reach = 72;
-    const hands = [-1, 1].map((sd) => ({
-      x: CX + sd*reach*c*0.92 + 4.2*r,
-      y: shY + 17 + sd*(-6*r) + 2*Math.abs(r),
-      s: 1 + 0.055*sn*sd
-    }));
-    return build({
-      hip, lean: -2.4*r, headDX: -1.6*r,
-      feet:[{x:CX-16,y:ANKLE,ang:-9},{x:CX+16,y:ANKLE,ang:9}],
-      hands, shW: 15.5*(0.76 + 0.24*Math.abs(c))
-    });
-  }
-
-  /* 5 · 골프 스윙 — 양손 모아 대각선 아래→위 */
-  function poseGolf(t){
-    const u = 0.5 - 0.5*Math.cos(TAU * t);
-    const hip = { x: lerp(CX+5, CX-5, u), y: HIP0 + 7*Math.sin(Math.PI*u) };
-    const hx = lerp(136, 60, u), hy = lerp(194, 74, u);
-    return build({
-      hip, lean: lerp(8, -10, u), headTilt: 0, headDY: lerp(1, -2, u),
-      feet:[{x:CX-15,y:ANKLE,ang:-7},{x:CX+16,y:ANKLE,ang:7}],
-      hands:[{x:hx-2.4, y:hy},{x:hx+2.4, y:hy+1}],
-      extra:{ club:true }
-    });
-  }
-
-  /* 6 · 와이드 스쿼트 호흡 — 앉으며 팔 모으기 ↔ 일어서며 크게 벌리기 */
-  function poseSquat(t){
-    const b = 0.5 - 0.5*Math.cos(TAU * t);
-    const hip = { x: CX, y: HIP0 + 33*b };
-    const sy = hip.y - 60;
-    return build({
-      hip, lean: 0, headDY: 1.5*b, hipHalf: 11 + 5*b,
-      feet:[{x:CX-30-20*b,y:ANKLE,ang:-6-10*b},{x:CX+30+20*b,y:ANKLE,ang:6+10*b}],
-      hands:[{x:lerp(CX-54, CX-7, b), y:lerp(sy+20, hip.y-34, b)},
-             {x:lerp(CX+54, CX+7, b), y:lerp(sy+20, hip.y-34, b)}]
-    });
-  }
-
-  /* 7 · 골반 흔들기 — 골반 스웨이 + 상체 카운터 */
-  function poseSway(t){
-    const s = Math.sin(TAU * t);
-    const hip = { x: CX + 18*s, y: HIP0 + 2.8*Math.abs(s) };
-    return build({
-      hip, lean: -3.6*s, headDX: 2.2*s,
-      feet:[{x:CX-16,y:ANKLE,ang:-9},{x:CX+16,y:ANKLE,ang:9}],
-      hands:[{x:hip.x - 24 - 4*s, y:hip.y + 8},{x:hip.x + 24 - 4*s, y:hip.y + 8}]
-    });
-  }
-
-  const POSES = { bounce:poseBounce, reach:poseReach, swing:poseSwing,
-                  twist:poseTwist, golf:poseGolf, squat:poseSquat, sway:poseSway };
-
-  function pose(key, t, opts){
-    const f = POSES[key] || poseIdle;
-    const P = f(t || 0, opts || {});
-    P.blink = !!(opts && opts.blink);
-    P.key = key in POSES ? key : 'idle';
-    return P;
-  }
-
-  /* ---------------- SVG 갱신 ---------------- */
-  const E = {};
-  function ref(id){ return document.getElementById('c-' + id); }
-  function init(){
-    ['shadow','leg0','leg1','armB0','armB1','arm0','arm1','torso','neck','hair','face','bun',
-     'eye0','eye1','smile','blush0','blush1','club'].forEach((id) => { E[id] = ref(id); });
-  }
-  function line(el, a, b){
-    if (!el) return;
-    el.setAttribute('x1', a.x.toFixed(1)); el.setAttribute('y1', a.y.toFixed(1));
-    el.setAttribute('x2', b.x.toFixed(1)); el.setAttribute('y2', b.y.toFixed(1));
-  }
-  function drawArm(g, A){
-    if (!g) return;
-    const [ua, fa, hd] = g.children;
-    line(ua, A.sh, A.el);
-    line(fa, A.el, A.hand);
-    if (hd){ hd.setAttribute('cx', A.hand.x.toFixed(1)); hd.setAttribute('cy', A.hand.y.toFixed(1));
-             hd.setAttribute('r', (5.7*A.sc).toFixed(2)); }
-  }
-  function draw(P){
-    if (!E.torso || !P) return;
-    /* 그림자 */
-    if (E.shadow){
-      E.shadow.setAttribute('cx', P.gx.toFixed(1));
-      E.shadow.setAttribute('cy', (GROUND - 1).toFixed(1));
-      E.shadow.setAttribute('rx', P.shadow.rx.toFixed(1));
-      E.shadow.setAttribute('ry', P.shadow.ry.toFixed(1));
-      E.shadow.setAttribute('opacity', P.shadow.op.toFixed(3));
-    }
-    /* 다리 */
-    P.legs.forEach((L, i) => {
-      const g = E['leg' + i]; if (!g) return;
-      const th = g.children[0], sh = g.children[1], ft = g.children[2];
-      line(th, L.hip, L.knee); line(sh, L.knee, L.ankle);
-      if (ft){
-        const fx = L.ankle.x + (i ? -1.4 : 1.4), fy = L.ankle.y + 3.1;
-        ft.setAttribute('cx', fx.toFixed(1)); ft.setAttribute('cy', fy.toFixed(1));
-        ft.setAttribute('transform', 'rotate(' + L.ang.toFixed(1) + ' ' + fx.toFixed(1) + ' ' + fy.toFixed(1) + ')');
-      }
-    });
-    /* 팔 — 깊이에 따라 몸 앞/뒤 그룹으로 */
-    const back = P.depth < 0;
-    for (let i = 0; i < 2; i++){
-      const fg = E['arm' + i], bg = E['armB' + i];
-      if (fg) fg.style.display = back ? 'none' : '';
-      if (bg) bg.style.display = back ? '' : 'none';
-      drawArm(back ? bg : fg, P.arms[i]);
-    }
-    /* 몸통 */
-    E.torso.setAttribute('d', P.torso);
-    /* 목 · 머리 */
-    line(E.neck, { x: P.neck.x, y: P.neck.y - 3 }, P.head);
-    const h = P.head;
-    if (E.hair){ E.hair.setAttribute('cx', h.x.toFixed(1)); E.hair.setAttribute('cy', (h.y-2).toFixed(1)); E.hair.setAttribute('r', (HR*1.06).toFixed(1)); }
-    if (E.face){ E.face.setAttribute('cx', h.x.toFixed(1)); E.face.setAttribute('cy', (h.y+1.6).toFixed(1)); E.face.setAttribute('r', HR.toFixed(1)); }
-    if (E.bun){ E.bun.setAttribute('cx', (h.x + HR*0.7).toFixed(1)); E.bun.setAttribute('cy', (h.y - HR*0.82).toFixed(1)); E.bun.setAttribute('r', (HR*0.4).toFixed(1)); }
-    const ry = P.blink ? 0.7 : 2.4;
-    if (E.eye0){ E.eye0.setAttribute('cx', (h.x-6.8).toFixed(1)); E.eye0.setAttribute('cy', (h.y+3).toFixed(1)); E.eye0.setAttribute('ry', ry); }
-    if (E.eye1){ E.eye1.setAttribute('cx', (h.x+6.8).toFixed(1)); E.eye1.setAttribute('cy', (h.y+3).toFixed(1)); E.eye1.setAttribute('ry', ry); }
-    if (E.smile) E.smile.setAttribute('d',
-      'M' + (h.x-4.6).toFixed(1) + ' ' + (h.y+8.6).toFixed(1) +
-      ' Q' + h.x.toFixed(1) + ' ' + (h.y+12.4).toFixed(1) +
-      ' ' + (h.x+4.6).toFixed(1) + ' ' + (h.y+8.6).toFixed(1));
-    if (E.blush0){ E.blush0.setAttribute('cx', (h.x-11.4).toFixed(1)); E.blush0.setAttribute('cy', (h.y+8).toFixed(1)); }
-    if (E.blush1){ E.blush1.setAttribute('cx', (h.x+11.4).toFixed(1)); E.blush1.setAttribute('cy', (h.y+8).toFixed(1)); }
-    /* 골프 클럽 */
-    if (E.club){
-      if (P.extra && P.extra.club){
-        const A = P.arms[1];
-        const dx = A.hand.x - A.sh.x, dy = A.hand.y - A.sh.y, d = Math.hypot(dx,dy) || 1;
-        E.club.setAttribute('x1', A.hand.x.toFixed(1)); E.club.setAttribute('y1', A.hand.y.toFixed(1));
-        E.club.setAttribute('x2', (A.hand.x + dx/d*40).toFixed(1));
-        E.club.setAttribute('y2', (A.hand.y + dy/d*40).toFixed(1));
-        E.club.setAttribute('opacity', '0.5');
-      } else E.club.setAttribute('opacity', '0');
-    }
-  }
-
-  /* ---------------- 작은 썸네일용 SVG 문자열 ---------------- */
-  const n1 = (v) => v.toFixed(1);
-  function mini(key, t){
-    const P = pose(key, t);
-    let s = '';
-    s += '<ellipse cx="' + n1(P.gx) + '" cy="' + (GROUND-2) + '" rx="' + n1(P.shadow.rx) + '" ry="' + n1(P.shadow.ry) + '" fill="#0B211C" opacity=".10"/>';
-    P.legs.forEach((L) => {
-      s += '<path d="M' + n1(L.hip.x) + ' ' + n1(L.hip.y) + 'L' + n1(L.knee.x) + ' ' + n1(L.knee.y) + 'L' + n1(L.ankle.x) + ' ' + n1(L.ankle.y) + '" fill="none" stroke="' + COL.tight + '" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>';
-      const fx = L.ankle.x + 1.5, fy = L.ankle.y + 3;
-      s += '<ellipse cx="' + n1(fx) + '" cy="' + n1(fy) + '" rx="8.6" ry="4.2" fill="' + COL.shoe + '" transform="rotate(' + n1(L.ang) + ' ' + n1(fx) + ' ' + n1(fy) + ')"/>';
-    });
-    s += '<path d="' + P.torso + '" fill="' + COL.shirt + '"/>';
-    P.arms.forEach((A) => {
-      s += '<path d="M' + n1(A.sh.x) + ' ' + n1(A.sh.y) + 'L' + n1(A.el.x) + ' ' + n1(A.el.y) + 'L' + n1(A.hand.x) + ' ' + n1(A.hand.y) + '" fill="none" stroke="' + COL.skin + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
-      s += '<circle cx="' + n1(A.hand.x) + '" cy="' + n1(A.hand.y) + '" r="5" fill="' + COL.skin + '"/>';
-    });
-    const h = P.head;
-    s += '<path d="M' + n1(P.neck.x) + ' ' + n1(P.neck.y) + 'L' + n1(h.x) + ' ' + n1(h.y) + '" stroke="' + COL.skin + '" stroke-width="9" stroke-linecap="round"/>';
-    s += '<circle cx="' + n1(h.x + HR*0.7) + '" cy="' + n1(h.y - HR*0.82) + '" r="' + n1(HR*0.4) + '" fill="' + COL.hair + '"/>';
-    s += '<circle cx="' + n1(h.x) + '" cy="' + n1(h.y-2) + '" r="' + n1(HR*1.06) + '" fill="' + COL.hair + '"/>';
-    s += '<circle cx="' + n1(h.x) + '" cy="' + n1(h.y+1.6) + '" r="' + HR + '" fill="' + COL.skin + '"/>';
-    s += '<circle cx="' + n1(h.x-6.6) + '" cy="' + n1(h.y+3.2) + '" r="1.7" fill="' + COL.eye + '"/>';
-    s += '<circle cx="' + n1(h.x+6.6) + '" cy="' + n1(h.y+3.2) + '" r="1.7" fill="' + COL.eye + '"/>';
-    return '<svg viewBox="28 44 144 238" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + s + '</svg>';
-  }
-
-  return { init, draw, pose, mini, COL, CX, HIP0, ANKLE, GROUND };
-})();
-
-/* ==================================================================
    2. 음원 목록 — Mixkit Stock Music Free License (상업·개인 사용 무료)
    곡 길이 98~108초 · 96kbps MP3 · 한 동작(60초) 동안 루프 없이 재생
    ================================================================== */
@@ -996,48 +614,48 @@ function mmssOf(sec){
 
   /* ---------------- data ---------------- */
   const STEPS = [
-    { key:'bounce', name:'Lymphatic Hop', ko:'제자리 바운스', reps:'60~80회', bg:'#FDFBF7',
+    { key:'bounce', file:'01-bounce', name:'Lymphatic Hop', ko:'제자리 바운스', reps:'60~80회', bg:'#FDFBF7',
       guide:'무릎을 살짝 풀면서 발뒤꿈치만 1~2cm 들었다 톡 내려놓아요. 1초에 두 번, 점프가 아닌 가벼운 통통 튀기. 팔은 몸 옆에 두고 손가락 힘을 완전히 뺀 채 손목을 탈탈 털어 주세요.',
       details:[['발','골반 너비로 서서 발볼은 바닥에 붙이고 뒤꿈치만 들기. 양발이 공중에 떠서는 안 돼요.'],
                ['무릎','내려올 때 5~10도만 살짝 굽혔다 펴기. 깊게 앉지 않습니다.'],
                ['팔·손','팔은 몸에서 10~20cm 띄워 힘을 빼고, 손가락은 쫙 편 채 손목만 좌우로 탈탈. 바운스보다 조금 빠르게요.'],
                ['시선·호흡','정면을 보고 턱은 수평. 코로 들이쉬고 입으로 내쉬며 리듬 유지.'],
                ['주의','어깨를 으쓱 올리지 말고, 뒤꿈치를 소리 나게 찍지 않기.']] },
-    { key:'reach', name:'Side to Side Push', ko:'좌우 밀기', reps:'좌우 12~15회', bg:'#FBF4EE',
+    { key:'reach', file:'02-tiptoe-reach', name:'Side to Side Push', ko:'좌우 밀기', reps:'좌우 12~15회', bg:'#FBF4EE',
       guide:'두 발을 어깨보다 넓게 벌리고 두 손을 아랫배 앞에 모아요. 한쪽 무릎을 굽히며 골반과 상체를 그쪽으로 밀고, 반대쪽 다리는 쭉 펴 주세요. 좌우로 천천히 번갈아.',
       details:[['발','어깨너비 1.5배로 벌리고 발끝은 살짝 바깥. 미는 쪽 발바닥은 전체로 바닥을 누르고 반대쪽은 뒤꿈치가 살짝 들려도 괜찮아요.'],
                ['상체','미는 쪽으로 10~15도만 기울이고 가슴은 열어 두기. 등이 굽지 않게.'],
                ['손','손은 배 앞에서 모은 채 몸과 같이 이동. 미는 쪽으로 손끝이 밀리듯.'],
                ['호흡','밀 때 숨 내쉬고 가운데로 돌아올 때 들이쉬기.'],
                ['주의','무릎이 발끝보다 안쪽으로 들어가지 않게, 허리를 꺾지 않기.']] },
-    { key:'swing', name:'Arm Swing', ko:'한팔씩 위로 스윙', reps:'20~25회', bg:'#FCF8F5',
+    { key:'swing', file:'03-arm-swing', name:'Arm Swing', ko:'한팔씩 위로 스윙', reps:'20~25회', bg:'#FCF8F5',
       guide:'한쪽 팔을 머리 위로 크게 들어 올리고 반대쪽 팔은 옆에 내려 둬요. 좌우 번갈아 1초에 한 번씩. 팔이 올라갈 때 숨을 들이쉬고 내려올 때 내쉬세요.',
       details:[['팔','손바닥은 펴고 손끝은 위로. 팔꿈치를 살짝 굽힌 채 머리 옆을 스치듯 올리기.'],
                ['어깨','올라가는 쪽 어깨가 귀에 붙지 않게 낮게 유지.'],
                ['몸통','올라가는 팔 쪽으로 5~10도만 살짝 돌리기. 골반은 정면.'],
                ['호흡','팔 올리며 들이쉬기, 내리며 내쉬기.'],
                ['주의','허리를 젖히지 말고 반동으로 휘두르지 않기.']] },
-    { key:'twist', name:'High Twist', ko:'상체 비틀기', reps:'좌우 15~20세트', bg:'#FCF8F4',
+    { key:'twist', file:'04-torso-twist', name:'High Twist', ko:'상체 비틀기', reps:'좌우 15~20세트', bg:'#FCF8F4',
       guide:'무릎은 부드럽게, 골반은 정면에 고정해요. 팔꿈치를 굽혀 손을 가슴 높이에 두고 허리에서 상체만 좌우로 돌려 주세요. 시선은 가슴을 따라가되 턱은 수평.',
       details:[['하체','발은 골반 너비, 무릎 살짝 굽힘. 골반과 발은 정면 고정(뒤꿈치는 살짝 돌아가도 됨).'],
                ['상체','갈비뼈부터 회전, 한쪽 어깨는 뒤로 다른 쪽은 앞으로. 30~40도면 충분해요.'],
                ['팔','손은 가슴 앞에 두고 돌 때 자연스럽게 벌어지기. 팔로 반동을 주지 않기.'],
                ['호흡','돌 때 내쉬고 돌아올 때 들이쉬기.'],
                ['주의','허리만 홱 돌리지 말고 목과 어깨 힘은 빼기.']] },
-    { key:'golf', name:'Golf Swing', ko:'골프 스윙', reps:'좌우 12~15세트', bg:'#FCF7F5',
+    { key:'golf', file:'05-golf-swing', name:'Golf Swing', ko:'골프 스윙', reps:'좌우 12~15세트', bg:'#FCF7F5',
       guide:'두 손을 배 앞에서 모으고 클럽을 쥔 것처럼 두 팔로 크게 대각선을 그려요. 한쪽 골반 아래에서 반대쪽 어깨 위까지 올라갔다가 다시 내려옵니다. 상체 회전과 체중 이동을 함께.',
       details:[['손','두 손을 붙여 모으고 팔은 살짝 굽힌 채 함께 움직이기.'],
                ['궤적','한쪽 골반 아래에서 반대쪽 어깨 위까지 대각선. 팔이 올라가면 몸통이 같이 돌고 반대쪽 뒤꿈치가 들려요.'],
                ['시선','정면 고정, 턱 들지 않기.'],
                ['호흡','팔이 올라갈 때 들이쉬고 내려올 때 내쉬기.'],
                ['주의','목을 젖히지 말고 허리 대신 갈비뼈를 회전.']] },
-    { key:'squat', name:'Good Morning Squat', ko:'굿모닝 스쿼트', reps:'12~15회', bg:'#FAF7F4',
+    { key:'squat', file:'06-wide-squat', name:'Good Morning Squat', ko:'굿모닝 스쿼트', reps:'12~15회', bg:'#FAF7F4',
       guide:'발을 넓게 벌리고 앉았다 일어나요(스쿼트). 이어서 엉덩이를 뒤로 빼며 상체를 숙였다 일어나요(굿모닝). 앉을 때 들이쉬고 숙일 때 내쉰다 생각하세요.',
       details:[['스쿼트','발은 어깨보다 넓게, 무릎은 발끝 방향으로 벌려 엉덩이를 뒤로. 허벅지가 바닥과 거의 평행까지.'],
                ['굿모닝','무릎은 살짝 굽힌 채 엉덩이를 뒤로 빼고 등을 길게 편 채 상체를 45~70도 숙이기. 손은 허리 뒤로.'],
                ['호흡','내려갈 때 내쉬고 올라올 때 들이쉬기.'],
                ['주의','등을 굽히지 말고 무릎이 안쪽으로 모이지 않게.']] },
-    { key:'sway', name:'Body Wave', ko:'바디 웨이브', reps:'12~15회', bg:'#FBF7F4',
+    { key:'sway', file:'07-hip-sway', name:'Body Wave', ko:'바디 웨이브', reps:'12~15회', bg:'#FBF7F4',
       guide:'무릎을 살짝 굽히며 골반을 가볍게 감고, 허리-가슴 순서로 상체를 아래로 말아요. 이어서 팔을 옆에서 위로 쓸어 올리며 척추를 한 칸씩 세워요. 물결처럼 천천히.',
       details:[['내려갈 때','숨 내쉬며 골반을 살짝 말고 척추를 순서대로 아래로. 팔은 다리 옆으로 내려뜨리기.'],
                ['올라올 때','숨 들이쉬며 꼬리뼈→허리→가슴→머리 순으로 세우고 팔은 옆에서 위로 크게.'],
@@ -1083,7 +701,7 @@ function mmssOf(sec){
 
   const $ = (id) => document.getElementById(id);
   const el = {
-    app:$('app'), timeline:$('timeline'), figure:$('figure'), stage:$('stage'), bg:$('c-bg'),
+    app:$('app'), timeline:$('timeline'), figure:$('figure'),
     counter:$('counter'), ring:$('ring'), ringBar:$('ringBar'), phase:$('phaseLabel'), time:$('timeText'),
     timeSub:$('timeSub'), nextUp:$('nextUp'), nextUpName:$('nextUpName'), stepName:$('stepName'),
     repsTag:$('repsTag'), stepCue:$('stepCue'), play:$('playBtn'), prev:$('prevBtn'), next:$('nextBtn'),
@@ -1096,7 +714,7 @@ function mmssOf(sec){
     nowMeta:$('nowMeta'), trackPrev:$('trackPrev'), trackNext:$('trackNext'),
     musicWrap:$('musicWrap'), musicList:$('musicList'), musicScrim:$('musicScrim'),
     musicClose:$('musicClose'), sfxBtn:$('sfxBtn'),
-    posterImg:$('posterImg'), animImg:$('animImg'), moreBtn:$('moreBtn'), stepBullets:$('stepBullets')
+    figureSrc:$('figureSrc'), figureImg:$('figureImg'), moreBtn:$('moreBtn'), stepBullets:$('stepBullets')
   };
 
   /* ---------------- time helpers ---------------- */
@@ -1336,23 +954,6 @@ function mmssOf(sec){
     if (S.running && A.on){ const el = curEl(); if (el && el.paused) playCurrent(); }
   });
 
-  /* ================= 캐릭터 애니메이션 루프 ================= */
-  const AN = { t:0, last:0, blinkT:0, frames:0, pose:null };
-  CH.init();
-
-  function stepKeyAt(){ return S.running && S.phase !== 'rest' ? STEPS[displayIndex()].key : null; }
-  function animTick(now, dt){
-    AN.frames++;
-    AN.t += dt * (S.running ? 1 : 0.6);
-    AN.blinkT = (AN.blinkT + dt) % 4.7;
-    const st = S.running && S.phase !== 'rest' ? STEPS[displayIndex()] : null;
-    const cyc = st ? st.cyc : 5.6;
-    const ph = (AN.t / cyc) % 1;
-    const P = CH.pose(st ? st.key : 'idle', ph, { blink: AN.blinkT > 4.53 });
-    P.phase = ph;
-    AN.pose = P;
-    /* 캐릭터는 anim/step-0N.webp 애니메이션으로 표시 (SVG는 숨김) */
-  }
 
   /* ---------------- render ---------------- */
   const C = 2 * Math.PI * 54;
@@ -1363,7 +964,7 @@ function mmssOf(sec){
   function buildTimeline(){
     el.timeline.innerHTML = STEPS.map((s, k) =>
       '<li><button class="tl-btn" data-i="' + k + '" aria-label="' + (k+1) + '. ' + s.name + '">' +
-      '<span class="tl-fig"><img src="anim/step-' + String(k+1).padStart(2,'0') + '.png" alt=""></span>' +
+      '<span class="tl-fig"><img src="./images/' + s.file + '.png" alt="" loading="lazy"></span>' +
       '<span class="n">' + (k+1) + '</span>' + TICK + '</button></li>'
     ).join('');
   }
@@ -1399,26 +1000,19 @@ function mmssOf(sec){
       '<li><b>' + d[0] + '</b><span>' + d[1] + '</span></li>').join('');
     el.stepBullets.hidden = el.moreBtn.getAttribute('aria-expanded') !== 'true';
   }
-  function paintFigures(idx, rest){
-    const base = 'anim/step-' + String(idx + 1).padStart(2, '0');
-    if (el.posterImg.dataset.base !== base){
-      el.posterImg.src = base + '.png';
-      el.posterImg.dataset.base = base;
-    }
-    const live = S.running && !rest;
-    if (live && el.animImg.dataset.base !== base){
-      el.animImg.src = base + '.webp';
-      el.animImg.dataset.base = base;
-      el.animImg.alt = STEPS[idx].name + ' 동작 애니메이션';
-    }
-    el.animImg.classList.toggle('is-on', live);
+  function paintFigures(idx){
+    const st = STEPS[idx];
+    if (el.figureImg.dataset.step === String(idx)) return;
+    el.figureImg.dataset.step = String(idx);
+    el.figureSrc.srcset = './images/' + st.file + '.webp';
+    el.figureImg.src = './images/' + st.file + '.png';
+    el.figureImg.alt = st.ko + ' 자세 일러스트';
   }
 
   let painted = -1;
   function paintStep(idx){
     const st = STEPS[idx];
     if (!st) return;
-    if (el.bg) el.bg.setAttribute('fill', st.bg || '#FCF8F4');
     el.figure.style.background = st.bg || '#FCF8F4';
   }
 
@@ -1433,7 +1027,7 @@ function mmssOf(sec){
     el.repsTag.textContent = st.reps;
     el.stepCue.textContent = st.guide;
     paintDesc(idx);
-    paintFigures(idx, rest);
+    paintFigures(idx);
 
     el.figure.classList.toggle('is-rest', rest);
     el.ring.classList.toggle('is-rest', rest);
@@ -1525,8 +1119,7 @@ function mmssOf(sec){
       ORDER_USED = true;
       db.settings.track = A.track;
       store.write(db);
-      AN.t = 0;
-    }
+      }
     musicEls();
     unlockAudio();
     if (A.on) startMusic();
@@ -1548,7 +1141,6 @@ function mmssOf(sec){
     S.i = clamp(i, 0, N - 1);
     setPhaseWork();
     if (S.running) S.endAt = performance.now() + S.remain;
-    AN.t = 0;
     render();
   }
   function advance(){
@@ -1568,8 +1160,7 @@ function mmssOf(sec){
         S.i++;
         setPhaseWork();
         S.endAt = performance.now() + S.remain;
-        AN.t = 0;
-        playSfx('chime');
+            playSfx('chime');
         musicAdvance();
         if (navigator.vibrate) navigator.vibrate(18);
         render();
@@ -1582,8 +1173,7 @@ function mmssOf(sec){
       S.i = Math.min(S.i + 1, N - 1);
       setPhaseWork();
       S.endAt = performance.now() + S.remain;
-      AN.t = 0;
-      playSfx('chime');
+        playSfx('chime');
       musicAdvance();
       if (navigator.vibrate) navigator.vibrate(18);
       render();
@@ -1599,7 +1189,6 @@ function mmssOf(sec){
     S.startedAt = 0;
     S.dur = workMs();
     S.remain = S.dur;
-    AN.t = 0;
     stopMusic();
     (A.els || []).forEach((e) => { if (e) { try { e.currentTime = 0; } catch (err) {} } });
     releaseAwake();
@@ -1711,7 +1300,7 @@ function mmssOf(sec){
       const dur = S.mode === 'interval' ? '45초 + 15초' : '60초';
       return '<li><button class="sheet-row' + (k === displayIndex() ? ' is-now' : '') + '" data-i="' + k + '">' +
         '<span class="r-no">' + (k+1) + '</span>' +
-        '<span class="r-thumb"><img src="anim/step-' + String(k+1).padStart(2,'0') + '.png" alt=""></span>' +
+        '<span class="r-thumb"><img src="./images/' + s.file + '.png" alt="" loading="lazy"></span>' +
         '<span class="r-txt"><b>' + s.name + '</b><span>' + s.ko + '</span></span>' +
         '<span class="r-time">' + s.reps + '<br>' + dur + '</span>' +
         '</button></li>';
@@ -1730,12 +1319,9 @@ function mmssOf(sec){
   }
 
   /* ---------------- main loop ---------------- */
-  let raf = null, lastSec = -1, lastNow = 0;
-  function loop(now){
+  let raf = null, lastSec = -1;
+  function loop(){
     raf = requestAnimationFrame(loop);
-    const dt = lastNow ? Math.min(0.06, (now - lastNow)/1000) : 0.016;
-    lastNow = now;
-    animTick(now, dt);
 
     if (!S.running) return;
     S.remain = S.endAt - performance.now();
@@ -1886,7 +1472,7 @@ function mmssOf(sec){
 
   /* 검증용 읽기 전용 훅 */
   window.__lymph = {
-    build: 'v4 · MP3 8곡 · 실제 알림음 · SVG 애니메이션',
+    build: 'v6 · MP3 8곡 · 실제 알림음 · 정적 일러스트',
     get state(){
       return { step:S.i, phase:S.phase, running:S.running, remain:Math.round(S.remain),
                dur:S.dur, mode:S.mode, done:[...S.done], started:S.started };
@@ -1914,18 +1500,6 @@ function mmssOf(sec){
         sfxCount: SFX.count, sfxLog: SFX.log.slice(-14), sfx
       };
     },
-    get anim(){
-      const P = AN.pose;
-      return {
-        frames: AN.frames, t: +AN.t.toFixed(2), blink: AN.blinkT > 4.53,
-        key: P ? P.key : null,
-        hip: P ? { x:+P.hip.x.toFixed(1), y:+P.hip.y.toFixed(1) } : null,
-        head: P ? { x:+P.head.x.toFixed(1), y:+P.head.y.toFixed(1) } : null,
-        hands: P ? P.arms.map((a) => ({ x:+a.hand.x.toFixed(1), y:+a.hand.y.toFixed(1) })) : null,
-        feet: P ? P.legs.map((l) => ({ x:+l.ankle.x.toFixed(1), y:+l.ankle.y.toFixed(1) })) : null
-      };
-    },
-    mini(key, t){ return CH.mini(key, t == null ? 0.25 : t); },
     audioElement(){ const e = curEl(); return e; },
     sfxElements(){ return Object.keys(SFX.els).map((k) => SFX.els[k]); },
 

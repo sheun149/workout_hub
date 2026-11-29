@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v5 · 3D 클레이 애니메이션 WebP + 실제 MP3) */
-const VERSION = 'lymph-timer-v5';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v6 · 정적 일러스트 + 실제 MP3) */
+const VERSION = 'lymph-timer-v6';
 const CORE = [
   './',
   './index.html',
@@ -7,20 +7,20 @@ const CORE = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './anim/step-01.webp',
-  './anim/step-02.webp',
-  './anim/step-03.webp',
-  './anim/step-04.webp',
-  './anim/step-05.webp',
-  './anim/step-06.webp',
-  './anim/step-07.webp',
-  './anim/step-01.png',
-  './anim/step-02.png',
-  './anim/step-03.png',
-  './anim/step-04.png',
-  './anim/step-05.png',
-  './anim/step-06.png',
-  './anim/step-07.png'
+  './images/01-bounce.webp',
+  './images/02-tiptoe-reach.webp',
+  './images/03-arm-swing.webp',
+  './images/04-torso-twist.webp',
+  './images/05-golf-swing.webp',
+  './images/06-wide-squat.webp',
+  './images/07-hip-sway.webp',
+  './images/01-bounce.png',
+  './images/02-tiptoe-reach.png',
+  './images/03-arm-swing.png',
+  './images/04-torso-twist.png',
+  './images/05-golf-swing.png',
+  './images/06-wide-squat.png',
+  './images/07-hip-sway.png'
 ];
 
 self.addEventListener('install', (e) => {
