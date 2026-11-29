@@ -13,14 +13,7 @@ const CORE = [
   './images/04-torso-twist.webp',
   './images/05-golf-swing.webp',
   './images/06-wide-squat.webp',
-  './images/07-hip-sway.webp',
-  './images/01-bounce.png',
-  './images/02-tiptoe-reach.png',
-  './images/03-arm-swing.png',
-  './images/04-torso-twist.png',
-  './images/05-golf-swing.png',
-  './images/06-wide-squat.png',
-  './images/07-hip-sway.png'
+  './images/07-hip-sway.webp'
 ];
 
 self.addEventListener('install', (e) => {
