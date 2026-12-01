@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<title>아침 순환운동 · 7분 타이머</title>
-<meta name="description" content="림프가 깨어나는 아침 7분. 7가지 순환운동을 1분씩 자동으로 안내하는 타이머.">
+<title>아침 순환운동 · 30초 11동작 타이머</title>
+<meta name="description" content="스레드 영상의 11가지 순환운동을 동작당 30초씩 자동으로 안내하는 아침 순환운동 타이머.">
 <meta name="theme-color" content="#F3FAF7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="아침 순환운동">
+<meta name="apple-mobile-web-app-title" content="순환운동 30초">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
 :root{
-  --mint:#14D3A3; --mint-d:#0FB78C; --blue:#2E9BFF;
-  --ink:#0B211C; --ink-2:#4B625C; --ink-3:#7D918C;
-  --line:rgba(11,33,28,.08); --card:#FFFFFF; --warm:#FBF7F1;
-  --amber:#FFB020; --coral:#FF6B57;
-  --ring-track:rgba(20,211,163,.14);
+  --mint:#14D3A3; --mint-d:#0FB78C; --mint-l:#E9F9F3; --blue:#2E9BFF;
+  --ink:#0B211C; --ink-2:#4B625C; --ink-3:#7D918C; --ink-4:#A9BAB5;
+  --line:rgba(11,33,28,.08); --card:#FFFFFF; --warm:#FCF7F4;
+  --coral:#FF6B57; --amber:#FFB020;
   --shadow-1:0 2px 8px rgba(11,33,28,.05), 0 12px 28px rgba(11,33,28,.06);
-  --shadow-2:0 18px 40px rgba(9,140,110,.28);
+  --shadow-2:0 16px 34px rgba(9,140,110,.26);
   --ease:cubic-bezier(.22,1,.36,1);
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
 }
@@ -29,1486 +28,751 @@ html,body{height:100%}
 body{
   font-family:var(--font); color:var(--ink); background:#F3FAF7;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  -webkit-tap-highlight-color:transparent; overscroll-behavior:none;
-  -webkit-text-size-adjust:100%; -webkit-user-select:none; user-select:none;
+  -webkit-tap-highlight-color:transparent; overscroll-behavior:none; -webkit-text-size-adjust:100%;
 }
 body::before{
-  content:""; position:fixed; inset:-10% -10% auto -10%; height:70%; z-index:0;
+  content:""; position:fixed; inset:-10% -10% auto -10%; height:66%; z-index:0; pointer-events:none;
   background:
-    radial-gradient(46% 42% at 18% 8%, rgba(20,211,163,.20), transparent 70%),
-    radial-gradient(44% 40% at 92% 0%, rgba(46,155,255,.16), transparent 72%),
+    radial-gradient(46% 42% at 18% 6%, rgba(20,211,163,.20), transparent 70%),
+    radial-gradient(44% 38% at 92% 0%, rgba(46,155,255,.15), transparent 72%),
     radial-gradient(60% 40% at 50% 100%, rgba(20,211,163,.08), transparent 70%);
-  pointer-events:none;
 }
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--mint-d);outline-offset:3px;border-radius:14px}
 
 .app{
-  position:relative; z-index:1;
-  height:100vh; height:100dvh;
-  display:flex; flex-direction:column;
-  padding:max(8px, env(safe-area-inset-top)) 16px max(8px, env(safe-area-inset-bottom));
-  gap:8px; max-width:460px; margin:0 auto;
+  position:relative; z-index:1; height:100dvh; display:flex; flex-direction:column;
+  padding:max(6px,env(safe-area-inset-top)) 14px max(6px,env(safe-area-inset-bottom));
+  gap:7px; max-width:460px; margin:0 auto;
 }
 
-/* ---------- header ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
-.mark{
-  width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(145deg,#1BE0AE,#12A9F0);box-shadow:0 6px 14px rgba(18,190,160,.32);
-}
-.mark svg{width:19px;height:19px}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 2px 0}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1BE0AE,#12A9F0);box-shadow:0 6px 14px rgba(18,190,160,.30)}
+.mark svg{width:18px;height:18px}
 .brand-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.eyebrow{font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--mint-d);line-height:1}
-.brand-txt b{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.top-right{display:flex;align-items:center;gap:6px;flex:none}
-.streak{
-  display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 10px;border-radius:999px;
-  background:#fff;box-shadow:0 1px 2px rgba(11,33,28,.05),0 6px 16px rgba(11,33,28,.05);
-  font-size:12px;font-weight:700;color:var(--ink-2);
-}
-.streak svg{width:13px;height:13px;color:#FF8A3D}
-.streak b{color:var(--ink);font-variant-numeric:tabular-nums}
-.icon-btn{
-  width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:#fff;
+.eyebrow{font-size:8.5px;font-weight:800;letter-spacing:.13em;color:var(--mint-d);line-height:1}
+.brand-txt b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.top-right{display:flex;align-items:center;gap:5px;flex:none}
+.icon-btn{width:30px;height:30px;border-radius:999px;display:grid;place-items:center;background:#fff;
   box-shadow:0 1px 2px rgba(11,33,28,.05),0 6px 16px rgba(11,33,28,.05);color:var(--ink-2);
-  transition:transform .2s var(--ease),color .2s;
-}
+  transition:transform .2s var(--ease),color .2s}
 .icon-btn:active{transform:scale(.92)}
-.icon-btn svg{width:16px;height:16px}
-.icon-btn[aria-pressed="false"]{color:#B9C7C3}
-.icon-btn[aria-pressed="false"] .wave{opacity:.25}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn[aria-pressed="false"]{color:#C3D0CC}
+.icon-btn[aria-pressed="false"] .slash{display:block}
+.slash{display:none}
 
-/* ---------- mode ---------- */
-.mode-row{display:flex;align-items:center;gap:8px}
-.seg{
-  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;
-  background:#EAF3EF;border-radius:12px;padding:3px;height:34px;
-}
-.seg-ind{
-  position:absolute;top:3px;left:3px;height:28px;width:calc(50% - 3px);border-radius:9px;
-  background:#fff;box-shadow:0 1px 2px rgba(11,33,28,.06),0 4px 10px rgba(11,33,28,.06);
-  transition:transform .32s var(--ease);
-}
-.seg[data-mode="interval"] .seg-ind{transform:translateX(100%)}
-.seg-btn{
-  position:relative;z-index:1;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;
-  border-radius:9px;transition:color .25s;
-}
+/* mode row */
+.mode-row{display:flex;align-items:center;gap:6px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;background:#E7F2EE;border-radius:11px;padding:3px;height:32px}
+.seg-ind{position:absolute;top:3px;left:3px;height:26px;width:calc(50% - 3px);border-radius:8px;background:#fff;
+  box-shadow:0 1px 2px rgba(11,33,28,.06),0 4px 10px rgba(11,33,28,.06);transition:transform .3s var(--ease)}
+.seg[data-mode="rest"] .seg-ind{transform:translateX(100%)}
+.seg-btn{position:relative;z-index:1;font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;border-radius:8px;transition:color .25s}
 .seg-btn.is-on{color:var(--ink)}
-.seg-btn span{font-weight:600;color:var(--ink-3);font-size:10px;margin-left:3px}
+.seg-btn span{font-weight:600;color:var(--ink-4);font-size:9.5px;margin-left:3px}
 .seg-btn.is-on span{color:var(--mint-d)}
-.total-pill{
-  flex:none;height:34px;padding:0 11px;border-radius:12px;background:#fff;display:grid;place-items:center;
-  font-size:11px;font-weight:700;color:var(--ink-2);box-shadow:0 1px 2px rgba(11,33,28,.05);
-  font-variant-numeric:tabular-nums;
-}
+.total-pill{flex:none;height:32px;padding:0 9px;border-radius:11px;background:#fff;display:grid;place-items:center;
+  font-size:10.5px;font-weight:800;color:var(--ink-2);box-shadow:0 1px 2px rgba(11,33,28,.05);font-variant-numeric:tabular-nums}
 
-/* ---------- timeline ---------- */
-.tl-head{display:flex;align-items:center;justify-content:space-between;padding:0 3px;margin-bottom:-2px}
-.tl-head span{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
-.tl-head span:last-child{color:#A9BAB5}
-.timeline{display:flex;align-items:flex-end;gap:4px;list-style:none;padding:0 2px;flex:none}
+/* timeline */
+.timeline{display:flex;align-items:stretch;gap:3px;list-style:none;flex:none}
 .timeline li{flex:1;min-width:0}
-.tl-btn{position:relative;display:block;width:100%;aspect-ratio:.84;border-radius:11px;overflow:hidden;background:#FCF7F4;box-shadow:inset 0 0 0 1px rgba(11,33,28,.06);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
-.tl-btn .tl-fig{position:absolute;inset:0;display:block;filter:grayscale(.62) saturate(.55);opacity:.68;transition:opacity .3s,filter .3s}
-.tl-btn .tl-fig svg,.tl-btn .tl-fig img{width:100%;height:100%;object-fit:contain;display:block;border-radius:9px}
-.tl-btn .n{position:absolute;top:3px;left:4px;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
-.timeline li.is-now .tl-btn{box-shadow:0 0 0 2px var(--mint),0 8px 16px rgba(20,211,163,.28);transform:translateY(-2px)}
-.timeline li.is-now .tl-btn .tl-fig{filter:none;opacity:1}
-.timeline li.is-rest .tl-btn{box-shadow:0 0 0 2px var(--amber),0 8px 16px rgba(255,176,32,.28);transform:translateY(-2px)}
-.timeline li.is-done .tl-btn .tl-fig{filter:none;opacity:.95}
-.timeline li.is-done .tl-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,211,163,.06),rgba(20,211,163,.20))}
-.timeline li.is-done .tl-btn .n{opacity:0}
-.timeline li.is-done .tick{display:grid}
-.tick{position:absolute;right:3px;bottom:3px;width:15px;height:15px;border-radius:50%;background:var(--mint);display:none;place-items:center;box-shadow:0 1px 3px rgba(11,33,28,.20)}
-.tick svg{width:9px;height:9px;color:#fff}
+.tl-btn{position:relative;display:block;width:100%;height:46px;border-radius:9px;overflow:hidden;background:var(--warm);
+  box-shadow:inset 0 0 0 1px rgba(11,33,28,.06);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.tl-btn img{width:100%;height:100%;object-fit:contain;filter:grayscale(.55) saturate(.6);opacity:.6;transition:opacity .3s,filter .3s}
+.tl-btn .n{position:absolute;left:3px;top:2px;font-size:7.5px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.timeline li.is-now .tl-btn{box-shadow:0 0 0 2px var(--mint),0 6px 14px rgba(20,211,163,.26);transform:translateY(-2px)}
+.timeline li.is-now .tl-btn img{filter:none;opacity:1}
+.timeline li.is-now .tl-btn .n{color:var(--mint-d)}
+.timeline li.is-done .tl-btn{background:#EEF9F4}
+.timeline li.is-done .tl-btn img{opacity:.35}
+.timeline li.is-done .tl-btn::after{content:"";position:absolute;inset:auto 3px 3px auto;width:9px;height:9px;border-radius:99px;
+  background:var(--mint);box-shadow:0 0 0 2px #fff}
 
-/* ---------- hero ---------- */
-.main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.hero{flex:1 1 auto;min-height:270px;max-height:362px;height:auto;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:10px;align-items:stretch}
-.figure{
-  position:relative;height:100%;min-height:180px;width:100%;
-  border-radius:24px;overflow:hidden;background:#FCF7F4;
-  box-shadow:0 1px 2px rgba(11,33,28,.04),0 10px 30px rgba(11,33,28,.07);
-  transform:translateZ(0);
-}
-.figure picture{position:absolute;inset:0;display:block}
-.figure .p-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;-webkit-touch-callout:none;transition:opacity .28s var(--ease)}
-.figure.is-rest .p-img{opacity:.45;filter:saturate(.35)}
-/* 동작 설명 */
-.copy{position:relative}
-.copy .guide{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin-top:4px;font-weight:500;letter-spacing:-.01em}
-.copy .more{margin-top:6px;font-size:11px;font-weight:800;color:var(--ink-3);display:inline-flex;align-items:center;gap:4px;padding:3px 0}
-.copy .more i{font-style:normal;transition:transform .2s var(--ease);font-size:9px}
-.copy .more[aria-expanded="true"] i{transform:rotate(180deg)}
-.copy .bullets{list-style:none;margin:6px 0 0;padding:9px 11px;border-radius:14px;background:#F6F4F0;display:grid;gap:5px;max-height:150px;overflow:auto;-webkit-overflow-scrolling:touch}
-.copy .bullets li{font-size:11px;line-height:1.48;color:var(--ink-2);display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:start}
-.copy .bullets li b{color:var(--ink);font-size:10px;font-weight:800;letter-spacing:-.01em;line-height:1.9}
-.app.is-desc{height:auto;min-height:100dvh}
-.app.is-desc .main{justify-content:flex-start;padding-bottom:6px}
-.app.is-desc .copy .bullets{max-height:none}
-.copy .bullets[hidden]{display:none}
-.figure::after{
-  content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), inset 0 -60px 60px -40px rgba(11,33,28,.08);
-}
-.counter{
-  position:absolute;top:9px;left:9px;z-index:2;height:22px;padding:0 8px;border-radius:8px;
-  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;
-  font-size:10.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;font-variant-numeric:tabular-nums;
-}
-.figure .rest-tag{
-  position:absolute;left:9px;bottom:9px;z-index:2;height:24px;padding:0 9px;border-radius:8px;
-  background:var(--amber);color:#3A2A00;font-size:11px;font-weight:800;display:none;align-items:center;gap:4px;
-}
-.figure.is-rest .rest-tag{display:inline-flex}
+/* hero */
+.hero{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:20px;
+  box-shadow:var(--shadow-1);padding:9px 9px 0;overflow:hidden}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 3px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 8px;border-radius:99px;background:var(--mint-l);
+  color:#0B8F6C;font-size:10px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.chip.gray{background:#F1F4F3;color:var(--ink-3)}
+.stage{position:relative;flex:1;min-height:0;margin:5px 0 0;display:grid;place-items:center;border-radius:14px;background:var(--warm);overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s var(--ease),filter .35s}
+.stage.is-rest img{filter:saturate(.5) brightness(1.02);opacity:.5}
+.stage-ghost{position:absolute;inset:0;display:grid;place-items:center;text-align:center;gap:4px;background:rgba(252,247,244,.72);
+  opacity:0;transition:opacity .3s}
+.stage-ghost.on{opacity:1}
+.stage-ghost b{font-size:13px;font-weight:800;color:#0B8F6C;letter-spacing:-.01em}
+.stage-ghost span{display:block;font-size:11px;color:var(--ink-2);font-weight:600}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;background:rgba(252,247,244,.86);opacity:0;pointer-events:none;transition:opacity .2s}
+.countdown.on{opacity:1}
+.countdown b{font-size:64px;font-weight:800;color:var(--mint-d);font-variant-numeric:tabular-nums;letter-spacing:-.04em;
+  animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(.78);opacity:.2}to{transform:scale(1);opacity:1}}
 
-/* ---------- ring ---------- */
-.timerside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0}
-.hero-meta{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.ring{position:relative;width:100%;max-width:172px;aspect-ratio:1}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.ring .track{fill:none;stroke:var(--ring-track);stroke-width:9}
-.ring .bar{
-  fill:none;stroke:url(#gRun);stroke-width:9;stroke-linecap:round;
-  transition:stroke-dashoffset .35s linear, stroke .4s;
-}
-.ring.is-rest .bar{stroke:url(#gRest)}
-.ring.is-done .bar{stroke:url(#gRun)}
-.ring-mid{
-  position:absolute;inset:14%;border-radius:50%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:0;pointer-events:none;
-}
-.phase{
-  font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mint-d);
-  display:flex;align-items:center;gap:4px;height:14px;
-}
-.phase .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
-.phase.rest{color:#E08A00}
-.time{
-  font-size:clamp(30px,10.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.02;
-  font-variant-numeric:tabular-nums;color:var(--ink);margin-top:1px;
-}
-.time.count{color:var(--coral);font-size:clamp(40px,14vw,58px)}
-.time-sub{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);margin-top:2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.ring.pulse::before{
-  content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(20,211,163,.35);
-  animation:pulse 2.4s var(--ease) infinite;
-}
-@keyframes pulse{0%{transform:scale(.96);opacity:.7}70%{transform:scale(1.06);opacity:0}100%{opacity:0}}
+.hero-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 3px 9px}
+.title-wrap{min-width:0;display:flex;flex-direction:column;gap:1px}
+.title-en{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title-ko{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em}
+.clock{position:relative;width:66px;height:66px;flex:none}
+.clock svg{width:66px;height:66px;transform:rotate(-90deg)}
+.clock .track{stroke:rgba(20,211,163,.15)}
+.clock .bar{stroke:url(#g);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.clock .num{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock .num small{font-size:9px;font-weight:700;color:var(--ink-3);margin-left:1px}
+.clock.is-rest .bar{stroke:#FFB020}
+.clock.is-rest .num{color:#B77A00}
 
-.next-up{
-  display:flex;flex-direction:column;align-items:center;gap:1px;max-width:100%;
-  padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(11,33,28,.05),0 6px 14px rgba(11,33,28,.05);
-}
-.next-up span{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--ink-3)}
-.next-up b{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.next-up:active{transform:scale(.97)}
+/* next up */
+.next{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:13px;background:#fff;box-shadow:var(--shadow-1)}
+.next-thumb{width:30px;height:38px;border-radius:7px;overflow:hidden;background:var(--warm);flex:none}
+.next-thumb img{width:100%;height:100%;object-fit:contain}
+.next-txt{display:flex;flex-direction:column;min-width:0;gap:0}
+.next-txt .lb{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--mint-d)}
+.next-txt b{font-size:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-txt b em{font-style:normal;color:var(--ink-3);font-weight:600;font-size:10.5px;margin-left:5px}
+.next-last{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-3);flex:none}
 
-/* ---------- copy ---------- */
-.copy{padding:0 2px;flex:none}
-.copy h2{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.25;display:flex;align-items:center;gap:7px}
-.copy h2 .tag{
-  font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--mint-d);background:rgba(20,211,163,.12);
-  padding:3px 7px;border-radius:7px;font-variant-numeric:tabular-nums;transform:translateY(1px);
-}
-.copy p{font-size:12.5px;line-height:1.45;color:var(--ink-2);margin-top:3px;font-weight:500}
+/* controls */
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:1px 0}
+.ctl{width:46px;height:46px;border-radius:99px;display:grid;place-items:center;background:#fff;color:var(--ink-2);
+  box-shadow:var(--shadow-1);transition:transform .2s var(--ease)}
+.ctl:active{transform:scale(.92)}
+.ctl svg{width:18px;height:18px}
+.play{width:132px;height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(145deg,#17DCA8,#0FAF92);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:var(--shadow-2);transition:transform .2s var(--ease)}
+.play:active{transform:scale(.97)}
+.play svg{width:17px;height:17px}
+.play.is-pause{background:linear-gradient(145deg,#3C5A54,#223D38);box-shadow:0 14px 30px rgba(11,33,28,.22)}
 
-/* ---------- controls ---------- */
-.controls{display:flex;align-items:center;justify-content:center;gap:20px;padding:2px 0 2px}
-.ctrl{display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;color:var(--ink-2)}
-.ctrl .cc{
-  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;
-  box-shadow:0 1px 2px rgba(11,33,28,.05),0 8px 18px rgba(11,33,28,.07);transition:transform .18s var(--ease),opacity .2s;
-}
-.ctrl svg{width:19px;height:19px}
-.ctrl span{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
-.ctrl:active .cc{transform:scale(.93)}
-.ctrl[disabled]{opacity:.35;pointer-events:none}
-.play{
-  position:relative;width:76px;height:76px;border-radius:50%;flex:none;
-  background:linear-gradient(150deg,#1BE3AE 0%,#12B9C6 55%,#2E9BFF 115%);
-  box-shadow:var(--shadow-2),inset 0 2px 0 rgba(255,255,255,.35);
-  display:grid;place-items:center;color:#fff;transition:transform .16s var(--ease),box-shadow .3s;
-}
-.play svg{width:30px;height:30px}
-.play:active{transform:scale(.95);box-shadow:0 10px 24px rgba(9,140,110,.3)}
-.play::after{
-  content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(20,211,163,.28);
-  animation:pulse 2.6s var(--ease) infinite;
-}
-.play.is-running::after{animation:none;opacity:0}
-.play .ic-pause{display:none}
-.play.is-running .ic-play{display:none}
-.play.is-running .ic-pause{display:block}
+/* music */
+.music{display:flex;align-items:center;gap:7px;padding:6px 8px 6px 9px;border-radius:13px;background:#fff;box-shadow:var(--shadow-1)}
+.music .note{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--mint-l);color:var(--mint-d)}
+.music .note svg{width:13px;height:13px}
+.music-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:0}
+.music-meta b{font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-meta span{font-size:9px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .mini{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--ink-2);background:#F3F6F5}
+.music .mini svg{width:12px;height:12px}
+.music .mini:active{transform:scale(.94)}
+.foot{text-align:center;font-size:9px;color:var(--ink-4);font-weight:600;letter-spacing:.01em;min-height:11px;line-height:1.2}
 
-/* ---------- track row ---------- */
-.track-row{display:flex;align-items:center;gap:5px;padding:0 0 1px}
-.now{
-  flex:1;min-width:0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:11px;
-  background:rgba(255,255,255,.88);box-shadow:0 1px 2px rgba(11,33,28,.04);text-align:left;
-}
-.now:active{transform:scale(.99)}
-.now .now-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-.now b{font-size:11.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now .now-txt span{font-size:9px;font-weight:700;color:var(--ink-3);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eq{display:flex;align-items:flex-end;gap:2px;height:13px;flex:none;width:15px}
-.eq i{width:2.5px;height:4px;border-radius:2px;background:var(--mint);transition:background .25s}
-.now.is-live .eq i{animation:eqb .95s ease-in-out infinite}
-.now.is-live .eq i:nth-child(2){animation-delay:.16s}
-.now.is-live .eq i:nth-child(3){animation-delay:.32s}
-.now.is-live .eq i:nth-child(4){animation-delay:.48s}
-.now.is-off .eq i{background:#C7D6D1}
-@keyframes eqb{0%,100%{height:4px}50%{height:12px}}
-.tr-btn{
-  width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.88);display:grid;place-items:center;
-  color:var(--ink-2);box-shadow:0 1px 2px rgba(11,33,28,.04);flex:none;transition:transform .16s var(--ease);
-}
-.tr-btn:active{transform:scale(.93)}
-.tr-btn svg{width:15px;height:15px}
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:20;display:none}
+.sheet-wrap.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(11,33,28,.34);backdrop-filter:blur(2px);animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;
+  padding:8px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(11,33,28,.18);
+  animation:up .32s var(--ease)}
+@keyframes up{from{transform:translateY(24px)}to{transform:translateY(0)}}
+.grab{width:38px;height:4px;border-radius:99px;background:#DDE6E3;margin:2px auto 10px}
+.sheet-head{display:flex;align-items:center;gap:11px}
+.sheet-head .th{width:52px;height:66px;border-radius:10px;overflow:hidden;background:var(--warm);flex:none}
+.sheet-head .th img{width:100%;height:100%;object-fit:contain}
+.sheet-head h2{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.sheet-head p{font-size:11px;font-weight:700;color:var(--ink-3);margin-top:1px}
+.sheet p.desc{font-size:13px;line-height:1.62;color:var(--ink-2);margin-top:13px;letter-spacing:-.01em}
+.sheet .tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--mint-l);font-size:12px;line-height:1.55;color:#0B7D60;font-weight:600}
+.sheet .close{width:100%;height:46px;margin-top:14px;border-radius:14px;background:#F3F6F5;font-weight:800;font-size:13.5px;color:var(--ink-2)}
 
-/* ---------- util ---------- */
-.util{display:flex;align-items:center;gap:6px;padding:0 0 1px}
-.u-btn[aria-pressed="false"]{color:#B9C7C3}
-.u-btn[aria-pressed="false"] svg{opacity:.5}
-.u-btn{
-  display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:11px;
-  background:rgba(255,255,255,.8);box-shadow:0 1px 2px rgba(11,33,28,.04);font-size:11px;font-weight:700;color:var(--ink-2);
+/* done */
+.done{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;background:#fff;padding:14px 13px 12px;border-radius:14px;overflow:auto}
+.done.on{display:flex}
+.done-badge{width:48px;height:48px;border-radius:99px;background:linear-gradient(145deg,#1BE0AE,#12A9F0);display:grid;place-items:center;margin:0 auto 10px;box-shadow:0 12px 26px rgba(18,190,160,.34);flex:none}
+.done-badge svg{width:24px;height:24px;color:#fff}
+.done h2{font-size:17px;font-weight:800;letter-spacing:-.03em;text-align:center}
+.done p.done-sub{font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:center;margin-top:2px}
+.done .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.done .stats>div{background:var(--mint-l);border-radius:12px;padding:8px 4px;text-align:center}
+.done .stats b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#0B8F6C}
+.done .stats span{display:block;font-size:9.5px;font-weight:700;color:var(--ink-3);margin-top:1px;letter-spacing:.01em}
+.done ul{list-style:none;margin:12px 0 0;overflow:auto;flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;align-content:start;grid-auto-rows:min-content;gap:8px 10px;padding:0 2px;min-height:0}
+.done li{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--ink-2);min-width:0}
+.done li i{width:13px;height:13px;border-radius:99px;background:var(--mint);display:grid;place-items:center;flex:none}
+.done li i svg{width:8px;height:8px;color:#fff}
+.done li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.done button{height:44px;border-radius:13px;margin-top:12px;background:linear-gradient(145deg,#17DCA8,#0FAF92);color:#fff;
+  font-weight:800;font-size:14px;box-shadow:var(--shadow-2);flex:none}
+@media (max-height:760px){
+  .timeline{display:none}
+  .title-en{font-size:17px}
 }
-.u-btn svg{width:14px;height:14px}
-.u-btn:active{transform:scale(.96)}
-.vol{margin-left:auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 6px;border-radius:11px;background:rgba(255,255,255,.8)}
-.vol button{display:grid;place-items:center;width:22px;height:22px;color:var(--ink-2)}
-.vol button svg{width:15px;height:15px}
-.vol input[type=range]{
-  -webkit-appearance:none;appearance:none;width:74px;height:22px;background:transparent;margin:0;
-}
-.vol input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:#DDEAE5}
-.vol input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:#DDEAE5}
-.vol input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;
-  box-shadow:0 1px 4px rgba(11,33,28,.25),0 0 0 1px rgba(11,33,28,.04);
-}
-.vol input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(11,33,28,.25)}
-.foot{font-size:10px;font-weight:600;color:var(--ink-3);text-align:center;letter-spacing:.01em;min-height:12px;line-height:1.2}
-
-/* ---------- sheet ---------- */
-.sheet-wrap{position:fixed;inset:0;z-index:40}
-.sheet-wrap[hidden]{display:none}
-.scrim{position:absolute;inset:0;background:rgba(6,26,22,.36);opacity:0;transition:opacity .3s}
-.sheet{
-  position:absolute;left:0;right:0;bottom:0;max-height:80vh;max-width:460px;margin:0 auto;
-  background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));
-  transform:translateY(100%);transition:transform .34s var(--ease);
-  display:flex;flex-direction:column;max-height:78vh;
-}
-.sheet-wrap.is-on .scrim{opacity:1}
-.sheet-wrap.is-on .sheet{transform:translateY(0)}
-.sheet-grab{width:38px;height:4px;border-radius:99px;background:#DCE7E3;margin:2px auto 10px;flex:none}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex:none}
-.sheet-head h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
-.sheet-head button{font-size:12px;font-weight:700;color:var(--ink-3);padding:6px 4px}
-.sheet-list{list-style:none;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px}
-.sheet-row{display:flex;align-items:center;gap:10px;width:100%;padding:7px 6px;border-radius:14px;text-align:left}
-.sheet-row+.sheet-row{border-top:1px solid var(--line)}
-.sheet-row.is-now{background:rgba(20,211,163,.08)}
-.sheet-row .r-thumb{position:relative;width:44px;height:54px;border-radius:10px;background:#FCF7F4;flex:none;overflow:hidden;display:block}
-.sheet-row .r-thumb svg,.sheet-row .r-thumb img{width:100%;height:100%;object-fit:contain;display:block}
-.sheet-row .r-txt{flex:1;min-width:0}
-.sheet-row .r-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet-row .r-txt span{display:block;font-size:11px;color:var(--ink-3);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet-row .r-time{font-size:11px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;flex:none;text-align:right;line-height:1.5}
-.sheet-list .m-credit{padding:12px 6px 6px;margin-top:6px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.5;color:var(--ink-3);font-weight:600;list-style:none}
-.sheet-row .r-no{width:16px;font-size:10px;font-weight:800;color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums}
-
-/* ---------- done ---------- */
-.done{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;
-  background:linear-gradient(165deg,#11DDA9 0%,#10C3A8 38%,#0FAEC4 78%,#189BE0 100%);color:#fff}
-.done.is-on{display:block;animation:fadein .45s var(--ease)}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-#confetti{position:absolute;inset:0;width:100%;height:100%}
-.done-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:calc(24px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;overflow:auto}
-.done-badge{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);animation:pop .6s var(--ease) both;flex:none}
-.done-badge svg{width:38px;height:38px}
-@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-.done-eyebrow{margin-top:16px;font-size:10px;font-weight:800;letter-spacing:.22em;opacity:.85}
-.done h2{font-size:29px;font-weight:800;letter-spacing:-.035em;margin-top:6px;text-align:center}
-.done-sub{font-size:13px;font-weight:600;opacity:.9;margin-top:7px;text-align:center;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:22px}
-.stats>div{background:rgba(255,255,255,.15);border-radius:16px;padding:13px 6px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.stats b{display:block;font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.stats span{display:block;font-size:10px;font-weight:700;opacity:.85;margin-top:2px;letter-spacing:.02em}
-.done-list{width:100%;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
-.done-list .row{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;opacity:.94;min-width:0}
-.done-list .row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.done-list .row i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
-.done-list .row svg{width:11px;height:11px}
-.done-note{font-size:11px;font-weight:700;opacity:.78;margin-top:16px;text-align:center;letter-spacing:.01em}
-.done-actions{margin-top:24px;display:flex;gap:10px;width:100%;flex:none}
-.btn{flex:1;height:52px;border-radius:16px;font-size:14px;font-weight:800;letter-spacing:-.01em;transition:transform .16s var(--ease)}
-.btn:active{transform:scale(.97)}
-.btn.solid{background:#fff;color:#0B8F76;box-shadow:0 10px 24px rgba(4,60,50,.22)}
-.btn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-
-@media (max-width:360px){
-  .app{padding-left:13px;padding-right:13px}
-  .controls{gap:14px}
-  .play{width:70px;height:70px}
-  .copy h2{font-size:19px}
-  .copy p{font-size:11.5px}
-}
-@media (max-height:720px){
-  .figure{max-height:none}
-  .next-up{display:none}
-  .copy p{font-size:11.5px}
-  .foot{display:none}
-}
-@media (max-height:800px){
-  .hero{min-height:196px}
-  .tl-head{display:none}
-  .hero-meta{display:none}
-  .copy h2{font-size:19px}
-}
-@media (max-width:372px){
-  .u-btn{padding:0;width:36px;justify-content:center;font-size:0;gap:0}
-  .u-btn svg{width:15px;height:15px}
-  .vol{padding:0 8px 0 5px}
-  .vol input[type=range]{width:58px}
-  .now{padding:0 8px;gap:6px}
-  .now b{font-size:11px}
-  .now .now-txt span{font-size:8.5px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<main class="app">
   <header class="top">
     <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 14.5h4l2.2-5.2 3 8.2 2.4-5.4 1.7 2.4H21"/>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12a8 8 0 1 0 8-8"/><path d="M4 4v5h5"/><circle cx="12" cy="12" r="2.4" fill="#fff" stroke="none"/>
         </svg>
-      </span>
+      </div>
       <div class="brand-txt">
-        <span class="eyebrow">7-MIN MORNING FLOW</span>
+        <span class="eyebrow">CIRCADIAN FLOW</span>
         <b>아침 순환운동</b>
       </div>
     </div>
     <div class="top-right">
-      <span class="streak" id="streakChip" title="연속 완주일">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2-.9 4.7-2.4 6.1C7.9 9.6 6.5 11.3 6.5 14a5.5 5.5 0 0 0 11 0c0-1.9-.8-3.4-1.9-4.7-.4 1-1 1.7-1.8 2.1.3-3.3-.7-6.4-1.8-9.4Z"/></svg>
-        <b id="streakNum">0</b><span>일</span>
-      </span>
-      <button class="icon-btn" id="musicBtn" aria-pressed="true" aria-label="음악 끄기">
+      <button class="icon-btn" id="musicBtn" aria-pressed="true" aria-label="음악 켜기/끄기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="alertBtn" aria-pressed="true" aria-label="알림음 켜기/끄기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5.5l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>
-          <line class="wave" x1="2" y1="4" x2="2" y2="20"/>
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.5 21a1.8 1.8 0 0 0 3 0"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="resetBtn" aria-label="처음으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
         </svg>
       </button>
     </div>
   </header>
 
   <div class="mode-row">
-    <div class="seg" id="seg" data-mode="continuous" role="group" aria-label="운동 모드">
-      <span class="seg-ind" aria-hidden="true"></span>
-      <button class="seg-btn is-on" data-mode="continuous" aria-pressed="true">60초 연속<span>7분</span></button>
-      <button class="seg-btn" data-mode="interval" aria-pressed="false">45+15<span>인터벌</span></button>
+    <div class="seg" id="seg" data-mode="continuous" role="tablist" aria-label="진행 방식">
+      <span class="seg-ind"></span>
+      <button class="seg-btn is-on" data-mode="continuous" role="tab">30초 연속<span>5:30</span></button>
+      <button class="seg-btn" data-mode="rest" role="tab">휴식 10초<span>7:10</span></button>
     </div>
-    <div class="total-pill" id="totalPill">7분</div>
+    <div class="total-pill" id="totalPill">11동작 · 5분 30초</div>
   </div>
 
-  <div class="main">
-  <section class="hero">    <figure class="figure" id="figure">
-      <picture>
-        <source id="figureSrc" type="image/webp" srcset="./images/01-bounce.webp">
-        <img class="p-img" id="figureImg" src="./images/01-bounce.png" alt="제자리 바운스 자세 일러스트" draggable="false">
-      </picture>
-      <span class="counter" id="counter">1 / 7</span>
-      <span class="rest-tag" id="restTag">휴식 중</span>
-    </figure>
-    <div class="timerside">
-      <div class="ring" id="ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <linearGradient id="gRun" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#1BE3AE"/><stop offset="1" stop-color="#2E9BFF"/>
-            </linearGradient>
-            <linearGradient id="gRest" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFCE5C"/><stop offset="1" stop-color="#FF8A5B"/>
-            </linearGradient>
-          </defs>
-          <circle class="track" cx="60" cy="60" r="54"/>
-          <circle class="bar" id="ringBar" cx="60" cy="60" r="54"/>
-        </svg>
-        <div class="ring-mid">
-          <span class="phase" id="phaseLabel"><span class="dot"></span>준비</span>
-          <span class="time" id="timeText" role="timer" aria-live="off">01:00</span>
-          <span class="time-sub" id="timeSub">남은 시간</span>
-        </div>
+  <ul class="timeline" id="timeline" aria-label="동작 순서"></ul>
+
+  <section class="hero">
+    <div class="hero-top">
+      <span class="chip" id="stepChip">1 / 11</span>
+      <span class="chip gray" id="phaseChip">동작 30초</span>
+    </div>
+    <div class="stage" id="stage">
+      <img id="heroImg" src="images/01-hop.webp" alt="">
+      <div class="stage-ghost" id="ghost"><b>휴식</b><span id="ghostNext">다음 · Body Wave</span></div>
+      <div class="countdown" id="cd"><b id="cdNum">3</b></div>
+    </div>
+    <div class="hero-info">
+      <div class="title-wrap">
+        <div class="title-en" id="titleEn">Hop</div>
+        <div class="title-ko" id="titleKo">홉 · 제자리 가볍게 뛰기</div>
       </div>
-      <button class="next-up" id="nextUp" aria-label="다음 동작 보기">
-        <span>다음 동작</span>
-        <b id="nextUpName">까치발 팔 뻗기</b>
-      </button>
-      <span class="hero-meta" id="heroMeta">총 7분 · 7동작</span>
+      <div class="clock" id="clock">
+        <svg viewBox="0 0 66 66" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1BE0AE"/><stop offset="1" stop-color="#12A9F0"/>
+          </linearGradient></defs>
+          <circle class="track" cx="33" cy="33" r="28.5" fill="none" stroke-width="6"/>
+          <circle class="bar" id="ring" cx="33" cy="33" r="28.5" fill="none" stroke-width="6"
+                  stroke-dasharray="179.07" stroke-dashoffset="0"/>
+        </svg>
+        <div class="num"><span id="clockNum">30</span></div>
+      </div>
+    </div>
+    <div class="done" id="donePanel">
+      <div class="done-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2>11동작 완주!</h2>
+      <p class="done-sub" id="doneSub">오늘도 림프가 깨어났어요</p>
+      <div class="stats">
+        <div><b id="stStreak">0</b><span>연속 일수</span></div>
+        <div><b id="stTotal">0</b><span>총 완주</span></div>
+        <div><b id="stWeek">0</b><span>이번 주</span></div>
+      </div>
+      <ul id="doneList"></ul>
+      <button id="againBtn">한 번 더 하기</button>
     </div>
   </section>
 
-  <div class="copy">
-    <h2 id="stepName">Lymphatic Hop <span class="tag" id="repsTag">60~80회</span></h2>
-    <p class="guide" id="stepCue">무릎을 살짝 풀면서 발뒤꿈치만 1~2cm 들었다 톡 내려놓아요. 1초에 두 번, 점프가 아닌 가벼운 통통 튀기.</p>
-    <button class="more" id="moreBtn" aria-expanded="false" aria-controls="stepBullets">동작 자세히 <i>&#9662;</i></button>
-    <ul class="bullets" id="stepBullets" hidden></ul>
+  <div class="next">
+    <div class="next-thumb"><img id="nextImg" src="images/02-body-wave.webp" alt=""></div>
+    <div class="next-txt">
+      <span class="lb">다음 동작</span>
+      <b id="nextName">Body Wave <em>바디 웨이브</em></b>
+    </div>
+    <button class="next-last" id="detailBtn">자세 보기</button>
   </div>
-  </div>
-
-  <div class="tl-head"><span>동작 순서</span><span>탭해서 이동</span></div>
-  <ol class="timeline" id="timeline" aria-label="동작 순서"></ol>
-
-
 
   <div class="controls">
-    <button class="ctrl" id="prevBtn" aria-label="이전 동작">
-      <span class="cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></span>
-      <span>이전</span>
+    <button class="ctl" id="prevBtn" aria-label="이전 동작">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM20 5v14l-9-7z"/></svg>
     </button>
-    <button class="play" id="playBtn" aria-label="시작">
-      <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.4 4.6a1.4 1.4 0 0 1 2.13-1.2l9.1 5.9a1.4 1.4 0 0 1 0 2.36l-9.1 5.9A1.4 1.4 0 0 1 8.4 16.3Z" transform="translate(-1.2 1.5)"/></svg>
-      <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="4.5" width="4.2" height="15" rx="1.6"/><rect x="13.3" y="4.5" width="4.2" height="15" rx="1.6"/></svg>
+    <button class="play" id="playBtn">
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <span id="playLabel">시작</span>
     </button>
-    <button class="ctrl" id="nextBtn" aria-label="다음 동작">
-      <span class="cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-      <span>다음</span>
+    <button class="ctl" id="nextBtn2" aria-label="다음 동작">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2zM4 5v14l9-7z"/></svg>
     </button>
   </div>
 
-  <div class="track-row">
-    <button class="now" id="nowBtn" aria-label="음악 8곡 목록 열기">
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="now-txt"><b id="nowName">펑키 팝</b><span id="nowMeta">124 BPM · FUNK POP</span></span>
-    </button>
-    <button class="tr-btn" id="trackPrev" aria-label="이전 곡">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 9 12l5.5 6"/></svg>
-    </button>
-    <button class="tr-btn" id="trackNext" aria-label="다음 곡">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6 15 12l-5.5 6"/></svg>
-    </button>
-  </div>
-
-  <div class="util">
-    <button class="u-btn" id="resetBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      리셋
-    </button>
-    <button class="u-btn" id="previewBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      미리보기
-    </button>
-    <button class="u-btn" id="sfxBtn" aria-pressed="true" aria-label="알림음 켜기/끄기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 0 0-12 0c0 6.2-2.4 7.6-2.4 7.6h16.8S18 14.6 18 8.4Z"/><path d="M13.9 20a2.2 2.2 0 0 1-3.8 0"/></svg>
-      알림음
-    </button>
-    <div class="vol">
-      <button id="volBtn" aria-label="음악 켜기/끄기" aria-pressed="true">
-        <svg id="volIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3L12 6v12l-5-3.5H4Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      </button>
-      <input id="vol" type="range" min="0" max="100" step="1" value="72" aria-label="음악 볼륨">
-    </div>
-  </div>
-
-  <p class="foot" id="foot">7동작 · 7분</p>
-</div>
-
-<!-- 미리보기 시트 -->
-<div class="sheet-wrap" id="sheetWrap" hidden>
-  <div class="scrim" id="scrim"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <h3 id="sheetTitle">오늘의 7동작</h3>
-      <button id="sheetClose">닫기</button>
-    </div>
-    <ol class="sheet-list" id="sheetList"></ol>
-  </div>
-</div>
-
-<!-- 음악 8곡 시트 -->
-<div class="sheet-wrap" id="musicWrap" hidden>
-  <div class="scrim" id="musicScrim"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <h3 id="musicTitle">음악 8곡</h3>
-      <button id="musicClose">닫기</button>
-    </div>
-    <ol class="sheet-list" id="musicList"></ol>
-  </div>
-</div>
-
-<!-- 완료 화면 -->
-<div class="done" id="doneScreen" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
-  <canvas id="confetti" aria-hidden="true"></canvas>
-  <div class="done-inner">
-    <span class="done-badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+  <div class="music">
+    <span class="note" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+      </svg>
     </span>
-    <p class="done-eyebrow">7 / 7 COMPLETE</p>
-    <h2 id="doneTitle">오늘의 7분, 완주!</h2>
-    <p class="done-sub">림프가 깨어나는 아침이에요.<br>물 한 잔으로 마무리해요.</p>
-    <div class="stats">
-      <div><b id="stStreak">1</b><span>연속 일수</span></div>
-      <div><b id="stTotal">1</b><span>총 완주</span></div>
-      <div><b id="stWeek">1</b><span>이번 주</span></div>
+    <div class="music-meta">
+      <b id="trackName">펑키 팝</b>
+      <span id="trackSub">Midnight Funk · Funk · Pop</span>
     </div>
-    <div class="done-list" id="doneList"></div>
-    <p class="done-note">내일 아침에도 7분, 이어가요</p>
-    <div class="done-actions">
-      <button class="btn ghost" id="againBtn">한 번 더</button>
-      <button class="btn solid" id="closeDone">완료</button>
+    <button class="mini" id="trackPrev" aria-label="이전 곡">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14l-9-7z"/></svg>
+    </button>
+    <button class="mini" id="trackNext" aria-label="다음 곡">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l9-7z"/></svg>
+    </button>
+  </div>
+  <div class="foot" id="foot">동작당 30초 · 11동작 · 스레드 영상 순서 그대로</div>
+</main>
+
+<div class="sheet-wrap" id="sheetWrap">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="동작 자세">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <div class="th"><img id="shImg" src="images/01-hop.webp" alt=""></div>
+      <div>
+        <h2 id="shEn">Hop</h2>
+        <p id="shKo">홉 · 제자리 가볍게 뛰기</p>
+      </div>
     </div>
+    <p class="desc" id="shDesc"></p>
+    <div class="tip" id="shTip"></div>
+    <button class="close" id="shClose">닫기</button>
   </div>
 </div>
-
 <script>
-/* ==================================================================
-   2. 음원 목록 — Mixkit Stock Music Free License (상업·개인 사용 무료)
-   곡 길이 98~108초 · 96kbps MP3 · 한 동작(60초) 동안 루프 없이 재생
-   ================================================================== */
-const TRACKS = [
-  { slug:'funk',      file:'audio/funk.mp3',      name:'펑키 팝',      title:'Midnight Funk',          genre:'Funk · Pop',    dur:107 },
-  { slug:'house',     file:'audio/house.mp3',     name:'에너지 하우스', title:'House Vibez',            genre:'House',         dur:108 },
-  { slug:'disco',     file:'audio/disco.mp3',     name:'레트로 디스코', title:"Disco Ain't Old School", genre:'Disco',         dur:98  },
-  { slug:'morning',   file:'audio/morning.mp3',   name:'상큼 모닝 칠',  title:'Aerobic Fashion',        genre:'Pop · Aerobic', dur:97  },
-  { slug:'latin',     file:'audio/latin.mp3',     name:'라틴 그루브',   title:'Spanish Heart',          genre:'Latin',         dur:107 },
-  { slug:'synthwave', file:'audio/synthwave.mp3', name:'신스웨이브',    title:'Electro Dreams',         genre:'Electro · House', dur:108 },
-  { slug:'tropical',  file:'audio/tropical.mp3',  name:'트로피컬 댄스', title:'Summer Dream',           genre:'Tropical · EDM', dur:108 },
-  { slug:'swing',     file:'audio/swing.mp3',     name:'와우 펑크',     title:'My Mind Goes Wah Wah',   genre:'Funk · Wah',    dur:108 }
+/* ---------- 동작 데이터 : 스레드 영상 자막의 11동작, 순서 그대로 ---------- */
+const MOVES = [
+  {en:'Hop', ko:'홉 · 제자리 가볍게 뛰기', img:'images/01-hop.webp',
+   desc:'제자리에서 발 앞꿈치로 가볍게 콩콩 뛰어요. 무릎은 부드럽게, 팔은 몸 옆에서 힘을 빼고 자연스럽게 흔들어 줍니다.',
+   tip:'발뒤꿈치를 살짝만 들어도 충분해요. 소리가 나지 않을 만큼 가볍게.'},
+  {en:'Body Wave', ko:'바디 웨이브 · 몸을 물결로 말아 올리기', img:'images/02-body-wave.webp',
+   desc:'무릎을 굽히고 엉덩이를 뒤로 뺀 채 상체를 둥글게 숙여 팔을 뒤로 쓸어내린 자세에서 시작해요. 골반 → 허리 → 가슴 → 머리 순서로 몸을 물결처럼 말아 올라가고, 팔은 아래에서 앞으로 크게 쓸어 올립니다.',
+   tip:'힘으로 밀지 말고 숨을 내쉬며 물결을 흘려보내는 느낌으로.'},
+  {en:'Arm Swing', ko:'암 스윙 · 한팔씩 머리 위로 크게 돌리기', img:'images/03-arm-swing.webp',
+   desc:'상체를 세운 채 한쪽 팔을 머리 위로 쭉 뻗어 올린 자세에서 시작해요. 그 팔을 몸 앞을 지나 아래까지 크게 한 바퀴 돌려 내리고, 반대쪽 팔은 힘을 뺀 채 엉덩이 옆·뒤로 늘어뜨립니다. 뒤꿈치가 살짝 들리고, 팔을 바꿔가며 좌우로 번갈아 해요.',
+   tip:'팔이 올라갈 때 어깨까지 으쓱 들지 않게. 뒤꿈치만 살짝 들려요.'},
+  {en:'Trunk Twist', ko:'트렁크 트위스트 · 숙여서 허리 비틀기', img:'images/04-trunk-twist.webp',
+   desc:'상체를 앞으로 30~40도 숙이고 양 팔꿈치를 어깨 높이로 굽혀요. 그 자세에서 갈비뼈를 좌우로 돌려 한쪽 팔꿈치가 앞으로 나가면 반대쪽은 뒤로 빠지게 합니다. 골반과 발은 정면 고정.',
+   tip:'엉덩이는 뒤로 빼고 뼈대만 돌리기. 팔에 힘은 빼세요.'},
+  {en:'High Twist', ko:'하이 트위스트 · 팔 벌려 허리 비틀기', img:'images/05-high-twist.webp',
+   desc:'양팔을 어깨 높이로 쫙 벌린 채 몸 앞으로 크게 교차시키며 좌우로 휘둘러요. 팔이 지나가는 만큼 가슴과 허리가 함께 돌아가고 뒤쪽 발뒤꿈치가 들립니다.',
+   tip:'팔로 당기지 말고 몸이 돌면 팔이 따라오게. 시선은 손끝으로.'},
+  {en:'Golf Swing', ko:'골프 스윙 · 두 팔 대각선으로 크게 휘두르기', img:'images/06-golf-swing.webp',
+   desc:'넓게 서서 무릎을 살짝 굽히고 상체를 비틀며, 뻗은 팔은 어깨보다 위로 대각선으로 올려 손이 머리·귀 높이에 오게 하고 다른 팔은 가슴 앞을 가로질러 대각선으로 크게 휘둘러요. 팔이 껴안듯 겹치지 않고 두 손이 떨어져 있으며, 허리와 골반이 함께 돌아갑니다.',
+   tip:'클럽은 필요 없어요. 뻗은 팔은 어깨 위로, 다른 팔은 가슴 앞에서. 몸통을 돌려서.'},
+  {en:'March', ko:'마치 · 제자리 행진', img:'images/07-march.webp',
+   desc:'양팔을 옆으로 수평하게 뻗은 채 제자리 행진. 무릎을 번갈아 가슴 높이까지 들어올려요.',
+   tip:'허리를 세우고, 내려놓는 발은 살짝만. 서두르지 않아도 돼요.'},
+  {en:'Plié', ko:'플리에 · 넓게 서서 앉았다 일어나기', img:'images/08-plie.webp',
+   desc:'발을 어깨보다 넓게 벌리고 발끝을 바깥으로 돌린 채 무릎을 굽혔다 펴요. 앉을 때 양팔이 앞·아래로 쓸어 내려갑니다.',
+   tip:'무릎이 발끝 방향을 향하게, 발뒤꿈치가 뜨지 않게.'},
+  {en:'Punches', ko:'펀치 · 앞으로 번갈아 지르기', img:'images/09-punches.webp',
+   desc:'주먹을 쥐고 앞으로 번갈아 지르기. 반대 주먹은 옆구리에 붙여 가드하고, 지르는 쪽 어깨가 따라 나가며 허리가 살짝 회전해요.',
+   tip:'힘은 30%만. 어깨를 으쓱 올리지 말고 툭툭 던지듯.'},
+  {en:'Kicks', ko:'킥 · 한쪽씩 앞으로 차올리기', img:'images/10-kicks.webp',
+   desc:'한쪽 다리씩 앞·옆으로 가볍게 차올리고, 반대쪽 팔은 머리 위로 뻗어 균형을 잡아요.',
+   tip:'발끝이 아니라 무릎부터 들어올리듯. 높이보다 리듬이 중요해요.'},
+  {en:'Curtsey', ko:'커시 · 뒤로 교차해 앉았다 일어나기', img:'images/11-curtsey.webp',
+   desc:'한쪽 다리를 뒤로 교차해 무릎을 굽히는 커시 런지. 두 손은 가슴 앞에 모으고, 좌우 번갈아 하며 상체는 정면을 유지해요.',
+   tip:'앞무릎이 안쪽으로 무너지지 않게, 골반은 정면으로.'}
 ];
+const N = MOVES.length;
 
-const SFX_FILES = {
-  chime:   'audio/chime.mp3',     /* 동작 종료 — 딩동 차임 */
-  tick:    'audio/tick.mp3',      /* 3·2·1 카운트다운 비프 */
-  fanfare: 'audio/fanfare.mp3',   /* 7동작 완주 팡파르 */
-  silence: 'audio/silence.mp3'    /* 오디오 unlock 용 무음 */
+/* 동작 시간 — 기본 30초. 검증용으로 ?sec=3 처럼 바꿀 수 있음 */
+const Q = new URLSearchParams(location.search);
+const num = (k, d) => { const v = Number(Q.get(k)); return Number.isFinite(v) && v > 0 ? Math.min(v, 900) : d; };
+const WORK = num('sec', 30);    /* 동작당 30초 */
+const REST = num('restsec', 10); /* 휴식 모드에서만 */
+
+/* ---------- 음악 : 기존 타이머 v8의 8곡 그대로 ---------- */
+const TRACKS = [
+  {file:'audio/funk.mp3',      name:'펑키 팝',       title:'Midnight Funk',          genre:'Funk · Pop'},
+  {file:'audio/house.mp3',     name:'에너지 하우스', title:'House Vibez',            genre:'House'},
+  {file:'audio/disco.mp3',     name:'레트로 디스코', title:"Disco Ain't Old School", genre:'Disco'},
+  {file:'audio/morning.mp3',   name:'상큼 모닝 칠',  title:'Aerobic Fashion',        genre:'Pop · Aerobic'},
+  {file:'audio/latin.mp3',     name:'라틴 그루브',   title:'Spanish Heart',          genre:'Latin'},
+  {file:'audio/synthwave.mp3', name:'신스웨이브',    title:'Electro Dreams',         genre:'Electro · House'},
+  {file:'audio/tropical.mp3',  name:'트로피컬 댄스', title:'Summer Dream',           genre:'Tropical · EDM'},
+  {file:'audio/swing.mp3',     name:'와우 펑크',     title:'My Mind Goes Wah Wah',   genre:'Funk · Wah'}
+];
+const SFX = {chime:'audio/chime.mp3', tick:'audio/tick.mp3', fanfare:'audio/fanfare.mp3', silence:'audio/silence.mp3'};
+
+const $ = s => document.querySelector(s);
+const el = {
+  stage:$('#stage'), heroImg:$('#heroImg'), ghost:$('#ghost'), ghostNext:$('#ghostNext'),
+  cd:$('#cd'), cdNum:$('#cdNum'), stepChip:$('#stepChip'), phaseChip:$('#phaseChip'),
+  titleEn:$('#titleEn'), titleKo:$('#titleKo'), ring:$('#ring'), clockNum:$('#clockNum'), clock:$('#clock'),
+  nextImg:$('#nextImg'), nextName:$('#nextName'), timeline:$('#timeline'), totalPill:$('#totalPill'),
+  prevBtn:$('#prevBtn'), nextBtn2:$('#nextBtn2'), foot:$('#foot'),
+  playBtn:$('#playBtn'), playLabel:$('#playLabel'), playIcon:$('#playIcon'),
+  musicBtn:$('#musicBtn'), alertBtn:$('#alertBtn'), resetBtn:$('#resetBtn'), seg:$('#seg'),
+  trackName:$('#trackName'), trackSub:$('#trackSub'), donePanel:$('#donePanel'), doneList:$('#doneList'), doneSub:$('#doneSub'),
+  stStreak:$('#stStreak'), stTotal:$('#stTotal'), stWeek:$('#stWeek')
 };
+const RING_LEN = 2 * Math.PI * 28.5;
 
-function mmssOf(sec){
-  const s = Math.round(sec);
-  return Math.floor(s/60) + ':' + String(s%60).padStart(2, '0');
+/* ---------- 상태 ---------- */
+const S = {
+  mode:'continuous',   /* continuous | rest */
+  idx:0,
+  phase:'idle',        /* idle | prep | work | rest | done */
+  endAt:0, dur:WORK, running:false, pausedLeft:WORK
+};
+let tickTimer = null, lastBeep = -1;
+
+/* ---------- 계산 ---------- */
+function totalSeconds(){
+  return S.mode === 'rest' ? N * WORK + (N - 1) * REST : N * WORK;
+}
+function fmtTotal(sec){
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${m}분 ${String(s).padStart(2,'0')}초`;
 }
 
-/* ==================================================================
-   3. 앱 — 타이머 · 음악 8곡 셔플/자동 전환 · 효과음 · 화면
-   ================================================================== */
-(() => {
-  'use strict';
-
-  /* ---------------- data ---------------- */
-  const STEPS = [
-    { key:'bounce', file:'01-bounce', name:'Lymphatic Hop', ko:'제자리 바운스', reps:'60~80회', bg:'#FDFBF7',
-      guide:'발볼로 가볍게 통통 뛰어요. 정점에서 발 전체가 2~3cm 뜨고, 내려올 때 무릎이 20~25도 굽혀졌다 펴져요. 팔은 몸에서 10~20cm 띄워 힘을 빼고, 어깨는 그대로 둔 채 손목만 좌우로 탈탈 털어 주세요. 손 털기가 바운스보다 조금 빨라요.',
-      details:[['발','골반 너비로 서서 발볼부터 딛고, 정점에서 발 전체가 2~3cm 뜨는 작은 점프. 뒤꿈치는 소리 나게 찍지 않기.'],
-               ['무릎','아래에서 20~25도 굽혔다가 도약에서 2~5도로 펴기. 골반이 내려가는 폭은 3cm 안팎의 작은 스프링.'],
-               ['팔·손','팔은 몸에서 10~20cm 띄우고 팔꿈치는 15~25도 굽혀 손이 골반 높이에. 손가락은 쭉 편 채 손목만 좌우로 탈탈, 바운스보다 조금 빠르게.'],
-               ['시선·호흡','정면을 보고 턱은 수평. 코로 들이쉬고 입으로 내쉬며 리듬 유지.'],
-               ['주의','어깨를 으쓱 올리지 말고, 뒤꿈치를 소리 나게 찍지 않기.']] },
-    { key:'reach', file:'02-side-push', name:'Side to Side Push', ko:'좌우 밀기', reps:'좌우 12~15회', bg:'#FBF4EE',
-      guide:'두 발을 어깨보다 넓게 벌리고 두 손을 아랫배 앞에 모아요. 한쪽 무릎을 굽히며 골반과 상체를 그쪽으로 밀고, 반대쪽 다리는 쭉 펴 주세요. 좌우로 천천히 번갈아.',
-      details:[['발','어깨너비 1.5배로 벌리고 발끝은 살짝 바깥. 미는 쪽 발바닥은 전체로 바닥을 누르고 반대쪽은 뒤꿈치가 살짝 들려도 괜찮아요.'],
-               ['상체','미는 쪽으로 10~15도만 기울이고 가슴은 열어 두기. 등이 굽지 않게.'],
-               ['손','손은 배 앞에서 모은 채 몸과 같이 이동. 미는 쪽으로 손끝이 밀리듯.'],
-               ['호흡','밀 때 숨 내쉬고 가운데로 돌아올 때 들이쉬기.'],
-               ['주의','무릎이 발끝보다 안쪽으로 들어가지 않게, 허리를 꺾지 않기.']] },
-    { key:'swing', file:'03-arm-swing', name:'Arm Swing', ko:'한팔씩 위로 스윙', reps:'20~25회', bg:'#FCF8F5',
-      guide:'한쪽 팔을 머리 위로 크게 들어 올리고 반대쪽 팔은 옆에 내려 둬요. 좌우 번갈아 1초에 한 번씩. 팔이 올라갈 때 숨을 들이쉬고 내려올 때 내쉬세요.',
-      details:[['팔','손바닥은 펴고 손끝은 위로. 팔꿈치를 살짝 굽힌 채 머리 옆을 스치듯 올리기.'],
-               ['어깨','올라가는 쪽 어깨가 귀에 붙지 않게 낮게 유지.'],
-               ['몸통','올라가는 팔 쪽으로 5~10도만 살짝 돌리기. 골반은 정면.'],
-               ['호흡','팔 올리며 들이쉬기, 내리며 내쉬기.'],
-               ['주의','허리를 젖히지 말고 반동으로 휘두르지 않기.']] },
-    { key:'twist', file:'04-high-twist', name:'High Twist', ko:'상체 비틀기', reps:'좌우 15~20세트', bg:'#FCF8F4',
-      guide:'무릎은 부드럽게, 골반은 정면에 고정해요. 팔꿈치를 굽혀 손을 가슴 높이에 두고 허리에서 상체만 좌우로 돌려 주세요. 시선은 가슴을 따라가되 턱은 수평.',
-      details:[['하체','발은 골반 너비, 무릎 살짝 굽힘. 골반과 발은 정면 고정(뒤꿈치는 살짝 돌아가도 됨).'],
-               ['상체','갈비뼈부터 회전, 한쪽 어깨는 뒤로 다른 쪽은 앞으로. 30~40도면 충분해요.'],
-               ['팔','손은 가슴 앞에 두고 돌 때 자연스럽게 벌어지기. 팔로 반동을 주지 않기.'],
-               ['호흡','돌 때 내쉬고 돌아올 때 들이쉬기.'],
-               ['주의','허리만 홱 돌리지 말고 목과 어깨 힘은 빼기.']] },
-    { key:'golf', file:'05-golf-swing', name:'Golf Swing', ko:'골프 스윙', reps:'좌우 12~15세트', bg:'#FCF7F5',
-      guide:'두 손을 배 앞에서 모으고 클럽을 쥔 것처럼 두 팔로 크게 대각선을 그려요. 한쪽 골반 아래에서 반대쪽 어깨 위까지 올라갔다가 다시 내려옵니다. 상체 회전과 체중 이동을 함께.',
-      details:[['손','두 손을 붙여 모으고 팔은 살짝 굽힌 채 함께 움직이기.'],
-               ['궤적','한쪽 골반 아래에서 반대쪽 어깨 위까지 대각선. 팔이 올라가면 몸통이 같이 돌고 반대쪽 뒤꿈치가 들려요.'],
-               ['시선','정면 고정, 턱 들지 않기.'],
-               ['호흡','팔이 올라갈 때 들이쉬고 내려올 때 내쉬기.'],
-               ['주의','목을 젖히지 말고 허리 대신 갈비뼈를 회전.']] },
-    { key:'squat', file:'06-good-morning-squat', name:'Good Morning Squat', ko:'굿모닝 스쿼트', reps:'12~15회', bg:'#FAF7F4',
-      guide:'발을 넓게 벌리고 앉았다 일어나요(스쿼트). 이어서 엉덩이를 뒤로 빼며 상체를 숙였다 일어나요(굿모닝). 앉을 때 들이쉬고 숙일 때 내쉰다 생각하세요.',
-      details:[['스쿼트','발은 어깨보다 넓게, 무릎은 발끝 방향으로 벌려 엉덩이를 뒤로. 허벅지가 바닥과 거의 평행까지.'],
-               ['굿모닝','무릎은 살짝 굽힌 채 엉덩이를 뒤로 빼고 등을 길게 편 채 상체를 45~70도 숙이기. 손은 허리 뒤로.'],
-               ['호흡','내려갈 때 내쉬고 올라올 때 들이쉬기.'],
-               ['주의','등을 굽히지 말고 무릎이 안쪽으로 모이지 않게.']] },
-    { key:'sway', file:'07-body-wave', name:'Body Wave', ko:'바디 웨이브', reps:'12~15회', bg:'#FBF7F4',
-      guide:'무릎을 살짝 굽히며 골반을 가볍게 감고, 허리-가슴 순서로 상체를 아래로 말아요. 이어서 팔을 옆에서 위로 쓸어 올리며 척추를 한 칸씩 세워요. 물결처럼 천천히.',
-      details:[['내려갈 때','숨 내쉬며 골반을 살짝 말고 척추를 순서대로 아래로. 팔은 다리 옆으로 내려뜨리기.'],
-               ['올라올 때','숨 들이쉬며 꼬리뼈→허리→가슴→머리 순으로 세우고 팔은 옆에서 위로 크게.'],
-               ['무릎','내려갈 때 살짝 굽히고 올라올 때 펴기.'],
-               ['시선','내려갈 땐 바닥, 올라올 땐 정면.'],
-               ['주의','허리를 꺾어 젖히지 말고, 어지러우면 속도를 줄이기.']] }
-  ];
-  const N = STEPS.length;
-
-  const Q = new URLSearchParams(location.search);
-  const num = (k, d) => { const v = Number(Q.get(k)); return Number.isFinite(v) && v > 0 ? Math.min(v, 900) : d; };
-
-  const WORK_DEF = { continuous: 60, interval: 45 };
-  const REST_DEF = 15;
-
-  const store = (() => {
-    const KEY = 'lymph-timer.v1';
-    let mem = null;
-    function read(){
-      try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; }
-      catch (e) { return mem || {}; }
-    }
-    function write(dbc){
-      mem = dbc;
-      try { localStorage.setItem(KEY, JSON.stringify(dbc)); } catch (e) {}
-    }
-    return { read, write };
-  })();
-
-  const db = store.read();
-  db.days = db.days || {};
-  db.total = db.total || 0;
-  db.settings = Object.assign({ mode:'continuous', vol:72, music:true, sfx:true, track:0 }, db.settings || {});
-
-  const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
-  const clamp01 = (v) => clamp(v, 0, 1);
-
-  const S = {
-    i: 0, phase: 'idle', running: false, remain: 0, dur: 0, endAt: 0,
-    mode: db.settings.mode === 'interval' ? 'interval' : 'continuous',
-    done: new Set(), lastBeep: -1, started: false, startedAt: 0
-  };
-
-  const $ = (id) => document.getElementById(id);
-  const el = {
-    app:$('app'), timeline:$('timeline'), figure:$('figure'),
-    counter:$('counter'), ring:$('ring'), ringBar:$('ringBar'), phase:$('phaseLabel'), time:$('timeText'),
-    timeSub:$('timeSub'), nextUp:$('nextUp'), nextUpName:$('nextUpName'), stepName:$('stepName'),
-    repsTag:$('repsTag'), stepCue:$('stepCue'), play:$('playBtn'), prev:$('prevBtn'), next:$('nextBtn'),
-    reset:$('resetBtn'), preview:$('previewBtn'), vol:$('vol'), volBtn:$('volBtn'), volIcon:$('volIcon'),
-    heroMeta:$('heroMeta'), music:$('musicBtn'), streakNum:$('streakNum'), foot:$('foot'), seg:$('seg'),
-    totalPill:$('totalPill'), sheetWrap:$('sheetWrap'), sheetList:$('sheetList'), scrim:$('scrim'),
-    sheetClose:$('sheetClose'), done:$('doneScreen'), confetti:$('confetti'), stStreak:$('stStreak'),
-    stTotal:$('stTotal'), stWeek:$('stWeek'), doneList:$('doneList'), again:$('againBtn'),
-    closeDone:$('closeDone'), restTag:$('restTag'), nowBtn:$('nowBtn'), nowName:$('nowName'),
-    nowMeta:$('nowMeta'), trackPrev:$('trackPrev'), trackNext:$('trackNext'),
-    musicWrap:$('musicWrap'), musicList:$('musicList'), musicScrim:$('musicScrim'),
-    musicClose:$('musicClose'), sfxBtn:$('sfxBtn'),
-    figureSrc:$('figureSrc'), figureImg:$('figureImg'), moreBtn:$('moreBtn'), stepBullets:$('stepBullets')
-  };
-
-  /* ---------------- time helpers ---------------- */
-  const workMs = () => (Q.has('sec') ? num('sec', 60) : WORK_DEF[S.mode]) * 1000;
-  const restMs = () => (S.mode === 'interval' ? (Q.has('restsec') ? num('restsec', REST_DEF) : REST_DEF) : 0) * 1000;
-  const todayKey = () => { const d = new Date(); const p = (n) => String(n).padStart(2,'0');
-    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()); };
-  const dayKeyOf = (date) => { const p = (n) => String(n).padStart(2,'0');
-    return date.getFullYear() + '-' + p(date.getMonth()+1) + '-' + p(date.getDate()); };
-  function streak(){
-    let n = 0;
-    const d = new Date(); d.setHours(12,0,0,0);
-    if (!db.days[dayKeyOf(d)]) d.setDate(d.getDate() - 1);
-    while (db.days[dayKeyOf(d)]) { n++; d.setDate(d.getDate() - 1); }
-    return n;
-  }
-  function weekCount(){
-    const d = new Date(); d.setHours(12,0,0,0);
-    const dow = (d.getDay() + 6) % 7;
-    d.setDate(d.getDate() - dow);
-    let n = 0;
-    for (let k = 0; k < 7; k++){
-      const dd = new Date(d); dd.setDate(d.getDate() + k);
-      if (db.days[dayKeyOf(dd)]) n++;
-    }
-    return n;
-  }
-  const mmss = (ms) => {
-    const t = Math.max(0, Math.ceil(ms/1000));
-    return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0');
-  };
-
-  /* ================= 오디오 · 실제 MP3 ================= */
-  const A = {
-    on: db.settings.music !== false,
-    vol: clamp01((db.settings.vol == null ? 80 : db.settings.vol)/100),
-    track: 0,
-    els: [null, null], cur: 0, volWritable: null
-  };
-
-  function setSession(){
-    try {
-      if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
-    } catch (e) {}
-  }
-  setSession();
-
-  function volumeWritable(el){
-    try {
-      const keep = el.volume;
-      el.volume = 0.42;
-      const ok = Math.abs(el.volume - 0.42) < 0.02;
-      el.volume = keep;
-      return ok;
-    } catch (e) { return false; }
-  }
-
-  function mkAudio(id){
-    const a = document.createElement('audio');
-    a.id = id;
-    a.preload = 'auto';
-    a.setAttribute('playsinline', '');
-    a.setAttribute('aria-hidden', 'true');
-    a.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
-    document.body.appendChild(a);
-    return a;
-  }
-
-  /* 음악: <audio> 2개(A/B) — 재생 중인 곡은 그대로 두고 다음 곡을 미리 받아 두었다가 즉시 교체 */
-  function musicEls(){
-    if (A.els[0]) return A.els;
-    A.els[0] = mkAudio('bgmA');
-    A.els[1] = mkAudio('bgmB');
-    A.volWritable = volumeWritable(A.els[0]);
-    if (A.volWritable) A.els.forEach((e) => { try { e.volume = A.vol; } catch (err) {} });
-    return A.els;
-  }
-  const curEl = () => A.els[A.cur];
-
-  function setSrc(el, file){
-    if (!el || el.getAttribute('data-file') === file) return;
-    el.setAttribute('data-file', file);
-    el.src = file;
-    try { el.load(); } catch (e) {}
-  }
-
-  function playCurrent(){
-    const el = curEl();
-    if (!el) return;
-    el.muted = false;
-    if (A.volWritable) { try { el.volume = A.vol; } catch (e) {} }
-    try {
-      const p = el.play();
-      if (p && p.catch) p.catch(() => {});
-    } catch (e) {}
-  }
-
-  /* 곡 전환 — 이전 곡 정지 + 다음 곡(이미 버퍼링됨) 즉시 재생. 루프·재시작 없음 */
-  function switchTrack(idx, play){
-    musicEls();
-    const prev = curEl();
-    A.cur = 1 - A.cur;
-    const el = curEl();
-    A.track = idx;
-    setSrc(el, TRACKS[idx].file);
-    try { el.currentTime = 0; } catch (e) {}
-    if (play) playCurrent();
-    if (prev) { try { prev.pause(); } catch (e) {} }
-    preloadNext();
-    render();
-  }
-
-  function preloadNext(){
-    if (!A.els[0]) return;
-    const n = TRACKS[MUSIC.peek(1)];
-    const idle = A.els[1 - A.cur];
-    if (n && idle) setSrc(idle, n.file);
-  }
-
-  function startMusic(){
-    if (!A.on) return;
-    setSession();
-    musicEls();
-    const el = curEl();
-    if (el.getAttribute('data-file') !== TRACKS[A.track].file){
-      setSrc(el, TRACKS[A.track].file);
-      try { el.currentTime = 0; } catch (e) {}
-    }
-    playCurrent();
-  }
-  function stopMusic(){
-    (A.els || []).forEach((el) => { if (el) { try { el.pause(); } catch (e) {} } });
-  }
-  function applyVolume(){
-    if (!A.volWritable) return;
-    (A.els || []).forEach((el) => { if (el) { try { el.volume = A.vol; } catch (e) {} } });
-  }
-
-  /* ---- 효과음: 실제 MP3 (차임 · 카운트다운 · 팡파르) ---- */
-  const SFX = { on: db.settings.sfx !== false, els: {}, count: 0, log: [] };
-
-  function ensureSfx(){
-    if (SFX.els.chime) return;
-    ['chime', 'tick', 'fanfare'].forEach((k) => {
-      const a = mkAudio('sfx-' + k);
-      a.src = SFX_FILES[k];
-      SFX.els[k] = a;
-    });
-  }
-
-  /* 시작 제스처에서 무음 재생으로 오디오 요소를 열어 둔다(iOS 자동재생 정책) */
-  function unlockAudio(){
-    ensureSfx();
-    const idleEl = A.els[1 - A.cur];
-    const list = ['chime', 'tick', 'fanfare'].map((k) => SFX.els[k]).concat(idleEl ? [idleEl] : []);
-    list.forEach((a) => {
-      if (!a || a.getAttribute('data-unlocked')) return;
-      a.setAttribute('data-unlocked', '1');
-      const isMusic = (a === idleEl);
-      const done = () => {
-        try { a.pause(); a.currentTime = 0; } catch (e) {}
-        a.muted = false;
-        if (isMusic){ a.removeAttribute('data-file'); preloadNext(); }
-      };
-      try {
-        a.muted = true;
-        if (isMusic){ a.removeAttribute('data-file'); a.src = SFX_FILES.silence; }
-        const p = a.play();
-        if (p && p.then) p.then(done).catch(() => { a.muted = false; if (isMusic){ a.removeAttribute('data-file'); preloadNext(); } });
-        else done();
-      } catch (e) { a.muted = false; }
-    });
-  }
-
-  function playSfx(kind){
-    if (!SFX.on) return false;
-    ensureSfx();
-    const a = SFX.els[kind];
-    if (!a) return false;
-    try {
-      a.muted = false;
-      a.currentTime = 0;
-      const p = a.play();
-      if (p && p.catch) p.catch(() => {});
-      SFX.count++;
-      SFX.log.push(kind);
-      if (SFX.log.length > 80) SFX.log.shift();
-      return true;
-    } catch (e) { return false; }
-  }
-
-  /* ---- 세션 셔플 (8곡 순서를 시작할 때마다 새로 섞는다) ---- */
-  const MUSIC = {
-    order: [], qi: 0,
-    shuffle(){
-      const a = TRACKS.map((_, i) => i);
-      for (let i = a.length - 1; i > 0; i--){
-        const j = Math.floor(Math.random()*(i + 1));
-        const t = a[i]; a[i] = a[j]; a[j] = t;
-      }
-      this.order = a; this.qi = 0;
-      return a[0];
-    },
-    peek(n){ return this.order[(this.qi + n) % this.order.length]; },
-    advance(){ this.qi = (this.qi + 1) % this.order.length; return this.order[this.qi]; },
-    jump(idx){ const k = this.order.indexOf(idx); if (k >= 0) this.qi = k; return idx; }
-  };
-  MUSIC.shuffle();
-  A.track = MUSIC.order[0];
-  let ORDER_USED = false;
-
-  function applyTrack(idx, playNow){
-    const playing = playNow || S.running;
-    db.settings.track = idx;
-    store.write(db);
-    if (playing && A.on) switchTrack(idx, true);
-    else { A.track = idx; preloadNext(); render(); }
-  }
-  function musicAdvance(){
-    if (!MUSIC.order.length) return;
-    applyTrack(MUSIC.advance(), true);
-  }
-
-  /* ---------------- wake lock ---------------- */
-  let wake = null;
-  async function keepAwake(){
-    if (!('wakeLock' in navigator) || wake) return;
-    try {
-      wake = await navigator.wakeLock.request('screen');
-      wake.addEventListener('release', () => { wake = null; });
-    } catch (e) { wake = null; }
-  }
-  function releaseAwake(){ try { wake && wake.release(); } catch (e) {} wake = null; }
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible') return;
-    if (S.running) keepAwake();
-    if (S.running && A.on){ const el = curEl(); if (el && el.paused) playCurrent(); }
+/* ---------- 화면 ---------- */
+function renderTimeline(){
+  el.timeline.innerHTML = MOVES.map((m,i)=>`
+    <li data-i="${i}">
+      <button class="tl-btn" aria-label="${i+1}. ${m.en}">
+        <img src="${m.img}" alt=""><span class="n">${i+1}</span>
+      </button>
+    </li>`).join('');
+}
+function paintTimeline(){
+  [...el.timeline.children].forEach((li,i)=>{
+    li.classList.toggle('is-now', i === S.idx && S.phase !== 'done');
+    li.classList.toggle('is-done', i < S.idx || S.phase === 'done');
   });
-
-
-  /* ---------------- render ---------------- */
-  const C = 2 * Math.PI * 54;
-  el.ringBar.style.strokeDasharray = C.toFixed(2);
-  function displayIndex(){ return S.phase === 'rest' ? Math.min(S.i + 1, N - 1) : S.i; }
-
-  const TICK = '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>';
-  function buildTimeline(){
-    el.timeline.innerHTML = STEPS.map((s, k) =>
-      '<li><button class="tl-btn" data-i="' + k + '" aria-label="' + (k+1) + '. ' + s.name + '">' +
-      '<span class="tl-fig"><img src="./images/' + s.file + '.webp" alt="" loading="lazy"></span>' +
-      '<span class="n">' + (k+1) + '</span>' + TICK + '</button></li>'
-    ).join('');
+}
+function paintMove(){
+  const m = MOVES[S.idx];
+  el.heroImg.src = m.img;
+  el.heroImg.alt = m.en + ' 자세 일러스트';
+  el.titleEn.textContent = m.en;
+  el.titleKo.textContent = m.ko;
+  el.stepChip.textContent = `${S.idx + 1} / ${N}`;
+  const nx = MOVES[(S.idx + 1) % N];
+  el.nextImg.src = nx.img;
+  el.nextName.innerHTML = `${nx.en} <em>${nx.ko.split(' · ')[0]}</em>`;
+  el.ghostNext.textContent = `다음 · ${nx.en}`;
+  paintTimeline();
+}
+function paintClock(left, dur){
+  const l = Math.max(0, left);
+  const ratio = dur ? Math.min(1, l / dur) : 0;
+  el.ring.style.strokeDashoffset = String(RING_LEN * (1 - ratio));
+  if (S.phase === 'prep'){
+    el.clockNum.textContent = String(Math.max(1, Math.ceil(l)));
+  } else {
+    el.clockNum.textContent = String(Math.ceil(l));
   }
-  function renderTimeline(){
-    if (!el.timeline.children.length) buildTimeline();
-    const di = displayIndex();
-    [...el.timeline.children].forEach((li, k) => {
-      li.className = S.done.has(k) ? 'is-done'
-        : (k === di ? (S.phase === 'rest' ? 'is-rest' : 'is-now') : '');
-    });
-  }
+  el.clock.classList.toggle('is-rest', S.phase === 'rest');
+  el.stage.classList.toggle('is-rest', S.phase === 'rest');
+  el.ghost.classList.toggle('on', S.phase === 'rest');
+  el.cd.classList.toggle('on', S.phase === 'prep');
+  if (S.phase === 'prep') el.cdNum.textContent = String(Math.max(1, Math.ceil(l)));
+  el.phaseChip.textContent = S.phase === 'rest' ? `휴식 ${REST}초`
+    : S.phase === 'prep' ? '준비'
+    : S.phase === 'done' ? '완주' : `동작 ${WORK}초`;
+}
+function paintPlay(){
+  const on = S.running;
+  el.playBtn.classList.toggle('is-pause', on);
+  el.playLabel.textContent = S.phase === 'done' ? '다시'
+    : on ? '일시정지'
+    : (S.phase === 'idle' ? '시작' : '계속');
+  el.playIcon.innerHTML = on
+    ? '<path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/>'
+    : '<path d="M8 5.5v13l11-6.5z"/>';
+}
 
-  function renderTime(){
-    const t = Math.max(0, S.remain);
-    const sec = Math.ceil(t/1000);
-    if (S.running && S.phase === 'work' && sec <= 3 && sec >= 1){
-      el.time.classList.add('count');
-      el.time.textContent = String(sec);
+/* ---------- 타이머 ---------- */
+function startPhase(phase, dur, opts){
+  S.phase = phase; S.dur = dur; S.endAt = performance.now() + dur * 1000;
+  S.running = true; lastBeep = -1;
+  paintMove(); paintPlay(); keepAwake();
+  if (phase === 'prep') musicForMove(true);
+  if (phase === 'work'){
+    if (opts && opts.firstMove){
+      if (MUSIC.on && (!active || active.paused)) resumeMusic();
+    } else if (opts && opts.silentMusic){
+      /* 음악 끈 채로 시작 */
     } else {
-      el.time.classList.remove('count');
-      el.time.textContent = mmss(t);
-    }
-    const prog = S.dur > 0 ? 1 - (t/S.dur) : 0;
-    el.ringBar.style.strokeDashoffset = (C*clamp(prog, 0, 1)).toFixed(2);
-  }
-
-  let descIdx = -1, figIdx = -1;
-  function paintDesc(idx){
-    if (descIdx === idx) return;
-    descIdx = idx;
-    const st = STEPS[idx];
-    el.stepBullets.innerHTML = (st.details || []).map((d) =>
-      '<li><b>' + d[0] + '</b><span>' + d[1] + '</span></li>').join('');
-    el.stepBullets.hidden = el.moreBtn.getAttribute('aria-expanded') !== 'true';
-  }
-  function paintFigures(idx){
-    const st = STEPS[idx];
-    if (el.figureImg.dataset.step === String(idx)) return;
-    el.figureImg.dataset.step = String(idx);
-    el.figureSrc.srcset = './images/' + st.file + '.webp';
-    el.figureImg.src = './images/' + st.file + '.png';
-    el.figureImg.alt = st.ko + ' 자세 일러스트';
-  }
-
-  let painted = -1;
-  function paintStep(idx){
-    const st = STEPS[idx];
-    if (!st) return;
-    el.figure.style.background = st.bg || '#FCF8F4';
-  }
-
-  function render(){
-    const idx = displayIndex();
-    const st = STEPS[idx];
-    const rest = S.phase === 'rest';
-    const idleS = S.phase === 'idle';
-
-    el.counter.textContent = (idx+1) + ' / ' + N;
-    el.stepName.firstChild.nodeValue = st.name + ' ';
-    el.repsTag.textContent = st.reps;
-    el.stepCue.textContent = st.guide;
-    paintDesc(idx);
-    paintFigures(idx);
-
-    el.figure.classList.toggle('is-rest', rest);
-    el.ring.classList.toggle('is-rest', rest);
-    el.ring.classList.toggle('pulse', S.running && !rest);
-    el.play.classList.toggle('is-running', S.running);
-    el.play.setAttribute('aria-label', S.running ? '일시정지' : (S.phase === 'done' ? '다시 시작' : '시작'));
-
-    const phaseText = rest ? '휴식'
-      : (S.phase === 'done' ? '완료'
-      : ((!S.started || idleS) ? '준비' : (S.running ? '운동' : '일시정지')));
-    el.phase.className = 'phase' + (rest ? ' rest' : '');
-    el.phase.innerHTML = '<span class="dot"></span>' + phaseText;
-
-    const nxt = STEPS[Math.min(idx + 1, N - 1)];
-    if (rest) el.timeSub.textContent = '다음 · ' + STEPS[Math.min(S.i + 1, N - 1)].name;
-    else el.timeSub.textContent = S.running ? '남은 시간' : (!S.started ? '준비되면 시작' : '일시정지');
-
-    const last = idx >= N - 1;
-    el.nextUpName.textContent = last ? '마지막 동작' : nxt.name;
-    el.nextUp.style.visibility = last ? 'hidden' : 'visible';
-
-    el.prev.disabled = idx === 0 && !rest;
-    el.next.disabled = false;
-    el.next.querySelector('span:last-child').textContent = (idx === N-1 && !rest) ? '완료' : '다음';
-
-    el.seg.dataset.mode = S.mode;
-    [...el.seg.querySelectorAll('.seg-btn')].forEach((b) => {
-      const on = b.dataset.mode === S.mode;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    el.seg.style.opacity = S.running ? '.55' : '1';
-    el.seg.style.pointerEvents = S.running ? 'none' : 'auto';
-
-    el.totalPill.textContent = S.mode === 'interval' ? '6분 45초' : '7분';
-    el.totalPill.style.fontSize = S.mode === 'interval' ? '10.5px' : '11px';
-    el.heroMeta.textContent = S.mode === 'interval' ? '총 6분45초 · 45초 운동 / 15초 휴식' : '총 7분 · 동작당 60초';
-
-    const s = streak();
-    el.streakNum.textContent = s;
-    const todayDone = !!db.days[todayKey()];
-    const tr = TRACKS[A.track];
-    el.foot.textContent = todayDone
-      ? ('오늘 완주 · 연속 ' + s + '일 · 총 ' + db.total + '회')
-      : ('7동작 · 7분 · 음악 ' + TRACKS.length + '곡 셔플');
-
-    el.music.setAttribute('aria-pressed', A.on ? 'true' : 'false');
-    el.music.setAttribute('aria-label', A.on ? '음악 끄기' : '음악 켜기');
-    el.volBtn.setAttribute('aria-pressed', A.on ? 'true' : 'false');
-    el.volIcon.style.opacity = A.on ? '1' : '.4';
-    el.vol.value = Math.round(A.vol*100);
-    el.music.style.color = A.on ? '' : '#B9C7C3';
-
-    if (el.sfxBtn) el.sfxBtn.setAttribute('aria-pressed', SFX.on ? 'true' : 'false');
-    if (el.nowName) el.nowName.textContent = tr.name;
-    if (el.nowMeta) el.nowMeta.textContent = tr.genre + ' · ' + mmssOf(tr.dur);
-    if (el.nowBtn){
-      el.nowBtn.classList.toggle('is-live', S.running && A.on && !(curEl() && curEl().paused));
-      el.nowBtn.classList.toggle('is-off', !A.on);
-    }
-    if (el.trackNext){
-      const nx = TRACKS[MUSIC.peek(1)];
-      if (nx) el.trackNext.setAttribute('aria-label', '다음 곡 · ' + nx.name);
-    }
-
-    if (idx !== painted){ painted = idx; paintStep(idx); }
-    renderTimeline();
-    renderTime();
-  }
-
-  /* ---------------- timer engine ---------------- */
-  function setPhaseWork(){
-    S.phase = 'work';
-    S.dur = workMs();
-    S.remain = S.dur;
-  }
-  function start(){
-    if (S.phase === 'done') reset();
-    if (S.running) return;
-    setSession();
-    if (S.phase === 'idle'){ setPhaseWork(); }
-    S.running = true;
-    S.endAt = performance.now() + S.remain;
-    S.lastBeep = -1;
-    if (!S.started){
-      S.started = true;
-      S.startedAt = Date.now();
-      if (ORDER_USED){ A.track = MUSIC.shuffle(); }   /* 새 운동을 시작할 때마다 8곡 순서를 다시 섞는다 */
-      ORDER_USED = true;
-      db.settings.track = A.track;
-      store.write(db);
-      }
-    musicEls();
-    unlockAudio();
-    if (A.on) startMusic();
-    keepAwake();
-    if (navigator.vibrate) navigator.vibrate(12);
-    render();
-  }
-  function pause(){
-    if (!S.running) return;
-    S.remain = Math.max(0, S.endAt - performance.now());
-    S.running = false;
-    stopMusic();
-    releaseAwake();
-    render();
-  }
-  function toggle(){ if (S.running) pause(); else start(); }
-
-  function goStep(i){
-    S.i = clamp(i, 0, N - 1);
-    setPhaseWork();
-    if (S.running) S.endAt = performance.now() + S.remain;
-    render();
-  }
-  function advance(){
-    if (S.phase === 'work'){
-      S.done.add(S.i);
-      if (S.mode === 'interval' && S.i < N - 1){
-        S.phase = 'rest';
-        S.dur = restMs();
-        S.remain = S.dur;
-        S.endAt = performance.now() + S.remain;
-        playSfx('chime');
-        if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
-        render();
-        return;
-      }
-      if (S.i < N - 1){
-        S.i++;
-        setPhaseWork();
-        S.endAt = performance.now() + S.remain;
-            playSfx('chime');
-        musicAdvance();
-        if (navigator.vibrate) navigator.vibrate(18);
-        render();
-        return;
-      }
-      finish();
-      return;
-    }
-    if (S.phase === 'rest'){
-      S.i = Math.min(S.i + 1, N - 1);
-      setPhaseWork();
-      S.endAt = performance.now() + S.remain;
-        playSfx('chime');
-      musicAdvance();
-      if (navigator.vibrate) navigator.vibrate(18);
-      render();
+      musicForMove(false);
     }
   }
+  loop();
+}
+function loop(){
+  clearInterval(tickTimer);
+  tickTimer = setInterval(tick, 100);
+  tick();
+}
+function stopLoop(){ clearInterval(tickTimer); tickTimer = null; }
+function tick(){
+  if (!S.running) return;
+  const left = (S.endAt - performance.now()) / 1000;
+  paintClock(left, S.dur);
+  if (S.phase !== 'prep'){
+    const sec = Math.ceil(left);
+    if (sec <= 3 && sec >= 1 && sec !== lastBeep){ lastBeep = sec; sfx('tick'); }
+  }
+  if (left <= 0) advance();
+}
+function advance(){
+  if (S.phase === 'prep'){ startPhase('work', WORK, {firstMove:true}); return; }
+  if (S.phase === 'work'){
+    if (S.idx >= N - 1){ finish(); return; }
+    if (S.mode === 'rest'){ sfx('chime'); startPhase('rest', REST); return; }
+    sfx('chime'); S.idx++; startPhase('work', WORK); return;
+  }
+  if (S.phase === 'rest'){ S.idx++; startPhase('work', WORK); return; }
+}
+function finish(){
+  S.phase = 'done'; S.running = false; stopLoop(); releaseAwake();
+  el.ring.style.strokeDashoffset = '0';
+  el.clockNum.textContent = '0';
+  el.phaseChip.textContent = '완주';
+  el.stage.classList.remove('is-rest'); el.ghost.classList.remove('on'); el.cd.classList.remove('on');
+  el.doneList.innerHTML = MOVES.map(m=>`<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i><span>${m.en}</span></li>`).join('');
+  paintTimeline(); paintPlay();
+  sfx('fanfare'); stopMusic(); saveRecord(); paintStats();
+  el.donePanel.classList.add('on');
+}
+function resetToStart(){
+  stopLoop(); stopMusic(); releaseAwake();
+  S.running = false; S.phase = 'idle'; S.idx = 0; S.pausedLeft = WORK;
+  el.donePanel.classList.remove('on');
+  el.ghost.classList.remove('on'); el.stage.classList.remove('is-rest'); el.cd.classList.remove('on');
+  paintMove(); paintClock(WORK, WORK); paintPlay();
+  el.phaseChip.textContent = `동작 ${WORK}초`;
+}
+function jumpTo(i){
+  S.idx = (i + N) % N;
+  el.donePanel.classList.remove('on');
+  if (S.running && S.phase !== 'prep') startPhase('work', WORK);
+  else { paintMove(); paintClock(WORK, WORK); paintPlay(); }
+}
 
-  function reset(){
-    S.running = false;
-    S.i = 0;
-    S.phase = 'idle';
-    S.done.clear();
-    S.started = false;
-    S.startedAt = 0;
-    S.dur = workMs();
-    S.remain = S.dur;
-    stopMusic();
-    (A.els || []).forEach((e) => { if (e) { try { e.currentTime = 0; } catch (err) {} } });
-    releaseAwake();
-    closeSheets();
-    hideDone();
-    render();
+/* ---------- 음악 ---------- */
+const MUSIC = { order:TRACKS.map((_,i)=>i), qi:0, on:true };
+let A = null, B = null, active = null;
+function buildAudio(){
+  A = new Audio(); B = new Audio();
+  [A,B].forEach(a=>{ a.preload='auto'; a.volume=0.6; a.loop=true; });
+  active = A;
+}
+function shuffleOrder(){
+  for (let i = MUSIC.order.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [MUSIC.order[i], MUSIC.order[j]] = [MUSIC.order[j], MUSIC.order[i]];
   }
+  MUSIC.qi = 0;
+}
+function paintTrack(){
+  const t = TRACKS[MUSIC.order[MUSIC.qi]];
+  el.trackName.textContent = t.name;
+  el.trackSub.textContent = `${t.title} · ${t.genre}`;
+}
+function loadTrack(play){
+  const t = TRACKS[MUSIC.order[MUSIC.qi]];
+  const other = (active === A) ? B : A;
+  other.src = t.file;
+  try { other.currentTime = 0; } catch(e){}
+  if (play && MUSIC.on){
+    const p = other.play();
+    if (p && p.catch) p.catch(()=>{});
+    if (active && active !== other) active.pause();
+    active = other;
+  }
+  paintTrack();
+}
+function musicForMove(first){
+  if (!MUSIC.on) return;
+  if (!first) MUSIC.qi = (MUSIC.qi + 1) % MUSIC.order.length;
+  loadTrack(true);
+}
+function resumeMusic(){
+  if (!MUSIC.on) return;
+  if (!active) { loadTrack(true); return; }
+  const p = active.play();
+  if (p && p.catch) p.catch(()=>{});
+}
+function stopMusic(){ if (A) A.pause(); if (B) B.pause(); }
+function sfx(kind){
+  if (el.alertBtn.getAttribute('aria-pressed') === 'false') return;
+  try {
+    const a = new Audio(SFX[kind]);
+    a.volume = kind === 'tick' ? 0.5 : 0.75;
+    a.play().catch(()=>{});
+  } catch(e){}
+}
+function unlockAudio(){
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    const s = new Audio(SFX.silence); s.volume = 0; s.play().catch(()=>{});
+  } catch(e){}
+}
 
-  /* ---------------- completion ---------------- */
-  function finish(){
-    S.running = false;
-    S.phase = 'done';
-    S.remain = 0;
-    S.done.add(N - 1);
-    stopMusic();
-    releaseAwake();
-    const key = todayKey();
-    const firstToday = !db.days[key];
-    db.days[key] = (db.days[key] || 0) + 1;
-    db.total += 1;
-    store.write(db);
-    render();
-    showDone(firstToday);
-    playSfx('fanfare');
-    if (navigator.vibrate) navigator.vibrate([20, 60, 20, 60, 80]);
-  }
+/* ---------- 화면 유지 ---------- */
+let wake = null;
+async function keepAwake(){
+  if (!('wakeLock' in navigator) || wake) return;
+  try { wake = await navigator.wakeLock.request('screen'); } catch(e){ wake = null; }
+}
+function releaseAwake(){
+  try { if (wake){ wake.release(); wake = null; } } catch(e){ wake = null; }
+}
+document.addEventListener('visibilitychange', ()=>{
+  if (document.visibilityState === 'visible' && S.running) keepAwake();
+});
 
-  function showDone(){
-    el.stStreak.textContent = streak();
-    el.stTotal.textContent = db.total;
-    el.stWeek.textContent = weekCount();
-    el.doneList.innerHTML = STEPS.map((s) =>
-      '<div class="row"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></i>' +
-      '<span>' + s.name + ' <span style="opacity:.7;font-weight:600">' + s.reps + '</span></span></div>'
-    ).join('');
-    el.done.classList.add('is-on');
-    el.done.setAttribute('aria-hidden', 'false');
-    confetti();
-    setTimeout(() => el.closeDone.focus({ preventScroll:true }), 350);
+/* ---------- 기록 (v8 기록 그대로 이어 씀) ---------- */
+const REC_KEY = 'lymph-timer.v1';
+function loadRec(){
+  try {
+    const r = JSON.parse(localStorage.getItem(REC_KEY) || 'null') || {};
+    r.days = r.days || {};
+    r.total = r.total || 0;
+    return r;
+  } catch(e){ return { days:{}, total:0 }; }
+}
+const dayKey = (d) => {
+  const p = (n) => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+};
+function streak(){
+  const r = loadRec();
+  let n = 0;
+  const d = new Date(); d.setHours(12,0,0,0);
+  if (!r.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (r.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function weekCount(){
+  const r = loadRec();
+  const d = new Date(); d.setHours(12,0,0,0);
+  const dow = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - dow);
+  let n = 0;
+  for (let k = 0; k < 7; k++){
+    const dd = new Date(d); dd.setDate(d.getDate() + k);
+    if (r.days[dayKey(dd)]) n++;
   }
-  function hideDone(){
-    el.done.classList.remove('is-on');
-    el.done.setAttribute('aria-hidden', 'true');
-    confettiStop();
-  }
+  return n;
+}
+function saveRecord(){
+  const r = loadRec();
+  const k = dayKey(new Date());
+  r.days[k] = (r.days[k] || 0) + 1;
+  r.total = (r.total || 0) + 1;
+  try { localStorage.setItem(REC_KEY, JSON.stringify(r)); } catch(e){}
+}
+function paintStats(){
+  const r = loadRec();
+  el.stStreak.textContent = streak();
+  el.stTotal.textContent = r.total || 0;
+  el.stWeek.textContent = weekCount();
+}
+function paintFoot(){
+  const r = loadRec();
+  el.foot.textContent = r.total
+    ? `연속 ${streak()}일 · 총 ${r.total}회 완주 · 동작당 ${WORK}초`
+    : `동작당 ${WORK}초 · 11동작 · 스레드 영상 순서 그대로`;
+}
 
-  /* ---------------- confetti ---------------- */
-  let confTimer = null;
-  function confettiStop(){
-    if (confTimer){ cancelAnimationFrame(confTimer); confTimer = null; }
-    const c = el.confetti.getContext('2d');
-    if (c) c.clearRect(0, 0, el.confetti.width, el.confetti.height);
+/* ---------- 이벤트 ---------- */
+el.playBtn.addEventListener('click', ()=>{
+  unlockAudio();
+  if (S.phase === 'done'){ resetToStart(); return; }
+  if (S.running){
+    S.running = false; stopLoop(); stopMusic(); releaseAwake();
+    S.pausedLeft = Math.max(0.05, (S.endAt - performance.now()) / 1000);
+    paintPlay();
+    return;
   }
-  function confetti(){
-    const cv = el.confetti, ctx2 = cv.getContext('2d');
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = cv.clientWidth, H = cv.clientHeight;
-    cv.width = W*dpr; cv.height = H*dpr;
-    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const COLORS = ['#FFFFFF','#FFF3B0','#FFD166','#8EF0DA','#B8E6FF','#FF9F8A'];
-    const parts = [];
-    for (let i = 0; i < 110; i++){
-      parts.push({ x: Math.random()*W, y: Math.random()*H*1.05 - 30,
-        w: 5 + Math.random()*6, h: 8 + Math.random()*8,
-        vx: (Math.random()-0.5)*1.2, vy: 1.6 + Math.random()*2.6,
-        rot: Math.random()*Math.PI, vr: (Math.random()-0.5)*0.22,
-        color: COLORS[i % COLORS.length] });
-    }
-    const start = performance.now();
-    function frame(now){
-      const age = now - start;
-      ctx2.clearRect(0, 0, W, H);
-      parts.forEach((p) => {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.012; p.rot += p.vr;
-        if (p.y > H + 30){ p.y = -20; p.x = Math.random()*W; p.vy = 1.6 + Math.random()*2.6; }
-        ctx2.save();
-        ctx2.translate(p.x, p.y); ctx2.rotate(p.rot);
-        ctx2.fillStyle = p.color;
-        ctx2.globalAlpha = clamp((3200 - age)/900, 0, 1);
-        ctx2.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-        ctx2.restore();
-      });
-      if (age < 3400) confTimer = requestAnimationFrame(frame);
-      else { ctx2.clearRect(0, 0, W, H); confTimer = null; }
-    }
-    confTimer = requestAnimationFrame(frame);
+  if (S.phase === 'idle'){
+    shuffleOrder(); paintTrack();
+    startPhase('prep', 3, {silentMusic:true});
+    return;
   }
+  S.endAt = performance.now() + (S.pausedLeft || WORK) * 1000;
+  S.running = true; paintPlay(); loop(); keepAwake();
+  if (S.phase !== 'done') resumeMusic();
+});
+el.prevBtn.addEventListener('click', ()=>jumpTo(S.idx - 1));
+el.nextBtn2.addEventListener('click', ()=>jumpTo(S.idx + 1));
+el.resetBtn.addEventListener('click', resetToStart);
+el.timeline.addEventListener('click', e=>{
+  const li = e.target.closest('li');
+  if (li) jumpTo(Number(li.dataset.i));
+});
+el.musicBtn.addEventListener('click', ()=>{
+  const on = el.musicBtn.getAttribute('aria-pressed') !== 'false';
+  el.musicBtn.setAttribute('aria-pressed', String(!on));
+  MUSIC.on = !on;
+  if (!MUSIC.on) stopMusic();
+  else if (S.running && S.phase !== 'prep') loadTrack(true);
+});
+el.alertBtn.addEventListener('click', ()=>{
+  const on = el.alertBtn.getAttribute('aria-pressed') !== 'false';
+  el.alertBtn.setAttribute('aria-pressed', String(!on));
+});
+$('#trackNext').addEventListener('click', ()=>{ MUSIC.qi = (MUSIC.qi + 1) % MUSIC.order.length; loadTrack(S.running); });
+$('#trackPrev').addEventListener('click', ()=>{ MUSIC.qi = (MUSIC.qi - 1 + MUSIC.order.length) % MUSIC.order.length; loadTrack(S.running); });
+el.seg.addEventListener('click', e=>{
+  const b = e.target.closest('.seg-btn');
+  if (!b || b.dataset.mode === S.mode) return;
+  S.mode = b.dataset.mode;
+  el.seg.dataset.mode = S.mode;
+  el.seg.querySelectorAll('.seg-btn').forEach(x=>x.classList.toggle('is-on', x === b));
+  el.totalPill.textContent = `11동작 · ${fmtTotal(totalSeconds())}`;
+  resetToStart();
+});
 
-  /* ---------------- sheets ---------------- */
-  function openSheet(wrap){
-    if (!wrap) return;
-    if (wrap === el.sheetWrap) buildSheet();
-    if (wrap === el.musicWrap) buildMusicSheet();
-    wrap.hidden = false;
-    requestAnimationFrame(() => wrap.classList.add('is-on'));
-  }
-  function closeSheet(wrap){
-    if (!wrap || wrap.hidden) return;
-    wrap.classList.remove('is-on');
-    setTimeout(() => { wrap.hidden = true; }, 320);
-  }
-  function closeSheets(){
-    closeSheet(el.sheetWrap);
-    closeSheet(el.musicWrap);
-  }
+/* 자세 시트 */
+function openSheet(){
+  const m = MOVES[S.idx];
+  $('#shImg').src = m.img; $('#shEn').textContent = m.en; $('#shKo').textContent = m.ko;
+  $('#shDesc').textContent = m.desc; $('#shTip').textContent = m.tip;
+  $('#sheetWrap').classList.add('on');
+}
+function closeSheet(){ $('#sheetWrap').classList.remove('on'); }
+$('#detailBtn').addEventListener('click', openSheet);
+el.stage.addEventListener('click', openSheet);
+$('#sheetBg').addEventListener('click', closeSheet);
+$('#shClose').addEventListener('click', closeSheet);
+$('#againBtn').addEventListener('click', resetToStart);
+document.addEventListener('keydown', e=>{
+  if (e.code === 'Space'){ e.preventDefault(); el.playBtn.click(); }
+});
 
-  function buildSheet(){
-    el.sheetList.innerHTML = STEPS.map((s, k) => {
-      const dur = S.mode === 'interval' ? '45초 + 15초' : '60초';
-      return '<li><button class="sheet-row' + (k === displayIndex() ? ' is-now' : '') + '" data-i="' + k + '">' +
-        '<span class="r-no">' + (k+1) + '</span>' +
-        '<span class="r-thumb"><img src="./images/' + s.file + '.webp" alt="" loading="lazy"></span>' +
-        '<span class="r-txt"><b>' + s.name + '</b><span>' + s.ko + '</span></span>' +
-        '<span class="r-time">' + s.reps + '<br>' + dur + '</span>' +
-        '</button></li>';
-    }).join('');
-  }
-  function buildMusicSheet(){
-    el.musicList.innerHTML = TRACKS.map((t, k) => {
-      const on = k === A.track;
-      return '<li><button class="sheet-row' + (on ? ' is-now' : '') + '" data-t="' + k + '">' +
-        '<span class="r-no">' + (k+1) + '</span>' +
-        '<span class="r-txt"><b>' + t.name + (on ? ' · 재생 중' : '') + '</b><span>' + t.title + ' · ' + t.genre + '</span></span>' +
-        '<span class="r-time">' + mmssOf(t.dur) + '</span>' +
-        '</button></li>';
-    }).join('') +
-    '<li class="m-credit">실제 음원 · Mixkit 무료 라이선스(상업·개인 사용 무료). 8곡을 매번 새로 섞어 동작마다 바꿔 재생합니다.</li>';
-  }
+/* ---------- 초기화 ---------- */
+buildAudio(); renderTimeline(); paintMove(); paintClock(WORK, WORK); paintPlay(); paintTrack();
+el.totalPill.textContent = `11동작 · ${fmtTotal(totalSeconds())}`;
+paintFoot(); paintStats();
+el.doneSub.textContent = '오늘도 림프가 깨어났어요';
 
-  /* ---------------- main loop ---------------- */
-  let raf = null, lastSec = -1;
-  function loop(){
-    raf = requestAnimationFrame(loop);
-
-    if (!S.running) return;
-    S.remain = S.endAt - performance.now();
-    if (S.remain <= 0){ S.remain = 0; advance(); return; }
-    const sec = Math.ceil(S.remain/1000);
-    if (sec !== lastSec){
-      lastSec = sec;
-      if (sec <= 3 && sec >= 1 && sec !== S.lastBeep){
-        S.lastBeep = sec;
-        if (S.phase === 'work') playSfx(sec === 1 ? 'tickHi' : 'tick');
-        else if (S.phase === 'rest') playSfx('tick');
-      }
-    }
-    renderTime();
-  }
-
-  /* ---------------- events ---------------- */
-  el.play.addEventListener('click', () => { setSession(); toggle(); });
-  el.prev.addEventListener('click', () => {
-    const base = S.phase === 'rest' ? S.i : S.i - 1;
-    S.done.delete(S.i);
-    goStep(Math.max(0, Math.min(N-1, base)));
+/* ---------- 서비스 워커 (PWA 오프라인) ---------- */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
-  el.next.addEventListener('click', () => {
-    if (displayIndex() >= N - 1 && S.phase !== 'rest'){ S.done.add(S.i); finish(); return; }
-    if (S.phase === 'rest'){ goStep(S.i + 1); return; }
-    S.done.add(S.i);
-    goStep(S.i + 1);
-  });
-  el.timeline.addEventListener('click', (e) => {
-    const b = e.target.closest('.tl-btn');
-    if (!b) return;
-    const k = Number(b.dataset.i);
-    S.done.clear();
-    for (let j = 0; j < k; j++) S.done.add(j);
-    goStep(k);
-    if (navigator.vibrate) navigator.vibrate(8);
-  });
-  el.reset.addEventListener('click', reset);
-
-  el.seg.addEventListener('click', (e) => {
-    const b = e.target.closest('.seg-btn');
-    if (!b || S.running) return;
-    S.mode = b.dataset.mode === 'interval' ? 'interval' : 'continuous';
-    db.settings.mode = S.mode;
-    store.write(db);
-    if (S.phase !== 'rest') setPhaseWork();
-    S.done.clear();
-    render();
-  });
-
-  el.music.addEventListener('click', () => {
-    A.on = !A.on;
-    db.settings.music = A.on;
-    store.write(db);
-    if (!A.on) stopMusic();
-    else if (S.running) startMusic();
-    render();
-  });
-  el.volBtn.addEventListener('click', () => el.music.click());
-  el.vol.addEventListener('input', () => {
-    A.vol = clamp01(Number(el.vol.value)/100);
-    db.settings.vol = Math.round(A.vol*100);
-    store.write(db);
-    if (!A.on && A.vol > 0){ A.on = true; db.settings.music = true; store.write(db); if (S.running) startMusic(); }
-    applyVolume();
-    render();
-  });
-
-  if (el.sfxBtn) el.sfxBtn.addEventListener('click', () => {
-    SFX.on = !SFX.on;
-    db.settings.sfx = SFX.on;
-    store.write(db);
-    if (SFX.on){ ensureSfx(); playSfx('tick'); }
-    render();
-  });
-
-  el.nowBtn.addEventListener('click', () => openSheet(el.musicWrap));
-  el.trackNext.addEventListener('click', () => applyTrack(MUSIC.advance(), true));
-  el.trackPrev.addEventListener('click', () => {
-    MUSIC.qi = (MUSIC.qi - 1 + MUSIC.order.length) % MUSIC.order.length;
-    applyTrack(MUSIC.order[MUSIC.qi], true);
-  });
-
-  el.moreBtn.addEventListener('click', () => {
-    const on = el.moreBtn.getAttribute('aria-expanded') === 'true';
-    el.moreBtn.setAttribute('aria-expanded', on ? 'false' : 'true');
-    el.stepBullets.hidden = on;
-    el.app.classList.toggle('is-desc', !on);
-    el.moreBtn.firstChild.nodeValue = on ? '동작 자세히 ' : '접기 ';
-  });
-  el.preview.addEventListener('click', () => openSheet(el.sheetWrap));
-  el.nextUp.addEventListener('click', () => openSheet(el.sheetWrap));
-  el.sheetClose.addEventListener('click', () => closeSheet(el.sheetWrap));
-  el.scrim.addEventListener('click', () => closeSheet(el.sheetWrap));
-  el.musicClose.addEventListener('click', () => closeSheet(el.musicWrap));
-  el.musicScrim.addEventListener('click', () => closeSheet(el.musicWrap));
-
-  el.sheetList.addEventListener('click', (e) => {
-    const row = e.target.closest('.sheet-row');
-    if (!row) return;
-    const k = Number(row.dataset.i);
-    S.done.clear();
-    for (let j = 0; j < k; j++) S.done.add(j);
-    goStep(k);
-    closeSheet(el.sheetWrap);
-  });
-  el.musicList.addEventListener('click', (e) => {
-    const row = e.target.closest('.sheet-row');
-    if (!row) return;
-    const k = Number(row.dataset.t);
-    MUSIC.jump(k);
-    applyTrack(k, true);
-    closeSheet(el.musicWrap);
-  });
-
-  el.again.addEventListener('click', reset);
-  el.closeDone.addEventListener('click', () => { hideDone(); reset(); });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.code === 'Space'){ e.preventDefault(); toggle(); }
-    else if (e.code === 'ArrowLeft'){ el.prev.click(); }
-    else if (e.code === 'ArrowRight'){ el.next.click(); }
-    else if (e.key === 'm' || e.key === 'M'){ el.music.click(); }
-    else if (e.key === 'Escape'){ closeSheets(); }
-  });
-
-  /* ---------------- init ---------------- */
-  S.dur = workMs();
-  S.remain = S.dur;
-  render();
-  requestAnimationFrame(loop);
-
-  /* 첫 탭 전에 준비: 효과음 3종 + 첫 곡·다음 곡 파일을 미리 받아 둔다 */
-  setTimeout(() => {
-    try {
-      ensureSfx();
-      musicEls();
-      setSrc(A.els[A.cur], TRACKS[A.track].file);
-      preloadNext();
-    } catch (e) {}
-  }, 250);
-
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-  }
-
-  /* 검증용 읽기 전용 훅 */
-  window.__lymph = {
-    build: 'v8 · MP3 8곡 · 실제 알림음 · 정적 일러스트(안 잘림)',
-    get state(){
-      return { step:S.i, phase:S.phase, running:S.running, remain:Math.round(S.remain),
-               dur:S.dur, mode:S.mode, done:[...S.done], started:S.started };
-    },
-    get audio(){
-      const tr = TRACKS[A.track];
-      const el = curEl();
-      const name = (u) => String(u || '').split('/').pop();
-      const sfx = {};
-      Object.keys(SFX.els).forEach((k) => { sfx[k] = name(SFX.els[k].src); });
-      return {
-        engine: 'mp3-audio-element',
-        session: (navigator.audioSession ? navigator.audioSession.type : 'none'),
-        playing: !!(el && !el.paused),
-        musicOn: A.on, sfxOn: SFX.on,
-        volume: +A.vol.toFixed(3),
-        elementVolume: el ? el.volume : null,
-        volumeWritable: !!A.volWritable,
-        currentTime: el ? +el.currentTime.toFixed(2) : 0,
-        elementDuration: el && isFinite(el.duration) ? +el.duration.toFixed(1) : 0,
-        src: name(el && el.src),
-        preloaded: name(A.els[1 - A.cur] && A.els[1 - A.cur].src),
-        track: A.track, trackName: tr ? tr.name : '', title: tr ? tr.title : '', trackDur: tr ? tr.dur : 0,
-        order: MUSIC.order.slice(), queue: MUSIC.qi,
-        sfxCount: SFX.count, sfxLog: SFX.log.slice(-14), sfx
-      };
-    },
-    audioElement(){ const e = curEl(); return e; },
-    sfxElements(){ return Object.keys(SFX.els).map((k) => SFX.els[k]); },
-
-    tracks: TRACKS.map((t, i) => ({ i:i, slug:t.slug, name:t.name, title:t.title, genre:t.genre, dur:t.dur, file:t.file })),
-    skip(ms){ if (S.running) S.endAt = performance.now() + Math.max(0, ms); },
-    steps: STEPS.map((s) => s.name)
-  };
-})();
-
+}
 </script>
 </body>
 </html>

@@ -1,27 +1,89 @@
-# 아침 순환운동 · 7분 타이머 (v8)
+# 아침 순환운동 · 30초 11동작 타이머 (v9)
 
-림프 순환을 깨우는 아침 7동작을 **1분씩 자동으로 넘겨주는** 모바일 PWA입니다.
-외부 라이브러리 없이 **단일 `index.html` + 음원 MP3 + 정적 일러스트** 로 동작합니다.
+스레드 영상(@expectgoods / 원본 Kate Nolte `tulumtrainer`)의 **11가지 순환운동을 동작당 30초씩**
+자동으로 넘겨주는 모바일 PWA입니다. 외부 라이브러리 없이 **단일 `index.html` + MP3 8곡 + 정적 일러스트 11장**으로 동작합니다.
 
-- 7동작은 **애니메이션 없이 처음의 정적 일러스트 그림** 7장(`images/*.png`, WebP 우선)만 표시합니다.
-  동작이 바뀔 때 그림만 바뀌고, 운동 중·일시정지·휴식 모두 같은 그림이 유지됩니다(휴식 시 흐리게).
-- **그림이 잘리지 않습니다.** 카드·썸네일 모두 `object-fit: contain` 이라 화면 비율이 달라도
-  머리·위로 든 손끝·양옆으로 벌린 발끝·주황색 화살표가 잘리지 않고, 그림 원본도 테두리에 최소 5%(약 36px) 여백을 두고 다시 그렸습니다(v8).
-- 동작 이름은 원본 유튜브(Kate Nolte) 챕터 기준 **영문**, 설명은 한국어로
-  자세·호흡·힘 빼는 곳·주의를 담은 2~3줄 가이드 + "동작 자세히" 접기/펼치기입니다.
+- 라이브: https://sheun149.github.io/workout_hub/timer/
+- v8(7동작 60초)에서 **11동작 30초**로 교체했습니다. 화면·타이머 로직은 시안
+  (`downloads/lymph-timer-threads-preview/`)을 그대로 쓰고, PWA·음악·기록·화면 유지 기능을 다시 붙였습니다.
+- 앱 아이콘은 수현님이 고른 **3C 아이콘**(민트 스톱워치 + 진행 링 + 덤벨)입니다.
 
 ```
 timer/
-├── index.html            앱 전체(마크업·스타일·로직 내장, 약 107KB)
-├── manifest.json         PWA 매니페스트
-├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v8)
-├── audio/                실제 음원 MP3 8곡 + 알림음 3종 (10MB)
-├── icon-192.png · icon-512.png · icon-maskable-512.png
-├── images/               동작별 정적 일러스트 PNG 7장 + WebP 7개 (720×1192, 안전 여백 포함)
+├── index.html            앱 전체(마크업·스타일·로직 내장)
+├── manifest.json         PWA 매니페스트 (11동작 30초 · 3C 아이콘)
+├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v9)
+├── audio/                실제 음원 MP3 8곡 + 알림음 3종 + 무음 (10MB)
+├── icon-192.png · icon-512.png · apple-touch-icon.png · icon-maskable-512.png   ← 3C 아이콘
+├── images/               동작 일러스트 11장 (WebP, 01-hop ~ 11-curtsey)
+├── verification-v9.json  Headless Chromium 검증 결과
 └── tools/
-    ├── verify_v8.py      실제 Chrome 자동 검증 (69개 항목)
-    └── rebuild_images_v8.py  그림 안전 여백 재구성 도구
+    └── verify_v9.py      실제 Chrome 자동 검증 (PWA·아이콘·11동작·완주·넘침)
 ```
+
+## 동작 11개 (영상 자막 순서)
+
+| # | 동작 | 파일 |
+|---|---|---|
+| 1 | Hop 홉 | `images/01-hop.webp` |
+| 2 | Body Wave 바디 웨이브 | `images/02-body-wave.webp` |
+| 3 | Arm Swing 암 스윙 | `images/03-arm-swing.webp` |
+| 4 | Trunk Twist 트렁크 트위스트 | `images/04-trunk-twist.webp` |
+| 5 | High Twist 하이 트위스트 | `images/05-high-twist.webp` |
+| 6 | Golf Swing 골프 스윙 | `images/06-golf-swing.webp` |
+| 7 | March 마치 | `images/07-march.webp` |
+| 8 | Plié 플리에 | `images/08-plie.webp` |
+| 9 | Punches 펀치 | `images/09-punches.webp` |
+| 10 | Kicks 킥 | `images/10-kicks.webp` |
+| 11 | Curtsey 커시 | `images/11-curtsey.webp` |
+
+- 동작당 **30초 연속** = 총 **5분 30초** (영상과 같은 구성, 휴식 없음)
+- **휴식 10초** 모드를 켜면 동작 사이 10초 → 총 **7분 10초**
+
+## 기능
+
+| 구간 | 내용 |
+|---|---|
+| 진행 | 시작 전 **3·2·1 카운트다운** → 11동작 30초씩 자동 진행, 동작이 바뀔 때 차임 |
+| 그림 | 동작별 정적 일러스트 11장(`object-fit: contain`) — 잘리지 않음 |
+| 타이머 | 원형 진행 링 + 큰 숫자, 마지막 3·2·1 비프음 |
+| 컨트롤 | 시작·일시정지, 이전·다음 동작, 리셋, 타임라인 썸네일 11개로 바로 점프 |
+| 자세 보기 | 동작 그림·이름을 누르면 설명 + 팁 시트 |
+| 음악 | **8곡 MP3** 세션마다 셔플 → **동작이 바뀔 때마다 다음 곡**, 곡명·원제·장르 표시, 이전/다음 곡 버튼 |
+| 알림음 | 차임(동작 전환) · 틱(3·2·1) · 팡파르(완주), 음악과 별도 요소라 음악을 꺼도 울림 |
+| 기록 | 완주 시 `localStorage`(`lymph-timer.v1`, v8과 같은 키)에 날짜별 완주 횟수·총 완주 저장 → **연속 일수·총 완주·이번 주** 표시 |
+| 완료 화면 | 11동작 체크리스트 + 연속/총/이번 주 기록 + 한 번 더 |
+| 화면 유지 | `navigator.wakeLock` 지원 시 운동 중 화면 꺼짐 방지 |
+| PWA | 홈 화면 추가(3C 아이콘)·오프라인 실행 (`lymph-timer-v9` 캐시) |
+
+### 음악 8곡 (Mixkit Stock Music Free License · 상업·개인 무료)
+
+`audio/` 의 실제 음원 MP3 8곡(각 98~108초, 96kbps). 시작할 때 셔플하고, 동작이 넘어갈 때 다음 곡으로 바뀝니다.
+
+| # | 이름 | 원곡 | 장르 |
+|---|---|---|---|
+| 1 | 펑키 팝 | Midnight Funk | Funk · Pop |
+| 2 | 에너지 하우스 | House Vibez | House |
+| 3 | 레트로 디스코 | Disco Ain't Old School | Disco |
+| 4 | 상큼 모닝 칠 | Aerobic Fashion | Pop · Aerobic |
+| 5 | 라틴 그루브 | Spanish Heart | Latin |
+| 6 | 신스웨이브 | Electro Dreams | Electro · House |
+| 7 | 트로피컬 댄스 | Summer Dream | Tropical · EDM |
+| 8 | 와우 펑크 | My Mind Goes Wah Wah | Funk · Wah |
+
+- 알림음: `chime.mp3`(3.6초) · `tick.mp3`(0.5초) · `fanfare.mp3`(2.8초) · `silence.mp3`(iOS 오디오 unlock)
+- iOS 무음 스위치에서도 들리도록 `navigator.audioSession.type = 'playback'` 설정, 시작 탭에서 무음 재생으로 unlock
+
+## 아이콘 (3C)
+
+| 파일 | 크기 | 쓰임 |
+|---|---|---|
+| `icon-512.png` | 512×512 | PWA any |
+| `icon-192.png` | 192×192 | PWA any · 파비콘 |
+| `apple-touch-icon.png` | 180×180 | iOS 홈 화면 |
+| `icon-maskable-512.png` | 512×512 | Android maskable — 심볼을 0.86배로 줄여 안전 영역 안에 배치 |
+
+원본: `downloads/app-icons-preview/timer-3c-512.png`.
 
 ## 여는 방법
 
@@ -31,85 +93,27 @@ timer/
   python3 -m http.server 8000
   # http://localhost:8000
   ```
-- **GitHub Pages**: 이 폴더는 `sheun149/workout_hub` 저장소의 `timer/` 에 올라가 있습니다.
-  → https://sheun149.github.io/workout_hub/timer/
+- **GitHub Pages**: `https://sheun149.github.io/workout_hub/timer/`
 
-## 기능
+## 검증 (`tools/verify_v9.py`)
 
-| 구간 | 내용 |
-|---|---|
-| 7동작 자동 진행 | ① 제자리 바운스 ② 좌우 밀기 ③ 한팔씩 위로 스윙 ④ 상체 비틀기 ⑤ 골프 스윙 ⑥ 굿모닝 스쿼트 ⑦ 바디 웨이브 |
-| 그림 | **정적 일러스트 7장**만 표시(애니메이션 없음). 동작이 바뀌면 그림이 바뀌고, 휴식에는 흐려짐 |
-| 타이머 | 동작당 60초 기본, 원형 프로그레스 링 + 큰 숫자. 마지막 3초는 큰 카운트다운 |
-| 모드 | `60초 연속`(총 7분) / `45초 운동 + 15초 휴식`(총 6분 45초) |
-| 컨트롤 | 시작·일시정지, 이전·다음 동작, 리셋, 다음 동작 미리보기, 동작 순서 썸네일 탭 이동 |
-| 음악 | **8곡**(112~130 BPM) 중 세션마다 셔플 → **동작이 바뀔 때마다 다음 곡으로 자동 전환** · 현재 곡명/BPM 표시 · 이전/다음 곡 버튼 · 곡 목록에서 바로 선택 |
-| 기록 | 완주 시 `localStorage` 에 날짜별 완주 횟수 저장 → 연속 일수·총 완주·이번 주 횟수 |
-| 완료 화면 | 색종이 애니메이션 + 오늘 기록 요약 + 7동작 체크리스트 |
-| 화면 유지 | `navigator.wakeLock` 지원 시 운동 중 화면 꺼짐 방지 |
-| PWA | 홈 화면 추가, 오프라인 실행 |
-
-### 8곡 · 실제 음원 MP3 (Mixkit Stock Music Free License)
-
-`audio/` 에 **실제 음원 MP3 8곡**(각 98~108초, 96kbps, 곡당 1.1~1.3MB)을 넣었습니다.
-상업·개인 사용이 무료인 Mixkit Stock Music Free License 음원이라 별도 결제·표기가 필요 없습니다.
-
-| # | 이름 | 원곡 | 장르 | 길이 |
-|---|---|---|---|---|
-| 1 | 펑키 팝 | Midnight Funk | Funk · Pop | 1:47 |
-| 2 | 에너지 하우스 | House Vibez | House | 1:48 |
-| 3 | 레트로 디스코 | Disco Ain't Old School | Disco | 1:38 |
-| 4 | 상큼 모닝 칠 | Aerobic Fashion | Pop · Aerobic | 1:37 |
-| 5 | 라틴 그루브 | Spanish Heart | Latin | 1:47 |
-| 6 | 신스웨이브 | Electro Dreams | Electro · House | 1:48 |
-| 7 | 트로피컬 댄스 | Summer Dream | Tropical · EDM | 1:48 |
-| 8 | 와우 펑크 | My Mind Goes Wah Wah | Funk · Wah | 1:48 |
-
-- **세션 셔플**: 운동을 시작할 때마다 8곡 순서를 새로 섞습니다.
-- **동작마다 자동 전환**: 동작이 다음 단계로 넘어갈 때(1분마다) 다음 곡으로 바뀝니다. 7동작 동안 7곡이 흐릅니다.
-- **끊김 없음**: 곡이 98초 이상이라 한 동작(60초) 안에서 **루프·재시작이 일어나지 않습니다**.
-  `<audio>` 두 개(A/B)를 번갈아 쓰며 **다음 곡을 미리 받아 두었다가** 전환 순간에 바로 재생합니다
-  (이전 15초 루프 WAV·1.5초 워치독 같은 재시작 로직은 제거).
-- **화면**: 지금 나오는 곡명·장르·길이 표시 + `‹ ›` 이전/다음 곡 버튼 + 곡명을 누르면 8곡 목록.
-- **볼륨**: `HTMLMediaElement.volume` 이 동작하는 브라우저(Chrome·Android)는 슬라이더가 그대로 먹습니다.
-  iOS Safari 는 `volume` 이 읽기 전용이라 슬라이더가 소리를 바꾸지 않습니다(기기 볼륨 사용).
-
-### 알림음 (음악과 분리 · 실제 MP3)
-
-| 파일 | 쓰임 | 길이 |
-|---|---|---|
-| `audio/chime.mp3` | 동작 종료 딩동 차임 | 3.6초 |
-| `audio/tick.mp3` | 3·2·1 카운트다운 비프 | 0.5초 |
-| `audio/fanfare.mp3` | 7동작 완주 팡파르 | 2.8초 |
-| `audio/silence.mp3` | iOS 오디오 unlock 용 무음 | 0.6초 |
-
-- 알림음은 음악과 **별도 `<audio>` 요소**로 재생되어 **음악을 꺼도 계속 울립니다**(하단 `알림음` 버튼으로 따로 끔).
-- iOS 무음 스위치에서도 들리도록 `navigator.audioSession.type = 'playback'` 을 함께 설정하고,
-  `시작` 탭 안에서 무음 재생으로 각 요소를 열어 둡니다(unlock).
-- 서비스 워커가 재생된 MP3 를 런타임 캐시에 담아 두어 두 번째부터는 오프라인에서도 재생됩니다.
-
-## 그림 잘림 방지 (v8)
-
-- **원본 그림**(720×1192): 0.92배로 줄여 머리·손끝·발끝·화살표가 테두리에서 최소 5%(가로 36px, 세로 60px) 떨어지게 다시 배치했습니다. 남는 테두리는 그림의 크림 배경(원형 광)을 반지름 밝기 곡선으로 추정해 이어 그려 이음매가 없습니다.
-- **표시**: 히어로 카드·동작 순서 썸네일·설명 시트 썸네일 모두 `object-fit: contain` + 카드 배경 `#FCF7F4`(그림 배경색) → 화면 비율과 상관없이 그림 전체가 보입니다.
-- 360×844 · 390×844 · 430×932 세 화면에서 7동작을 하나씩 눌러, 그림이 카드 밖으로 나간 픽셀 0, 동작과 카드 가장자리 사이 여백 20px 이상임을 자동 검사합니다.
-
-```bash
-python3 tools/rebuild_images_v8.py            # v7 원본 → 안전 여백 v8 그림
-```
-
-## 검증
-
-`tools/verify_v8.py` — 실제 Chrome(Playwright)으로 69개 항목 자동 검사.
+로컬 HTTP 서버로 띄워 Headless Chromium(390×844, DSF 2)에서 확인했습니다 — `verification-v9.json`
 
 ```bash
 export LD_LIBRARY_PATH=/workspace/.sysroot/usr/lib/x86_64-linux-gnu
 export TMPDIR=/workspace/.tmp
 export FONTCONFIG_FILE=/workspace/.config/fontconfig/fonts.conf
-python3 tools/verify_v8.py
+python3 tools/verify_v9.py
 ```
 
-- 그림 7장의 안전 여백(≥5%) · 카드·썸네일 contain 배치 · 3개 화면 × 7동작 가장자리 여백(≥8px) 확인
-- 7동작 정적 그림 전환(7장 모두 다른 파일)·운동 중 그림 고정·애니메이션 파일 요청 0건
-- 8곡 MP3 파일·길이(98~108초)·자동 전환·다음 곡 프리로드, 차임 알림음 확인
-- 콘솔 오류 0건, 가로 넘침 0px(360/390/430), 한 화면에 들어감, PWA 캐시 v8
+- 콘솔 오류 **0** · 페이지 오류 **0** · 실패 요청 **0**
+- 정적 파일 21개 HTTP **200** (index·manifest·sw·아이콘 4종·MP3 2곡·이미지 11장)
+- 타임라인 **11개**, 동작 이름 11개 순서 일치, 이미지 **14/14** 로드
+- 가로 넘침 **0** (320·360·390·430), 네 화면 모두 한 화면에 들어감(세로 스크롤 0)
+- 시작 → 3·2·1 준비 → 동작 30초, 일시정지/계속, 다음 동작, 6번 점프, 자세 시트, 휴식 모드 총 7분 10초
+- `?sec=1` 단축 모드로 **11동작 완주** → 완료 화면 11개 체크, 기록 저장(`lymph-timer.v1`), 연속/총/이번 주 표시, 한 번 더 → 처음으로
+- 서비스 워커 등록(`sw.js`) · 캐시 버전 `lymph-timer-v9` · 매니페스트 아이콘 4종 파일 존재
+
+## 이전 버전
+
+- v8: 7동작 60초 · 정적 일러스트 7장 (`downloads/lymph-timer-threads-preview/work/repo-v8-backup/`에 백업, git 히스토리에도 남아 있음)

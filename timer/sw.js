@@ -1,19 +1,24 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v8 · 정적 일러스트 + 실제 MP3) */
-const VERSION = 'lymph-timer-v8';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v9 · 11동작 30초 + 3C 아이콘) */
+const VERSION = 'lymph-timer-v9';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './apple-touch-icon.png',
   './icon-maskable-512.png',
-  './images/01-bounce.webp',
-  './images/02-side-push.webp',
+  './images/01-hop.webp',
+  './images/02-body-wave.webp',
   './images/03-arm-swing.webp',
-  './images/04-high-twist.webp',
-  './images/05-golf-swing.webp',
-  './images/06-good-morning-squat.webp',
-  './images/07-body-wave.webp'
+  './images/04-trunk-twist.webp',
+  './images/05-high-twist.webp',
+  './images/06-golf-swing.webp',
+  './images/07-march.webp',
+  './images/08-plie.webp',
+  './images/09-punches.webp',
+  './images/10-kicks.webp',
+  './images/11-curtsey.webp'
 ];
 
 self.addEventListener('install', (e) => {
