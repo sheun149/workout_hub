@@ -550,7 +550,7 @@ function finish(){
   el.stage.classList.remove('is-rest'); el.ghost.classList.remove('on'); el.cd.classList.remove('on');
   el.doneList.innerHTML = MOVES.map(m=>`<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i><span>${m.en}</span></li>`).join('');
   paintTimeline(); paintPlay();
-  sfx('fanfare'); stopMusic(); saveRecord(); paintStats();
+  sfx('fanfare'); stopMusic(); saveRecord(); paintStats(); paintFoot();
   el.donePanel.classList.add('on');
 }
 function resetToStart(){
