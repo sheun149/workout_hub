@@ -1,0 +1,101 @@
+{
+ "console_errors": [],
+ "page_errors": [],
+ "failed_requests": [],
+ "checks": {
+  "timeline_items": 11,
+  "step_name": "Hop\n30초",
+  "step_cue": "홉 · 제자리 가볍게 뛰기",
+  "total_pill": "11동작 · 5분 30초",
+  "hero_meta": "총 5분 30초 · 동작당 30초",
+  "imgs_ok": 12,
+  "imgs_total": 12,
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "overflow_elems": [],
+  "app_height": 844,
+  "body_scrollHeight": 844,
+  "layout": {
+   "figure": {
+    "x": 16,
+    "y": 114,
+    "w": 187,
+    "h": 360
+   },
+   "ring": {
+    "x": 213,
+    "y": 174,
+    "w": 161,
+    "h": 166
+   }
+  },
+  "six_name": "Golf Swing\n30초",
+  "six_cue": "골프 스윙 · 두 팔 대각선으로 크게 휘두르기",
+  "six_img": "06-golf-swing.webp",
+  "sheet_open": true,
+  "sheet_rows": 11,
+  "bullets_open": true,
+  "bullets_text_len": 197,
+  "overflow_expanded": [],
+  "phase_prep": "운동",
+  "time_prep": "00:29",
+  "phase_work": "운동",
+  "time_work": "00:26",
+  "audio_playing": true,
+  "audio_src": "tropical.mp3",
+  "audio_sfx": {
+   "chime": "chime.mp3",
+   "tick": "tick.mp3",
+   "fanfare": "fanfare.mp3"
+  },
+  "interval_total": "11동작 · 7분 10초",
+  "interval_meta": "총 7분 10초 · 30초 동작 / 10초 휴식",
+  "cont_total": "11동작 · 5분 30초",
+  "fast_prep": "준비",
+  "fast_after": {
+   "step": 1,
+   "phase": "work",
+   "running": true,
+   "remain": 1617,
+   "dur": 2000,
+   "mode": "continuous",
+   "done": [
+    0
+   ],
+   "started": true
+  },
+  "fast_state_end": {
+   "step": 10,
+   "phase": "done",
+   "running": false,
+   "remain": 0,
+   "dur": 2000,
+   "mode": "continuous",
+   "done": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "started": true
+  },
+  "done_open": true,
+  "overflow_320": [],
+  "app_height_320": 700,
+  "scroll_h_320": 320,
+  "overflow_360": [],
+  "app_height_360": 800,
+  "scroll_h_360": 360,
+  "overflow_430": [],
+  "app_height_430": 932,
+  "scroll_h_430": 430
+ },
+ "ok": true
+}

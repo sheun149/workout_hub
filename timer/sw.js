@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v9 · 11동작 30초 + 3C 아이콘) */
-const VERSION = 'lymph-timer-v9';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v10 시안 · v8 형식 좌그림·우타이머 + 6번 일러스트 재작업) */
+const VERSION = 'lymph-timer-v10';
 const CORE = [
   './',
   './index.html',
