@@ -1,0 +1,141 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --blue:#3182F6; --blue-dark:#1B64DA; --blue-soft:#EBF3FF;
+  --ink:#191F28; --sub:#6B7684; --sub2:#98A2AE; --line:#E8EBED;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#E5E7EB;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{
+  width:390px;margin:16px auto;background:#F2F4F6;border-radius:28px;overflow:hidden;
+  box-shadow:0 12px 36px rgba(15,23,42,.14);position:relative;
+}
+.bg-hint{
+  padding:14px 16px 10px;background:rgba(16,22,31,.42);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;
+}
+.bg-hint .pill{background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;font-weight:800}
+.panel{
+  background:#fff;border-radius:26px 26px 0 0;padding:10px 20px 24px;
+  box-shadow:0 -8px 28px rgba(15,23,42,.12);
+}
+.grab{width:40px;height:4px;border-radius:99px;background:#DDE1E6;margin:2px auto 14px}
+.panel-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.panel h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin:0}
+.panel .sub{font-size:13px;color:var(--sub);margin:5px 0 0;line-height:1.45}
+.icon-x{width:34px;height:34px;border-radius:11px;background:#F4F6F8;color:var(--sub);display:flex;align-items:center;justify-content:center;border:0}
+
+.field{margin-top:14px}
+.field label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--sub);margin-bottom:7px}
+.lab-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.lab-row label{margin-bottom:0}
+.lab-act{font-size:12px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);padding:5px 10px;border-radius:999px;border:0}
+.inp{
+  width:100%;border:0;background:#F7F8FA;border-radius:14px;padding:12px 14px;
+  font-size:13.5px;color:var(--ink);font-weight:600;
+}
+.inp.ta{min-height:70px;line-height:1.5;font-weight:500}
+
+.thumbpick{
+  position:relative;border-radius:16px;overflow:hidden;background:#E9ECEF;
+  aspect-ratio:16/9;
+}
+.thumbpick img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbpick .src{
+  position:absolute;left:10px;top:10px;background:rgba(17,24,39,.62);color:#fff;
+  font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;backdrop-filter:blur(6px);
+}
+.thumbpick .acts{
+  position:absolute;right:10px;bottom:10px;display:flex;gap:6px;
+}
+.thumbpick .acts span{
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:11.5px;font-weight:800;
+  padding:6px 10px;border-radius:9px;box-shadow:0 2px 10px rgba(15,23,42,.15);
+}
+
+.partpick{display:flex;flex-wrap:wrap;gap:7px}
+.partpick span{
+  padding:8px 12px;border-radius:11px;background:#F4F6F8;font-size:12.5px;font-weight:700;color:var(--sub);
+}
+.partpick span.on{background:var(--blue);color:#fff}
+
+.panel-foot{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.btn-pri{
+  width:100%;height:48px;border-radius:15px;background:var(--blue);color:#fff;
+  font-size:15px;font-weight:800;border:0;box-shadow:0 4px 14px rgba(49,130,246,.26);
+}
+.del-row{margin-top:12px;display:flex;align-items:center;justify-content:space-between}
+.del-row .note{font-size:11.5px;color:var(--sub2);font-weight:600}
+.del-row .del{font-size:12.5px;font-weight:700;color:#E11D48;background:#FFF1F2;padding:6px 11px;border-radius:9px}
+</style></head>
+<body>
+<div id="mockup" class="phone">
+  <div class="bg-hint">
+    <span>운동 수정 시안</span>
+    <span class="pill">상세 화면 상단 [수정] 버튼으로 열려요</span>
+  </div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="panel-hd">
+      <div>
+        <h2>운동 수정</h2>
+        <p class="sub">제목·링크·운동부위·메모를 바꿀 수 있어요.</p>
+      </div>
+      <button class="icon-x" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="field">
+      <label>링크 URL</label>
+      <div class="inp">https://www.youtube.com/watch?v=qPemssElpLE</div>
+    </div>
+
+    <div class="field">
+      <label>썸네일 사진</label>
+      <div class="thumbpick">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#FF416C,#FF4B2B);z-index:0"></div>
+        <img src="https://i.ytimg.com/vi/qPemssElpLE/hqdefault.jpg" alt="" style="position:relative;z-index:1" onerror="this.style.display='none'">
+        <span class="src" style="z-index:2">자동으로 가져옴</span>
+        <div class="acts" style="z-index:2"><span>사진 바꾸기</span><span>빼기</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>제목</label>
+      <div class="inp">아침 1억뷰 7분 순환운동</div>
+    </div>
+
+    <div class="field">
+      <div class="lab-row">
+        <label>운동부위 (카테고리)</label>
+        <button class="lab-act">+ 새 카테고리</button>
+      </div>
+      <div class="partpick">
+        <span class="on">전신·순환</span>
+        <span>하체</span>
+        <span>복근·코어</span>
+        <span>상체</span>
+        <span>스트레칭</span>
+        <span>산후코어</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>핵심 동작 메모</label>
+      <div class="inp ta">스쿼트·사이드스텝·트위스트 각 30초씩, 아침 공복에 1세트</div>
+    </div>
+
+    <div class="panel-foot">
+      <button class="btn-pri">수정 내용 저장</button>
+    </div>
+
+    <div class="del-row">
+      <span class="note">기존 운동 기록은 그대로 유지돼요</span>
+      <span class="del">이 운동 삭제</span>
+    </div>
+  </div>
+</div>
+</body></html>
