@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운동 타이머 음악 10곡 미리 듣기</title>
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --blue:#3182F6; --blue-dark:#1B64DA; --blue-soft:#EBF3FF;
+  --ink:#191F28; --sub:#6B7684; --sub2:#98A2AE;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:430px;margin:0 auto;padding:16px 16px 32px}
+.hd{margin-bottom:14px}
+.hd h1{font-size:21px;font-weight:800;margin:0;letter-spacing:-0.02em}
+.hd p{font-size:13px;color:var(--sub);margin:5px 0 0}
+
+.timer-preview{
+  background:linear-gradient(155deg,#191F28 0%,#242E3E 100%);color:#fff;
+  border-radius:22px;padding:16px 18px;margin-bottom:14px;
+  box-shadow:0 8px 22px rgba(25,31,40,.16);
+}
+.tp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tp-left{font-size:12px;font-weight:700;color:rgba(255,255,255,.78)}
+.mute-btn{
+  background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;
+  padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+}
+.mute-btn.muted{background:rgba(239,68,68,.24);color:#FCA5A5}
+.tp-now{margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#93C5FD}
+
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:8px 14px}
+.track{
+  display:flex;align-items:center;gap:12px;padding:12px 2px;
+  border-top:1px solid #F2F4F6;
+}
+.track:first-child{border-top:0}
+.num{width:24px;text-align:center;font-size:13px;font-weight:800;color:var(--sub2);font-variant-numeric:tabular-nums}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-0.01em}
+.info span{display:block;font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play{
+  flex:0 0 auto;height:36px;padding:0 13px;border-radius:11px;border:0;
+  background:var(--blue-soft);color:var(--blue-dark);font-size:12.5px;font-weight:800;cursor:pointer;
+}
+.track.on .num{color:var(--blue)}
+.track.on .play{background:var(--blue);color:#fff}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <h1>타이머 운동 음악 10곡</h1>
+    <p>원하는 곡을 눌러 바로 들어보실 수 있어요. (음소거 버튼 시안 포함)</p>
+  </div>
+
+  <div class="timer-preview">
+    <div class="tp-top">
+      <span class="tp-left">타이머 화면 상단 · 음소거 버튼</span>
+      <button id="muteBtn" class="mute-btn">🔊 음악 켜짐</button>
+    </div>
+    <div class="tp-now">
+      <span id="nowPlaying">♪ 아래에서 곡을 눌러 들어보세요</span>
+    </div>
+  </div>
+
+  <div class="card" id="list"></div>
+</div>
+
+<script>
+const TRACKS = [
+  { name:'1. 펑키 팝',      sub:'Midnight Funk · Funk/Pop',        src:'../timer/audio/funk.mp3' },
+  { name:'2. 에너지 하우스', sub:'House Vibez · House',             src:'../timer/audio/house.mp3' },
+  { name:'3. 레트로 디스코', sub:"Disco Ain't Old School · Disco",  src:'../timer/audio/disco.mp3' },
+  { name:'4. 상큼 모닝 칠',  sub:'Aerobic Fashion · Pop/Aerobic',   src:'../timer/audio/morning.mp3' },
+  { name:'5. 라틴 그루브',   sub:'Spanish Heart · Latin',           src:'../timer/audio/latin.mp3' },
+  { name:'6. 신스웨이브',    sub:'Electro Dreams · Electro/House',  src:'../timer/audio/synthwave.mp3' },
+  { name:'7. 트로피컬 댄스', sub:'Summer Dream · Tropical/EDM',     src:'../timer/audio/tropical.mp3' },
+  { name:'8. 와우 펑크',     sub:'My Mind Goes Wah Wah · Funk',     src:'../timer/audio/swing.mp3' },
+  { name:'9. 댄스 팝 (신규)', sub:'One More Dance · Dance-Pop',      src:'audio/dance-pop.mp3' },
+  { name:'10. 파티 비트 (신규)', sub:'Dance-Pop Groove · Dance-Pop',  src:'audio/party-beat.mp3' }
+];
+
+const listEl = document.getElementById('list');
+const nowEl = document.getElementById('nowPlaying');
+const muteBtn = document.getElementById('muteBtn');
+const audio = new Audio();
+let cur = -1;
+let muted = false;
+
+function render(){
+  listEl.innerHTML = TRACKS.map((t, i) => `
+    <div class="track ${cur===i && !audio.paused ? 'on' : ''}">
+      <div class="num">${i+1}</div>
+      <div class="info">
+        <b>${t.name.replace(/^\d+\.\s*/, '')}</b>
+        <span>${t.sub}</span>
+      </div>
+      <button class="play" onclick="toggle(${i})">${cur===i && !audio.paused ? '⏸ 정지' : '▶ 듣기'}</button>
+    </div>
+  `).join('');
+}
+
+window.toggle = function(i){
+  if (cur === i && !audio.paused) {
+    audio.pause();
+    render();
+    return;
+  }
+  cur = i;
+  audio.src = TRACKS[i].src;
+  audio.muted = muted;
+  audio.play().catch(()=>{});
+  nowEl.textContent = '♪ 재생 중: ' + TRACKS[i].name.replace(/^\d+\.\s*/, '');
+  render();
+};
+
+muteBtn.onclick = function(){
+  muted = !muted;
+  audio.muted = muted;
+  muteBtn.classList.toggle('muted', muted);
+  muteBtn.textContent = muted ? '🔇 음소거' : '🔊 음악 켜짐';
+};
+
+audio.onended = function(){ render(); };
+render();
+</script>
+</body></html>
