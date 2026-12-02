@@ -1514,7 +1514,8 @@ function mmssOf(sec){
   }
   function spanLabel(sec){
     if (sec < 60) return sec + '초';
-    return Math.floor(sec/60) + '분 ' + (sec % 60) + '초';
+    const m = Math.floor(sec/60), s = sec % 60;
+    return m + '분' + (s ? ' ' + s + '초' : '');
   }
   function routineOn(){ let n = 0; draft.forEach((r) => { if (r.on) n++; }); return n; }
 
