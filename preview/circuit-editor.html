@@ -1,0 +1,132 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>순환운동 루틴 구성 시안</title>
+<style>
+:root{
+  --bg:#FAF8F5; --card:#FFFFFF; --ink:#191F28; --sub:#6B7684; --line:#ECEAE4;
+  --accent:#10B981; --accent-dark:#059669; --accent-soft:#ECFDF5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{max-width:390px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.top{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em}
+.top-sub{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
+.reset-btn{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700}
+
+.list{padding:12px 14px 100px;display:flex;flex-direction:column;gap:8px}
+.row{
+  display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:8px 10px;transition:opacity .15s;
+}
+.row.off{opacity:.48;background:#F6F5F1}
+.chk{
+  width:24px;height:24px;border-radius:8px;border:2px solid #CBD5E1;background:#fff;
+  display:grid;place-items:center;flex:0 0 auto;color:#fff;font-size:13px;font-weight:900;cursor:pointer;
+}
+.row:not(.off) .chk{background:var(--accent);border-color:var(--accent)}
+.thumb{width:42px;height:52px;border-radius:10px;object-fit:cover;background:#FAF5EE;flex:0 0 auto;border:1px solid #F1EDE6}
+.info{flex:1;min-width:0}
+.info .num{font-size:11px;font-weight:800;color:var(--accent-dark);margin-bottom:1px}
+.row.off .info .num{color:var(--sub)}
+.info b{display:block;font-size:14px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info span{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
+.new-badge{display:inline-block;background:#FEF3C7;color:#B45309;font-size:10px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:middle}
+
+.arrows{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.arr{
+  width:28px;height:24px;border-radius:8px;border:1px solid var(--line);background:#FAF9F6;
+  color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center;
+}
+.arr:disabled{opacity:.3}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;max-width:390px;margin:0 auto;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:12px 16px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.sum b{display:block;font-size:15px;font-weight:800}
+.sum span{display:block;font-size:12px;color:var(--sub);margin-top:1px}
+.apply{
+  height:44px;padding:0 22px;border:0;border-radius:14px;
+  background:var(--accent);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;
+}
+</style></head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div>
+      <h1>루틴 동작 구성</h1>
+      <div class="top-sub">원하는 동작만 고르고 ↑↓로 순서를 바꿔요</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">기본 순서</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="bar">
+    <div class="sum">
+      <b id="sumCount">12동작 · 6분 00초</b>
+      <span>체크한 동작만 순서대로 진행돼요</span>
+    </div>
+    <button class="apply">적용하기</button>
+  </div>
+</div>
+
+<script>
+const DEFAULT = [
+  { id:'hop',      name:'홉 (가볍게 뛰기)',       img:'../timer/images/01-hop.webp',        on:true },
+  { id:'wave',     name:'바디 웨이브',           img:'../timer/images/02-body-wave.webp',  on:true },
+  { id:'arm',      name:'암 스윙',               img:'../timer/images/03-arm-swing.webp',  on:true },
+  { id:'trunk',    name:'트렁크 트위스트',        img:'../timer/images/04-trunk-twist.webp',on:true },
+  { id:'high',     name:'하이 트위스트',          img:'../timer/images/05-high-twist.webp', on:true },
+  { id:'golf',     name:'골프 스윙',             img:'../timer/images/06-golf-swing.webp', on:true },
+  { id:'march',    name:'마치 (제자리 걷기)',     img:'../timer/images/07-march.webp',      on:true },
+  { id:'plie',     name:'플리에',                img:'../timer/images/08-plie.webp',       on:true },
+  { id:'punches',  name:'펀치',                  img:'../timer/images/09-punches.webp',    on:true },
+  { id:'gmsquat',  name:'굿모닝 힌지 + 스쿼트',   img:'img/good-morning-squat.png',         on:true, isNew:true },
+  { id:'kicks',    name:'킥 (손끝-발끝 터치)',    img:'img/kicks-touch.png',                on:true, isNew:true },
+  { id:'curtsey',  name:'커시 (마무리 인사)',     img:'../timer/images/11-curtsey.webp',    on:true }
+];
+let items = DEFAULT.map(x => ({...x}));
+
+function render(){
+  let seq = 0;
+  document.getElementById('list').innerHTML = items.map((m, i) => {
+    if (m.on) seq++;
+    return `
+      <div class="row ${m.on ? '' : 'off'}">
+        <button class="chk" onclick="toggle(${i})">${m.on ? '✓' : ''}</button>
+        <img class="thumb" src="${m.img}" alt="">
+        <div class="info">
+          <div class="num">${m.on ? seq + '번 순서' : '제외됨'}</div>
+          <b>${m.name}${m.isNew ? '<span class="new-badge">NEW</span>' : ''}</b>
+          <span>30초 · 자동 전환</span>
+        </div>
+        <div class="arrows">
+          <button class="arr" onclick="move(${i},-1)" ${i===0?'disabled':''}>↑</button>
+          <button class="arr" onclick="move(${i},1)" ${i===items.length-1?'disabled':''}>↓</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const cnt = items.filter(x => x.on).length;
+  const sec = cnt * 30;
+  const mm = Math.floor(sec / 60), ss = sec % 60;
+  document.getElementById('sumCount').textContent = `${cnt}동작 · ${mm}분 ${String(ss).padStart(2,'0')}초`;
+}
+window.toggle = function(i){ items[i].on = !items[i].on; render(); };
+window.move = function(i, d){
+  const j = i + d;
+  if (j < 0 || j >= items.length) return;
+  [items[i], items[j]] = [items[j], items[i]];
+  render();
+};
+window.resetAll = function(){ items = DEFAULT.map(x => ({...x})); render(); };
+render();
+</script>
+</body></html>
