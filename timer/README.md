@@ -1,28 +1,31 @@
-# 아침 순환운동 · 30초 11동작 타이머 (v10)
+# 아침 순환운동 · 30초 13동작 타이머 (v12)
 
-스레드 영상(@expectgoods / 원본 Kate Nolte `tulumtrainer`)의 **11가지 순환운동을 동작당 30초씩**
-자동으로 넘겨주는 모바일 PWA입니다. 외부 라이브러리 없이 **단일 `index.html` + MP3 8곡 + 정적 일러스트 11장**으로 동작합니다.
+**13가지 순환운동**을 동작당 **30초씩** 자동으로 넘겨주는 모바일 PWA입니다.
+이제 **13동작 중에서 골라 순서를 바꾼 루틴**을 만들고, **동작 시간·휴식 시간**까지 직접 정할 수 있습니다.
+외부 라이브러리 없이 **단일 `index.html` + MP3 10곡 + 정적 일러스트 13장**으로 동작합니다.
 
 - 라이브: https://sheun149.github.io/workout_hub/timer/
-- v9(11동작 30초)에서 **v10**으로 올렸습니다. 화면을 **v8 형식(왼쪽 큰 그림 · 오른쪽 원형 타이머)**으로 되돌리고,
-  뭉개져 보이던 **6번 골프 스윙 일러스트를 새로 그려 선명하게** 바꿨습니다. 타이머·음악·기록·PWA 기능은 v9 그대로입니다.
-- 화면·타이머 로직은 시안 (`downloads/lymph-timer-threads-preview/v10-preview/`)을 그대로 쓰고, PWA·음악·기록·화면 유지 기능을 다시 붙였습니다.
-- 앱 아이콘은 수현님이 고른 **3C 아이콘**(민트 스톱워치 + 진행 링 + 덤벨)입니다.
+- v11(11동작 · 음악 10곡)에서 **v12**로 올렸습니다.
+  - 새 일러스트 3종 — **굿모닝 힌지 + 스쿼트**, **사이드 투 푸시**, **킥(손끝-발끝 터치)**
+  - **13동작** 기본 배열 (10번 굿모닝 힌지+스쿼트 · 11번 사이드 투 푸시 · 12번 킥 · 13번 커시)
+  - **루틴 구성** — 동작별 켜기/끄기 체크 + `≡` 드래그로 순서 변경 + 기본 순서 리셋 + 적용
+  - **시간 설정** — 동작 5~300초, 휴식 0~120초 (`− [숫자] +`, 키보드 직접 입력)
+  - 루틴과 시간은 `localStorage`(`lymph-timer.v1`)에 저장 → 새로고침해도 그대로
 
 ```
 timer/
 ├── index.html            앱 전체(마크업·스타일·로직 내장)
-├── manifest.json         PWA 매니페스트 (11동작 30초 · 3C 아이콘)
-├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v10)
-├── audio/                실제 음원 MP3 8곡 + 알림음 3종 + 무음 (10MB)
+├── manifest.json         PWA 매니페스트 (13동작 · 3C 아이콘)
+├── sw.js                 오프라인 캐시 서비스 워커 (lymph-timer-v12)
+├── audio/                실제 음원 MP3 10곡 + 알림음 3종 + 무음
 ├── icon-192.png · icon-512.png · apple-touch-icon.png · icon-maskable-512.png   ← 3C 아이콘
-├── images/               동작 일러스트 11장 (WebP, 01-hop ~ 11-curtsey)
-├── verification-v10.json  Headless Chromium 검증 결과
+├── images/               동작 일러스트 13장 (WebP, 01-hop ~ 13-side-push)
+├── verification-v12.json  Headless Chromium 검증 결과
 └── tools/
-    └── verify_v10.py      실제 Chrome 자동 검증 (v8형식 좌그림·우타이머·선명한 6번·PWA·완주·넘침)
+    └── verify_v12.py      실제 Chrome 자동 검증 (13동작·루틴 편집·드래그·시간 설정·완주·PWA·넘침)
 ```
 
-## 동작 11개 (영상 자막 순서)
+## 동작 13개 (기본 순서)
 
 | # | 동작 | 파일 |
 |---|---|---|
@@ -35,31 +38,34 @@ timer/
 | 7 | March 마치 | `images/07-march.webp` |
 | 8 | Plié 플리에 | `images/08-plie.webp` |
 | 9 | Punches 펀치 | `images/09-punches.webp` |
-| 10 | Kicks 킥 | `images/10-kicks.webp` |
-| 11 | Curtsey 커시 | `images/11-curtsey.webp` |
+| 10 | Good Morning + Squat 굿모닝 힌지 + 스쿼트 **(NEW)** | `images/12-good-morning-squat.webp` |
+| 11 | Side to Push 사이드 투 푸시 **(NEW)** | `images/13-side-push.webp` |
+| 12 | Kicks 킥 — 손끝으로 발끝 터치 **(NEW 그림)** | `images/10-kicks.webp` |
+| 13 | Curtsey 커시 | `images/11-curtsey.webp` |
 
-- 동작당 **30초 연속** = 총 **5분 30초** (영상과 같은 구성, 휴식 없음)
-- **휴식 10초** 모드를 켜면 동작 사이 10초 → 총 **7분 10초**
+- 기본: 13동작 × **30초** = 총 **6분 30초** (휴식 0초)
+- 휴식 10초를 넣으면 13×30 + 12×10 = 총 **8분 30초**
 
 ## 기능
 
 | 구간 | 내용 |
 |---|---|
-| 진행 | 시작 전 **3·2·1 카운트다운** → 11동작 30초씩 자동 진행, 동작이 바뀔 때 차임 |
-| 그림 | 동작별 정적 일러스트 11장(`object-fit: contain`) — 잘리지 않음 |
+| 진행 | 시작 전 **3·2·1 카운트다운** → 구성한 루틴을 동작 시간만큼 자동 진행, 동작이 바뀔 때 차임 |
+| 루틴 구성 | 상단 ⚙ · 타임라인 옆 **⚙ 루틴 구성** → 13동작 체크(최소 1개 가드) + `≡` 드래그 순서(터치·마우스) + **기본 순서** + 하단 `N동작 · M분 SS초` 실시간 + **적용하기** |
+| 시간 설정 | **동작 시간** 5~300초 · **휴식 시간** 0~120초 — `−`/`+` 5초씩, 입력칸에 직접 입력. 바꾸면 상단 총 시간·모드·요약이 즉시 반영되고 저장됨 |
+| 그림 | 동작별 정적 일러스트 13장(`object-fit: contain`) — 잘리지 않음 |
 | 타이머 | 원형 진행 링 + 큰 숫자, 마지막 3·2·1 비프음 |
-| 컨트롤 | 시작·일시정지, 이전·다음 동작, 리셋, 타임라인 썸네일 11개로 바로 점프 |
+| 컨트롤 | 시작·일시정지, 이전·다음 동작, 리셋, 타임라인 썸네일로 바로 점프 |
 | 자세 보기 | 동작 그림·이름을 누르면 설명 + 팁 시트 |
-| 음악 | **8곡 MP3** 세션마다 셔플 → **동작이 바뀔 때마다 다음 곡**, 곡명·원제·장르 표시, 이전/다음 곡 버튼 |
+| 음악 | **10곡 MP3** 세션마다 셔플 → 한 곡이 끝날 때까지 끊김 없이, 끝나면 다음 곡. 곡명·원제·장르, 이전/다음 곡, 음소거·볼륨 |
 | 알림음 | 차임(동작 전환) · 틱(3·2·1) · 팡파르(완주), 음악과 별도 요소라 음악을 꺼도 울림 |
-| 기록 | 완주 시 `localStorage`(`lymph-timer.v1`, v8과 같은 키)에 날짜별 완주 횟수·총 완주 저장 → **연속 일수·총 완주·이번 주** 표시 |
-| 완료 화면 | 11동작 체크리스트 + 연속/총/이번 주 기록 + 한 번 더 |
+| 기록 | 완주 시 `localStorage`(`lymph-timer.v1`)에 날짜별 완주 횟수·총 완주 저장 → **연속 일수·총 완주·이번 주** |
+| 완료 화면 | 구성한 루틴 체크리스트 + 연속/총/이번 주 기록 + 한 번 더 |
+| 안전 동작 | 타이머가 돌거나 진행된 상태에서 루틴·시간을 바꾸면 **처음으로 안전하게 리셋** 후 새 설정 적용 |
 | 화면 유지 | `navigator.wakeLock` 지원 시 운동 중 화면 꺼짐 방지 |
-| PWA | 홈 화면 추가(3C 아이콘)·오프라인 실행 (`lymph-timer-v10` 캐시) |
+| PWA | 홈 화면 추가(3C 아이콘)·오프라인 실행 (`lymph-timer-v12` 캐시) |
 
-### 음악 8곡 (Mixkit Stock Music Free License · 상업·개인 무료)
-
-`audio/` 의 실제 음원 MP3 8곡(각 98~108초, 96kbps). 시작할 때 셔플하고, 동작이 넘어갈 때 다음 곡으로 바뀝니다.
+### 음악 10곡 (Mixkit Stock Music Free License · 상업·개인 무료)
 
 | # | 이름 | 원곡 | 장르 |
 |---|---|---|---|
@@ -71,8 +77,10 @@ timer/
 | 6 | 신스웨이브 | Electro Dreams | Electro · House |
 | 7 | 트로피컬 댄스 | Summer Dream | Tropical · EDM |
 | 8 | 와우 펑크 | My Mind Goes Wah Wah | Funk · Wah |
+| 9 | 댄스 팝 | One More Dance | Dance · Pop |
+| 10 | 파티 비트 | Dance-Pop Groove | Dance · Pop |
 
-- 알림음: `chime.mp3`(3.6초) · `tick.mp3`(0.5초) · `fanfare.mp3`(2.8초) · `silence.mp3`(iOS 오디오 unlock)
+- 알림음: `sfx-bell.wav`(벨 차임) · `tick.mp3`(3·2·1) · `fanfare.mp3`(완주) · `silence.mp3`(iOS 오디오 unlock)
 - iOS 무음 스위치에서도 들리도록 `navigator.audioSession.type = 'playback'` 설정, 시작 탭에서 무음 재생으로 unlock
 
 ## 아이콘 (3C)
@@ -82,9 +90,7 @@ timer/
 | `icon-512.png` | 512×512 | PWA any |
 | `icon-192.png` | 192×192 | PWA any · 파비콘 |
 | `apple-touch-icon.png` | 180×180 | iOS 홈 화면 |
-| `icon-maskable-512.png` | 512×512 | Android maskable — 심볼을 0.86배로 줄여 안전 영역 안에 배치 |
-
-원본: `downloads/app-icons-preview/timer-3c-512.png`.
+| `icon-maskable-512.png` | 512×512 | Android maskable |
 
 ## 여는 방법
 
@@ -95,28 +101,33 @@ timer/
   # http://localhost:8000
   ```
 - **GitHub Pages**: `https://sheun149.github.io/workout_hub/timer/`
+- 검증용 단축: `?sec=1`(동작 1초) · `?restsec=2`(휴식 2초)
 
-## 검증 (`tools/verify_v10.py`)
+## 검증 (`tools/verify_v12.py`)
 
-로컬 HTTP 서버로 띄워 Headless Chromium(390×844, DSF 2)에서 확인했습니다 — `verification-v10.json`
+로컬 HTTP 서버(Range 지원)로 띄워 Headless Chromium(390×844, DSF 2, 터치)에서 확인했습니다 — `verification-v12.json`
 
 ```bash
-export LD_LIBRARY_PATH=/workspace/.sysroot/usr/lib/x86_64-linux-gnu
-export TMPDIR=/workspace/.tmp
-export FONTCONFIG_FILE=/workspace/.config/fontconfig/fonts.conf
-python3 tools/verify_v10.py
+export LD_LIBRARY_PATH=/workspace/.pwlibs/libs:/workspace/.chromedeps/lib
+python3 tools/verify_v12.py
 ```
 
 - 콘솔 오류 **0** · 페이지 오류 **0** · 실패 요청 **0**
-- 정적 파일 21개 HTTP **200** (index·manifest·sw·아이콘 4종·MP3 2곡·이미지 11장)
-- 타임라인 **11개**, 동작 이름 11개 순서 일치, 이미지 **14/14** 로드
-- 가로 넘침 **0** (320·360·390·430), 네 화면 모두 한 화면에 들어감(세로 스크롤 0)
-- 시작 → 3·2·1 준비 → 동작 30초, 일시정지/계속, 다음 동작, 6번 점프, 자세 시트, 휴식 모드 총 7분 10초
-- `?sec=1` 단축 모드로 **11동작 완주** → 완료 화면 11개 체크, 기록 저장(`lymph-timer.v1`), 연속/총/이번 주 표시, 한 번 더 → 처음으로
-- v10 레이아웃: 왼쪽 동작 그림(187×360) · 오른쪽 원형 타이머(161×166) — v8 형식 복원
-- 서비스 워커 등록(`sw.js`) · 캐시 버전 `lymph-timer-v10` · 매니페스트 아이콘 4종 파일 존재
+- 타임라인 **13개**, 이름·순서 일치, 이미지 **14/14** 로드
+- 루틴 구성 시트: 13행, 최소 1개 가드(마지막 하나 해제 차단 + 토스트), 기본 순서 리셋
+- 체크 해제 2개 → 적용 → 타임라인 **11개**, 총 시간·카운터 갱신
+- 마우스 드래그 · **실제 터치(CDP) 드래그** 모두 순서 변경 성공, 적용 후 `order` 변경
+- 새로고침 후 루틴·순서·시간 유지 (`lymph-timer.v1`)
+- 시간 설정: `+` 2회 → 40초, `+` → 휴식 5초, 입력 45초 반영, 400→300 · 1→5 클램프, 요약·상단 총 시간 즉시 일치
+- 타이머 진행 중 루틴 변경 / 시간 변경 → `running:false`, `step:0`, `dur` 새 값으로 리셋
+- 동작 5초·휴식 5초 설정 → 준비 건너뛰고 동작 5초 → **휴식 5초** 진입 확인
+- `?sec=1` 단축 모드로 **13동작 완주** → `13 / 13 COMPLETE`, 체크리스트 13개, 기록 저장
+- 가로 넘침 **0** (360·390 · 시트 열린 상태 포함)
+- 서비스 워커 등록 · 캐시 `lymph-timer-v12` · 새 그림 2장(`12-good-morning-squat.webp`, `13-side-push.webp`) 프리캐시 확인
 
 ## 이전 버전
 
-- v9: 11동작 30초 · 카드형 타임라인 시안 · 3C 아이콘 (git 히스토리)
-- v8: 7동작 60초 · 정적 일러스트 7장 (`downloads/lymph-timer-threads-preview/work/repo-v8-backup/`에 백업, git 히스토리에도 남아 있음)
+- v11: 음악 10곡 연속 재생 · 알림음 1번(벨 차임) · 음소거 토글 (git 히스토리)
+- v10: v8 형식(좌 그림·우 타이머) 복원 · 선명한 6번 골프 스윙
+- v9: 11동작 30초 · 카드형 타임라인 시안 · 3C 아이콘
+- v8: 7동작 60초 · 정적 일러스트 7장

@@ -1,0 +1,993 @@
+{
+ "url": "http://127.0.0.1:8391/timer/",
+ "console_errors": [],
+ "page_errors": [],
+ "failed_requests": [],
+ "checks": {
+  "title": "아침 순환운동 · 30초 13동작 타이머",
+  "timeline_items": 13,
+  "timeline_names": [
+   "Hop",
+   "Body Wave",
+   "Arm Swing",
+   "Trunk Twist",
+   "High Twist",
+   "Golf Swing",
+   "March",
+   "Plié",
+   "Punches",
+   "Good Morning + Squat",
+   "Side to Push",
+   "Kicks",
+   "Curtsey"
+  ],
+  "initial": {
+   "routine": {
+    "active": [
+     "hop",
+     "wave",
+     "arm",
+     "trunk",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "order": [
+     "hop",
+     "wave",
+     "arm",
+     "trunk",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "off": [],
+    "count": 13
+   },
+   "pill": "13동작 · 6분 30초",
+   "hero_meta": "총 6분 30초 · 동작당 30초",
+   "foot": "13동작 · 동작당 30초 · 6분 30초",
+   "seg_cont": "6:30",
+   "seg_int": "8:30",
+   "counter": "1 / 13",
+   "time": {
+    "work": 30,
+    "rest": 0,
+    "total": 390,
+    "totalLabel": "6분 30초",
+    "mode": "continuous"
+   }
+  },
+  "imgs": {
+   "total": 14,
+   "ok": 14
+  },
+  "overflow_main": [],
+  "scrollWidth": 390,
+  "clientWidth": 390,
+  "sheet_open": true,
+  "sheet_title": "루틴 구성",
+  "sheet_rows": 13,
+  "sheet_default": {
+   "sum": "13동작 · 6분 30초",
+   "work": "30",
+   "rest": "0",
+   "work_minus_disabled": false,
+   "rest_minus_disabled": true
+  },
+  "sheet_overflow": [],
+  "work_plus40": {
+   "pill": "13동작 · 8분 40초",
+   "seg_cont": "8:40",
+   "seg_int": "10:40",
+   "seg_cont_label": "40초 연속",
+   "seg_int_label": "40+10",
+   "hero_meta": "총 8분 40초 · 동작당 40초",
+   "work_input": "40",
+   "rest_input": "0",
+   "sum": "13동작 · 8분 40초",
+   "time": {
+    "work": 40,
+    "rest": 0,
+    "total": 520,
+    "totalLabel": "8분 40초",
+    "mode": "continuous"
+   },
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 40000,
+    "dur": 40000,
+    "mode": "continuous",
+    "done": [],
+    "started": false,
+    "total": 13
+   }
+  },
+  "rest5": {
+   "pill": "13동작 · 9분 40초",
+   "seg_cont": "8:40",
+   "seg_int": "9:40",
+   "seg_cont_label": "40초 연속",
+   "seg_int_label": "40+5",
+   "hero_meta": "총 9분 40초 · 40초 동작 / 5초 휴식",
+   "work_input": "40",
+   "rest_input": "5",
+   "sum": "13동작 · 9분 40초",
+   "time": {
+    "work": 40,
+    "rest": 5,
+    "total": 580,
+    "totalLabel": "9분 40초",
+    "mode": "interval"
+   },
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 40000,
+    "dur": 40000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 13
+   }
+  },
+  "rest5_rows_sub": [
+   "40초 + 5초 휴식"
+  ],
+  "typed45": {
+   "pill": "13동작 · 10분 45초",
+   "seg_cont": "9:45",
+   "seg_int": "10:45",
+   "seg_cont_label": "45초 연속",
+   "seg_int_label": "45+5",
+   "hero_meta": "총 10분 45초 · 45초 동작 / 5초 휴식",
+   "work_input": "45",
+   "rest_input": "5",
+   "sum": "13동작 · 10분 45초",
+   "time": {
+    "work": 45,
+    "rest": 5,
+    "total": 645,
+    "totalLabel": "10분 45초",
+    "mode": "interval"
+   },
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 45000,
+    "dur": 45000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 13
+   }
+  },
+  "typed_over": {
+   "pill": "13동작 · 10분 45초",
+   "time": {
+    "work": 45,
+    "rest": 5,
+    "total": 645,
+    "totalLabel": "10분 45초",
+    "mode": "interval"
+   }
+  },
+  "typed_over_committed": {
+   "pill": "13동작 · 66분",
+   "seg_cont": "65:00",
+   "seg_int": "66:00",
+   "seg_cont_label": "300초 연속",
+   "seg_int_label": "300+5",
+   "hero_meta": "총 66분 · 300초 동작 / 5초 휴식",
+   "work_input": "300",
+   "rest_input": "5",
+   "sum": "13동작 · 66분 0초",
+   "time": {
+    "work": 300,
+    "rest": 5,
+    "total": 3960,
+    "totalLabel": "66분",
+    "mode": "interval"
+   },
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 300000,
+    "dur": 300000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 13
+   }
+  },
+  "typed_under_committed": {
+   "pill": "13동작 · 2분 5초",
+   "seg_cont": "1:05",
+   "seg_int": "2:05",
+   "seg_cont_label": "5초 연속",
+   "seg_int_label": "5+5",
+   "hero_meta": "총 2분 5초 · 5초 동작 / 5초 휴식",
+   "work_input": "5",
+   "rest_input": "5",
+   "sum": "13동작 · 2분 5초",
+   "time": {
+    "work": 5,
+    "rest": 5,
+    "total": 125,
+    "totalLabel": "2분 5초",
+    "mode": "interval"
+   },
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 5000,
+    "dur": 5000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 13
+   }
+  },
+  "time_final": {
+   "pill": "13동작 · 9분 40초",
+   "seg_cont": "8:40",
+   "seg_int": "9:40",
+   "seg_cont_label": "40초 연속",
+   "seg_int_label": "40+5",
+   "hero_meta": "총 9분 40초 · 40초 동작 / 5초 휴식",
+   "work_input": "40",
+   "rest_input": "5",
+   "sum": "13동작 · 9분 40초",
+   "time": {
+    "work": 40,
+    "rest": 5,
+    "total": 580,
+    "totalLabel": "9분 40초",
+    "mode": "interval"
+   },
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 40000,
+    "dur": 40000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 13
+   }
+  },
+  "after_all_off": {
+   "rows": 13,
+   "on": 1,
+   "sum": "1동작 · 40초"
+  },
+  "guard_last_one": {
+   "on": 1,
+   "sum": "1동작 · 40초",
+   "toast": "동작은 최소 1개는 남겨야 해요",
+   "toast_on": true
+  },
+  "after_reset": {
+   "on": 13,
+   "sum": "13동작 · 9분 40초",
+   "first": "hop"
+  },
+  "unchecked_sum": "11동작 · 8분 10초",
+  "unchecked_nums": [
+   [
+    "hop",
+    "1번 순서"
+   ],
+   [
+    "wave",
+    "2번 순서"
+   ],
+   [
+    "arm",
+    "3번 순서"
+   ],
+   [
+    "trunk",
+    "4번 순서"
+   ],
+   [
+    "high",
+    "5번 순서"
+   ],
+   [
+    "golf",
+    "제외됨"
+   ],
+   [
+    "march",
+    "6번 순서"
+   ],
+   [
+    "plie",
+    "7번 순서"
+   ],
+   [
+    "punches",
+    "8번 순서"
+   ],
+   [
+    "gmsquat",
+    "9번 순서"
+   ],
+   [
+    "sidepush",
+    "10번 순서"
+   ],
+   [
+    "kicks",
+    "제외됨"
+   ],
+   [
+    "curtsey",
+    "11번 순서"
+   ]
+  ],
+  "after_apply": {
+   "routine": {
+    "active": [
+     "hop",
+     "wave",
+     "arm",
+     "trunk",
+     "high",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "curtsey"
+    ],
+    "order": [
+     "hop",
+     "wave",
+     "arm",
+     "trunk",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "off": [
+     "golf",
+     "kicks"
+    ],
+    "count": 11
+   },
+   "timeline": 11,
+   "pill": "11동작 · 8분 10초",
+   "counter": "1 / 11",
+   "sheet_hidden": true,
+   "toast": "11동작 루틴을 적용했어요 · 8분 10초",
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 40000,
+    "dur": 40000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 11
+   }
+  },
+  "reopen_off_rows": [
+   "golf",
+   "kicks"
+  ],
+  "reopen_inputs": {
+   "work": "40",
+   "rest": "5"
+  },
+  "drag_start": {
+   "handle": {
+    "x": 331,
+    "y": 285.28125,
+    "width": 36,
+    "height": 42
+   },
+   "dest": {
+    "x": 16,
+    "y": 479.28125,
+    "width": 358,
+    "height": 62
+   }
+  },
+  "after_drag_rows": [
+   [
+    "wave",
+    "1번 순서"
+   ],
+   [
+    "arm",
+    "2번 순서"
+   ],
+   [
+    "trunk",
+    "3번 순서"
+   ],
+   [
+    "hop",
+    "4번 순서"
+   ],
+   [
+    "high",
+    "5번 순서"
+   ],
+   [
+    "golf",
+    "6번 순서"
+   ],
+   [
+    "march",
+    "7번 순서"
+   ],
+   [
+    "plie",
+    "8번 순서"
+   ],
+   [
+    "punches",
+    "9번 순서"
+   ],
+   [
+    "gmsquat",
+    "10번 순서"
+   ],
+   [
+    "sidepush",
+    "11번 순서"
+   ],
+   [
+    "kicks",
+    "12번 순서"
+   ],
+   [
+    "curtsey",
+    "13번 순서"
+   ]
+  ],
+  "drag_sum": "13동작 · 9분 40초",
+  "drag_overflow": [],
+  "after_drag_apply": {
+   "routine": {
+    "active": [
+     "wave",
+     "arm",
+     "trunk",
+     "hop",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "order": [
+     "wave",
+     "arm",
+     "trunk",
+     "hop",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "off": [],
+    "count": 13
+   },
+   "timeline_names": [
+    "Body Wave",
+    "Arm Swing",
+    "Trunk Twist",
+    "Hop",
+    "High Twist",
+    "Golf Swing",
+    "March",
+    "Plié",
+    "Punches",
+    "Good Morning + Squat",
+    "Side to Push",
+    "Kicks",
+    "Curtsey"
+   ],
+   "stored": [
+    {
+     "id": "wave",
+     "on": true
+    },
+    {
+     "id": "arm",
+     "on": true
+    },
+    {
+     "id": "trunk",
+     "on": true
+    },
+    {
+     "id": "hop",
+     "on": true
+    },
+    {
+     "id": "high",
+     "on": true
+    },
+    {
+     "id": "golf",
+     "on": true
+    },
+    {
+     "id": "march",
+     "on": true
+    },
+    {
+     "id": "plie",
+     "on": true
+    },
+    {
+     "id": "punches",
+     "on": true
+    },
+    {
+     "id": "gmsquat",
+     "on": true
+    },
+    {
+     "id": "sidepush",
+     "on": true
+    },
+    {
+     "id": "kicks",
+     "on": true
+    },
+    {
+     "id": "curtsey",
+     "on": true
+    }
+   ],
+   "stored_settings": {
+    "work": 40,
+    "rest": 5,
+    "mode": "interval"
+   }
+  },
+  "after_reload": {
+   "routine": {
+    "active": [
+     "wave",
+     "arm",
+     "trunk",
+     "hop",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "order": [
+     "wave",
+     "arm",
+     "trunk",
+     "hop",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "off": [],
+    "count": 13
+   },
+   "timeline": 13,
+   "timeline_names": [
+    "Body Wave",
+    "Arm Swing",
+    "Trunk Twist",
+    "Hop",
+    "High Twist",
+    "Golf Swing",
+    "March",
+    "Plié",
+    "Punches",
+    "Good Morning + Squat",
+    "Side to Push",
+    "Kicks",
+    "Curtsey"
+   ],
+   "pill": "13동작 · 9분 40초",
+   "first_name": "Body Wave\n40초",
+   "counter": "1 / 13",
+   "time": {
+    "work": 40,
+    "rest": 5,
+    "total": 580,
+    "totalLabel": "9분 40초",
+    "mode": "interval"
+   },
+   "seg_cont": "8:40",
+   "seg_int": "9:40"
+  },
+  "running_state": {
+   "step": 0,
+   "phase": "prep",
+   "running": true,
+   "remain": 1591,
+   "dur": 3000,
+   "mode": "interval",
+   "done": [],
+   "started": true,
+   "total": 13
+  },
+  "hint_while_running": "지금 타이머가 돌고 있어요 · 적용하면 처음부터 다시 시작해요",
+  "after_change_running": {
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 40000,
+    "dur": 40000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 12
+   },
+   "routine": {
+    "active": [
+     "wave",
+     "arm",
+     "trunk",
+     "hop",
+     "high",
+     "golf",
+     "march",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "order": [
+     "wave",
+     "arm",
+     "trunk",
+     "hop",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "off": [
+     "plie"
+    ],
+    "count": 12
+   },
+   "timeline": 12,
+   "play_running_class": false,
+   "audio_playing": false,
+   "toast": "12동작 루틴을 적용했어요 · 8분 55초 · 처음부터"
+  },
+  "before_time_change": {
+   "step": 0,
+   "phase": "prep",
+   "running": true,
+   "remain": 1806,
+   "dur": 3000,
+   "mode": "interval",
+   "done": [],
+   "started": true,
+   "total": 12
+  },
+  "during_time_change": {
+   "state": {
+    "step": 0,
+    "phase": "idle",
+    "running": false,
+    "remain": 50000,
+    "dur": 50000,
+    "mode": "interval",
+    "done": [],
+    "started": false,
+    "total": 12
+   },
+   "time": {
+    "work": 50,
+    "rest": 5,
+    "total": 655,
+    "totalLabel": "10분 55초",
+    "mode": "interval"
+   },
+   "pill": "12동작 · 10분 55초"
+  },
+  "short_start": {
+   "step": 0,
+   "phase": "prep",
+   "running": true,
+   "remain": 2205,
+   "dur": 3000,
+   "mode": "interval",
+   "done": [],
+   "started": true,
+   "total": 12
+  },
+  "short_after_skip1": {
+   "step": 0,
+   "phase": "work",
+   "running": true,
+   "remain": 4650,
+   "dur": 5000,
+   "mode": "interval",
+   "done": [],
+   "started": true,
+   "total": 12
+  },
+  "short_after_one": {
+   "step": 0,
+   "phase": "rest",
+   "running": true,
+   "remain": 4667,
+   "dur": 5000,
+   "mode": "interval",
+   "done": [
+    0
+   ],
+   "started": true,
+   "total": 12
+  },
+  "touch_drag": {
+   "before": [
+    "wave",
+    "arm",
+    "trunk",
+    "hop"
+   ],
+   "after": [
+    "arm",
+    "trunk",
+    "wave",
+    "hop"
+   ],
+   "changed": true,
+   "nums": [
+    "1번 순서",
+    "2번 순서",
+    "3번 순서",
+    "4번 순서"
+   ]
+  },
+  "preview_sheet": {
+   "title": "오늘의 13동작",
+   "rows": 13,
+   "times": [
+    "30초"
+   ]
+  },
+  "step12": {
+   "name": "Kicks\n30초",
+   "cue": "킥 · 손끝으로 발끝 터치",
+   "counter": "12 / 13",
+   "img": "./images/10-kicks.webp"
+  },
+  "service_worker": {
+   "registered": true,
+   "controller": true,
+   "versions": [
+    "lymph-timer-v12"
+   ],
+   "cached": [
+    "",
+    "manifest.json",
+    "icon-192.png",
+    "icon-512.png",
+    "apple-touch-icon.png",
+    "icon-maskable-512.png",
+    "01-hop.webp",
+    "02-body-wave.webp",
+    "03-arm-swing.webp",
+    "04-trunk-twist.webp",
+    "05-high-twist.webp",
+    "06-golf-swing.webp",
+    "07-march.webp",
+    "08-plie.webp",
+    "09-punches.webp",
+    "10-kicks.webp",
+    "11-curtsey.webp",
+    "12-good-morning-squat.webp",
+    "13-side-push.webp",
+    "sfx-bell.wav",
+    "dance-pop.mp3",
+    "party-beat.mp3",
+    "index.html"
+   ]
+  },
+  "narrow_overflow": [],
+  "narrow_sheet_overflow": [],
+  "run_start": {
+   "routine": {
+    "active": [
+     "hop",
+     "wave",
+     "arm",
+     "trunk",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "order": [
+     "hop",
+     "wave",
+     "arm",
+     "trunk",
+     "high",
+     "golf",
+     "march",
+     "plie",
+     "punches",
+     "gmsquat",
+     "sidepush",
+     "kicks",
+     "curtsey"
+    ],
+    "off": [],
+    "count": 13
+   },
+   "pill": "13동작 · 0분 13초",
+   "seg_cont": "0:13"
+  },
+  "run_done": {
+   "visible": true,
+   "eyebrow": "13 / 13 COMPLETE",
+   "title": "오늘의 6분 30초, 완주!",
+   "list_rows": 13,
+   "list_names": [
+    "Hop",
+    "Body Wave",
+    "Arm Swing",
+    "Trunk Twist",
+    "High Twist",
+    "Golf Swing",
+    "March",
+    "Plié",
+    "Punches",
+    "Good Morning + Squat",
+    "Side to Push",
+    "Kicks",
+    "Curtsey"
+   ],
+   "state": {
+    "step": 12,
+    "phase": "done",
+    "running": false,
+    "remain": 0,
+    "dur": 1000,
+    "mode": "continuous",
+    "done": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "started": true,
+    "total": 13
+   }
+  }
+ },
+ "shots": [
+  "preview/v12-01-main.png",
+  "preview/v12-02-routine-sheet.png",
+  "preview/v12-03-time-set.png",
+  "preview/v12-04-guard.png",
+  "preview/v12-05-unchecked.png",
+  "preview/v12-06-after-apply.png",
+  "preview/v12-07-after-drag.png",
+  "preview/v12-08-after-reload.png",
+  "preview/v12-09-change-while-running.png",
+  "preview/v12-12-touch-drag.png",
+  "preview/v12-13-preview-sheet.png",
+  "preview/v12-14-step-kick.png",
+  "preview/v12-10-narrow-360.png",
+  "preview/v12-11-done.png"
+ ],
+ "summary": {
+  "timeline_13": true,
+  "order_default": true,
+  "images_all": true,
+  "time_default": true,
+  "time_plus": true,
+  "time_typed": true,
+  "time_bounds": true,
+  "time_live_top": true,
+  "guard_ok": true,
+  "apply_ok": true,
+  "drag_moved": true,
+  "drag_sequence": [
+   "wave",
+   "arm",
+   "trunk",
+   "hop",
+   "high",
+   "golf",
+   "march",
+   "plie",
+   "punches",
+   "gmsquat",
+   "sidepush",
+   "kicks",
+   "curtsey"
+  ],
+  "persist_ok": true,
+  "running_change_resets": true,
+  "time_change_resets": true,
+  "rest_phase_ok": true,
+  "touch_drag": true,
+  "preview_13": true,
+  "step12_kick": true,
+  "sw_v12": true,
+  "done_13": true,
+  "no_errors": true,
+  "no_overflow": true
+ }
+}

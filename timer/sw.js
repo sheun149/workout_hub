@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v11 · 음악 10곡 연속 재생 + 알림음 1번 벨 차임) */
-const VERSION = 'lymph-timer-v11';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v12 · 13동작 + 루틴 선택/드래그 편집) */
+const VERSION = 'lymph-timer-v12';
 const CORE = [
   './',
   './index.html',
@@ -19,6 +19,8 @@ const CORE = [
   './images/09-punches.webp',
   './images/10-kicks.webp',
   './images/11-curtsey.webp',
+  './images/12-good-morning-squat.webp',
+  './images/13-side-push.webp',
   './audio/sfx-bell.wav',
   './audio/dance-pop.mp3',
   './audio/party-beat.mp3'
