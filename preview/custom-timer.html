@@ -13,47 +13,49 @@ html,body{margin:0;padding:0;background:#E5E7EB;color:var(--ink);
 }
 .phone{width:390px;margin:16px auto;background:var(--bg);border-radius:26px;padding:14px 16px 20px;box-shadow:0 10px 32px rgba(15,23,42,.12)}
 .badge-top{display:inline-flex;align-items:center;gap:6px;background:#191F28;color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:10px}
-.badge-top span{opacity:.72;font-weight:600}
-
-.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px}
-.card + .card{margin-top:12px}
 
 .timer-card{
-  background:linear-gradient(155deg,#191F28 0%,#263040 100%);color:#fff;
-  border-radius:24px;padding:20px;box-shadow:0 10px 26px rgba(25,31,40,.18);
+  background:linear-gradient(155deg,#191F28 0%,#242E3E 100%);color:#fff;
+  border-radius:24px;padding:18px 20px 20px;box-shadow:0 10px 26px rgba(25,31,40,.18);
 }
-.tm-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:rgba(255,255,255,.72)}
+.tm-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:rgba(255,255,255,.75)}
 .tm-pill{background:rgba(0,196,113,.2);color:#4ADE80;padding:4px 9px;border-radius:999px;font-weight:800;font-size:11px}
-.tm-title{font-size:15.5px;font-weight:800;margin-top:10px;letter-spacing:-0.02em}
-.tm-clock{font-size:54px;font-weight:900;letter-spacing:-0.04em;text-align:center;margin:14px 0 6px;font-variant-numeric:tabular-nums}
-.tm-sub{text-align:center;font-size:12.5px;color:rgba(255,255,255,.7);font-weight:600}
-.tm-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.14);margin:14px 0 16px;overflow:hidden}
-.tm-bar i{display:block;width:62%;height:100%;background:#3182F6;border-radius:999px}
-.tm-btns{display:flex;gap:8px}
-.tm-btns button{flex:1;height:44px;border-radius:13px;font-size:14px;font-weight:800;border:0}
+.tm-title{font-size:15.5px;font-weight:800;margin-top:8px;letter-spacing:-0.02em}
+
+.dial-wrap{position:relative;width:196px;height:196px;margin:14px auto 10px;display:flex;align-items:center;justify-content:center}
+.dial-wrap svg{width:196px;height:196px;display:block}
+.dial-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.dial-num{font-size:42px;font-weight:900;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.dial-sub{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.68);margin-top:5px}
+
+.tm-btns{display:flex;gap:8px;margin-top:12px}
+.tm-btns button{flex:1;height:42px;border-radius:13px;font-size:13.5px;font-weight:800;border:0}
 .tm-pause{background:rgba(255,255,255,.14);color:#fff}
 .tm-done{background:var(--emerald);color:#fff}
 
-.set-hd{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
-.set-hd span{font-size:12px;color:var(--blue-dark);font-weight:700}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:17px 18px;margin-top:12px}
+.set-hd{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.set-hd span{font-size:11.5px;color:var(--blue-dark);font-weight:700}
 
-.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #F2F4F6}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #F2F4F6}
 .row:first-of-type{border-top:0}
-.row .k{font-size:14px;font-weight:700}
-.row .s{font-size:11.5px;color:var(--sub);margin-top:2px}
+.row .k{font-size:13.5px;font-weight:700}
+.row .s{font-size:11px;color:var(--sub);margin-top:2px}
 .step{display:flex;align-items:center;gap:8px}
-.step button{width:32px;height:32px;border-radius:10px;background:#F2F4F6;color:var(--ink);font-size:16px;font-weight:800;border:0}
-.step b{min-width:52px;text-align:center;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.step button{width:30px;height:30px;border-radius:9px;background:#F2F4F6;color:var(--ink);font-size:15px;font-weight:800;border:0}
+.step b{min-width:48px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
 
-.presets{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.presets{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .presets span{padding:6px 10px;border-radius:999px;background:#F4F6F8;font-size:12px;font-weight:700;color:var(--sub)}
 .presets span.on{background:var(--blue-soft);color:var(--blue-dark)}
-
-.btn-start{width:100%;height:46px;border-radius:14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:800;border:0;margin-top:14px}
+.btn-start{width:100%;height:44px;border-radius:14px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:800;border:0;margin-top:12px}
 </style></head>
 <body>
 <div id="mockup" class="phone">
-  <div class="badge-top">3 · 내 운동 시간 설정 타이머 시안</div>
+  <div class="badge-top">3 · 원형 초침 시계 타이머 시안</div>
 
   <div class="timer-card">
     <div class="tm-top">
@@ -61,9 +63,40 @@ html,body{margin:0;padding:0;background:#E5E7EB;color:var(--ink);
       <span class="tm-pill">끝나면 자동 기록</span>
     </div>
     <div class="tm-title">복근·코어 릴스 루틴</div>
-    <div class="tm-clock">00:28</div>
-    <div class="tm-sub">다음: 휴식 15초 · 총 3분 45초</div>
-    <div class="tm-bar"><i></i></div>
+
+    <div class="dial-wrap">
+      <!-- r=82, C=515.22; 28/45 = 62.2% 남은 상태 -> dashoffset = 515.22*(1-0.622)=194.6 -->
+      <svg viewBox="0 0 200 200">
+        <!-- 눈금 12개 -->
+        <g stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round">
+          <line x1="100" y1="8" x2="100" y2="15"/>
+          <line x1="146" y1="20.3" x2="142.5" y2="26.4"/>
+          <line x1="179.7" y1="54" x2="173.6" y2="57.5"/>
+          <line x1="192" y1="100" x2="185" y2="100"/>
+          <line x1="179.7" y1="146" x2="173.6" y2="142.5"/>
+          <line x1="146" y1="179.7" x2="142.5" y2="173.6"/>
+          <line x1="100" y1="192" x2="100" y2="185"/>
+          <line x1="54" y1="179.7" x2="57.5" y2="173.6"/>
+          <line x1="20.3" y1="146" x2="26.4" y2="142.5"/>
+          <line x1="8" y1="100" x2="15" y2="100"/>
+          <line x1="20.3" y1="54" x2="26.4" y2="57.5"/>
+          <line x1="54" y1="20.3" x2="57.5" y2="26.4"/>
+        </g>
+        <!-- 배경 링 -->
+        <circle cx="100" cy="100" r="80" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="11"/>
+        <!-- 남은 시간 링 (시계방향으로 줄어드는 효과) -->
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#3182F6" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="502.65" stroke-dashoffset="190" transform="rotate(-90 100 100)"/>
+        <!-- 초침 끝 포인트 (현재 남은 위치 224도 지점) -->
+        <line x1="100" y1="100" x2="44" y2="157" stroke="rgba(96,165,250,0.45)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="43.5" cy="156.5" r="6" fill="#60A5FA" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <div class="dial-center">
+        <div class="dial-num">00:28</div>
+        <div class="dial-sub">다음: 휴식 15초</div>
+      </div>
+    </div>
+
     <div class="tm-btns">
       <button class="tm-pause">일시정지</button>
       <button class="tm-done">완료 &amp; 체크</button>
