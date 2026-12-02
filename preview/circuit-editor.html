@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>순환운동 루틴 구성 시안</title>
+<title>순환운동 루틴 구성 시안 (드래그 순서 변경)</title>
 <style>
 :root{
   --bg:#FAF8F5; --card:#FFFFFF; --ink:#191F28; --sub:#6B7684; --line:#ECEAE4;
@@ -15,20 +15,25 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .top{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 .top h1{font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em}
 .top-sub{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
-.reset-btn{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700}
+.reset-btn{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
 
-.list{padding:12px 14px 100px;display:flex;flex-direction:column;gap:8px}
+.list{padding:12px 14px 100px;display:flex;flex-direction:column;gap:8px;position:relative}
 .row{
   display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:8px 10px;transition:opacity .15s;
+  border-radius:16px;padding:8px 10px;transition:transform .12s, box-shadow .12s, opacity .15s;
+  user-select:none;-webkit-user-select:none;
 }
 .row.off{opacity:.48;background:#F6F5F1}
+.row.dragging{
+  opacity:.95;box-shadow:0 12px 28px rgba(25,31,40,.16);
+  border-color:var(--accent);transform:scale(1.02);z-index:20;position:relative;
+}
 .chk{
   width:24px;height:24px;border-radius:8px;border:2px solid #CBD5E1;background:#fff;
   display:grid;place-items:center;flex:0 0 auto;color:#fff;font-size:13px;font-weight:900;cursor:pointer;
 }
 .row:not(.off) .chk{background:var(--accent);border-color:var(--accent)}
-.thumb{width:42px;height:52px;border-radius:10px;object-fit:cover;background:#FAF5EE;flex:0 0 auto;border:1px solid #F1EDE6}
+.thumb{width:42px;height:52px;border-radius:10px;object-fit:cover;background:#FAF5EE;flex:0 0 auto;border:1px solid #F1EDE6;pointer-events:none}
 .info{flex:1;min-width:0}
 .info .num{font-size:11px;font-weight:800;color:var(--accent-dark);margin-bottom:1px}
 .row.off .info .num{color:var(--sub)}
@@ -36,18 +41,18 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .info span{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
 .new-badge{display:inline-block;background:#FEF3C7;color:#B45309;font-size:10px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:middle}
 
-.arrows{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
-.arr{
-  width:28px;height:24px;border-radius:8px;border:1px solid var(--line);background:#FAF9F6;
-  color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center;
+.drag-handle{
+  width:38px;height:44px;border-radius:10px;border:0;background:transparent;
+  color:#94A3B8;font-size:18px;cursor:grab;display:grid;place-items:center;flex:0 0 auto;
+  touch-action:none;
 }
-.arr:disabled{opacity:.3}
+.drag-handle:active{cursor:grabbing;color:var(--accent-dark);background:var(--accent-soft)}
 
 .bar{
   position:fixed;left:0;right:0;bottom:0;max-width:390px;margin:0 auto;
   background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);padding:12px 16px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:30;
 }
 .sum b{display:block;font-size:15px;font-weight:800}
 .sum span{display:block;font-size:12px;color:var(--sub);margin-top:1px}
@@ -61,7 +66,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   <div class="top">
     <div>
       <h1>루틴 동작 구성</h1>
-      <div class="top-sub">원하는 동작만 고르고 ↑↓로 순서를 바꿔요</div>
+      <div class="top-sub">체크로 고르고 오른쪽 ≡를 끌어 순서를 바꿔요</div>
     </div>
     <button class="reset-btn" onclick="resetAll()">기본 순서</button>
   </div>
@@ -94,13 +99,15 @@ const DEFAULT = [
   { id:'curtsey',  name:'커시 (마무리 인사)',     img:'../timer/images/11-curtsey.webp',    on:true }
 ];
 let items = DEFAULT.map(x => ({...x}));
+const listEl = document.getElementById('list');
+let dragIdx = null;
 
 function render(){
   let seq = 0;
-  document.getElementById('list').innerHTML = items.map((m, i) => {
+  listEl.innerHTML = items.map((m, i) => {
     if (m.on) seq++;
     return `
-      <div class="row ${m.on ? '' : 'off'}">
+      <div class="row ${m.on ? '' : 'off'}" data-idx="${i}">
         <button class="chk" onclick="toggle(${i})">${m.on ? '✓' : ''}</button>
         <img class="thumb" src="${m.img}" alt="">
         <div class="info">
@@ -108,10 +115,7 @@ function render(){
           <b>${m.name}${m.isNew ? '<span class="new-badge">NEW</span>' : ''}</b>
           <span>30초 · 자동 전환</span>
         </div>
-        <div class="arrows">
-          <button class="arr" onclick="move(${i},-1)" ${i===0?'disabled':''}>↑</button>
-          <button class="arr" onclick="move(${i},1)" ${i===items.length-1?'disabled':''}>↓</button>
-        </div>
+        <button class="drag-handle" aria-label="순서 끌기" data-drag="${i}">≡</button>
       </div>
     `;
   }).join('');
@@ -119,14 +123,50 @@ function render(){
   const sec = cnt * 30;
   const mm = Math.floor(sec / 60), ss = sec % 60;
   document.getElementById('sumCount').textContent = `${cnt}동작 · ${mm}분 ${String(ss).padStart(2,'0')}초`;
+  bindDrag();
 }
+
+function bindDrag(){
+  listEl.querySelectorAll('.drag-handle').forEach(btn => {
+    btn.onpointerdown = function(e){
+      e.preventDefault();
+      dragIdx = Number(btn.dataset.drag);
+      const row = listEl.children[dragIdx];
+      row.classList.add('dragging');
+      btn.setPointerCapture(e.pointerId);
+
+      const onMove = (ev) => {
+        const y = ev.clientY;
+        const rows = [...listEl.children];
+        for (let j = 0; j < rows.length; j++) {
+          if (j === dragIdx) continue;
+          const r = rows[j].getBoundingClientRect();
+          const mid = r.top + r.height / 2;
+          if ((dragIdx < j && y > mid) || (dragIdx > j && y < mid)) {
+            const moved = items.splice(dragIdx, 1)[0];
+            items.splice(j, 0, moved);
+            dragIdx = j;
+            render();
+            listEl.children[dragIdx].classList.add('dragging');
+            break;
+          }
+        }
+      };
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        dragIdx = null;
+        render();
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    };
+  });
+}
+
 window.toggle = function(i){ items[i].on = !items[i].on; render(); };
-window.move = function(i, d){
-  const j = i + d;
-  if (j < 0 || j >= items.length) return;
-  [items[i], items[j]] = [items[j], items[i]];
-  render();
-};
 window.resetAll = function(){ items = DEFAULT.map(x => ({...x})); render(); };
 render();
 </script>
