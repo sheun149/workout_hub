@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --blue:#3182F6; --blue-dark:#1B64DA; --blue-soft:#EBF3FF;
+  --emerald:#00C471; --ink:#191F28; --sub:#6B7684; --sub2:#98A2AE;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#E5E7EB;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{width:390px;margin:16px auto;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 10px 32px rgba(15,23,42,.12)}
+.in{padding:14px 16px 14px}
+.badge-top{display:inline-flex;align-items:center;gap:6px;background:#191F28;color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:10px}
+.badge-top span{opacity:.72;font-weight:600}
+
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.card + .card{margin-top:12px}
+
+.tm-head{display:flex;align-items:center;justify-content:space-between}
+.tm-badge{background:var(--blue-soft);color:var(--blue-dark);font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.tm-set{font-size:13px;font-weight:800;color:var(--sub)}
+
+.dial-wrap{position:relative;width:190px;height:190px;margin:14px auto 12px;display:flex;align-items:center;justify-content:center}
+.dial-wrap svg{width:190px;height:190px;display:block}
+.dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial-num{font-size:44px;font-weight:900;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dial-sub{font-size:12px;font-weight:700;color:var(--sub);margin-top:6px}
+
+.dots{display:flex;justify-content:center;gap:7px;margin-bottom:14px}
+.dots span{width:24px;height:6px;border-radius:999px;background:#E5E8EB}
+.dots span.done{background:var(--emerald)}
+.dots span.cur{background:var(--blue)}
+
+.tm-btns{display:flex;gap:8px}
+.tm-btns button{flex:1;height:44px;border-radius:14px;font-size:14px;font-weight:800;border:0}
+.btn-g{background:#F4F6F8;color:var(--sub)}
+.btn-p{background:var(--blue);color:#fff}
+
+.presets{display:flex;gap:7px;margin-bottom:10px}
+.presets span{flex:1;text-align:center;padding:8px 0;border-radius:11px;background:#F4F6F8;font-size:12px;font-weight:800;color:var(--sub)}
+.presets span.on{background:var(--ink);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #F2F4F6}
+.row:first-of-type{border-top:0}
+.row .k{font-size:13.5px;font-weight:700}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:30px;height:30px;border-radius:9px;background:#F2F4F6;color:var(--ink);font-size:15px;font-weight:800;border:0}
+.step b{min-width:48px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.tabbar{background:rgba(255,255,255,.96);border-top:1px solid #E8EBED;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 10px}
+.tab{text-align:center;font-size:10.5px;font-weight:700;color:#AEB6BF;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab.on{color:var(--blue)}
+.tab i{font-style:normal;font-size:15px}
+</style></head>
+<body>
+<div id="mockup" class="phone">
+  <div class="in">
+    <div class="badge-top">2안 · 화이트 토스풍 <span>· 밝은 배경 + 세트 바</span></div>
+    <div class="card">
+      <div class="tm-head">
+        <span class="tm-badge">운동 중</span>
+        <span class="tm-set">2 / 5 세트</span>
+      </div>
+      <div class="dial-wrap">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="82" fill="none" stroke="#EDF0F3" stroke-width="13"/>
+          <circle cx="100" cy="100" r="82" fill="none" stroke="#3182F6" stroke-width="13" stroke-linecap="round"
+            stroke-dasharray="515.22" stroke-dashoffset="195" transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="dial-center">
+          <div class="dial-num">00:28</div>
+          <div class="dial-sub">다음 휴식 15초</div>
+        </div>
+      </div>
+      <div class="dots">
+        <span class="done"></span><span class="cur"></span><span></span><span></span><span></span>
+      </div>
+      <div class="tm-btns">
+        <button class="btn-g">초기화</button>
+        <button class="btn-p">일시정지</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 17px">
+      <div class="presets">
+        <span>30초·10초×4</span>
+        <span class="on">45초·15초×5</span>
+        <span>1분·15초×6</span>
+      </div>
+      <div class="row"><div class="k">운동 시간</div><div class="step"><button>−</button><b>45초</b><button>+</button></div></div>
+      <div class="row"><div class="k">휴식 시간</div><div class="step"><button>−</button><b>15초</b><button>+</button></div></div>
+      <div class="row"><div class="k">세트 수</div><div class="step"><button>−</button><b>5세트</b><button>+</button></div></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>▦</i>모음</div>
+    <div class="tab"><i>📅</i>달력</div>
+    <div class="tab on"><i>⏱</i>타이머</div>
+    <div class="tab"><i>✓</i>오늘</div>
+    <div class="tab"><i>⚙</i>설정</div>
+  </div>
+</div>
+</body></html>

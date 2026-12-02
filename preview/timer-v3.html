@@ -1,0 +1,92 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --blue:#3182F6; --blue-dark:#1B64DA; --blue-soft:#EBF3FF;
+  --ink:#191F28; --sub:#6B7684; --sub2:#98A2AE;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#E5E7EB;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{width:390px;margin:16px auto;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 10px 32px rgba(15,23,42,.12)}
+.in{padding:14px 16px 14px}
+.badge-top{display:inline-flex;align-items:center;gap:6px;background:#191F28;color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:10px}
+.badge-top span{opacity:.72;font-weight:600}
+
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.card + .card{margin-top:12px}
+
+.dial-wrap{position:relative;width:196px;height:196px;margin:4px auto 12px;display:flex;align-items:center;justify-content:center}
+.dial-wrap svg{width:196px;height:196px;display:block}
+.dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial-tag{font-size:11px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.dial-num{font-size:40px;font-weight:900;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dial-sub{font-size:11.5px;font-weight:700;color:var(--sub);margin-top:5px}
+
+.tm-btns{display:flex;gap:8px}
+.tm-btns button{flex:1;height:44px;border-radius:14px;font-size:14px;font-weight:800;border:0}
+.btn-g{background:#F4F6F8;color:var(--sub)}
+.btn-p{background:var(--ink);color:#fff}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.box{background:#F7F8FA;border-radius:15px;padding:11px 8px;text-align:center}
+.box .k{font-size:11px;font-weight:700;color:var(--sub)}
+.box .v{font-size:17px;font-weight:900;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.box .pm{display:flex;justify-content:center;gap:6px}
+.box .pm button{width:28px;height:26px;border-radius:8px;background:#fff;border:1px solid #E5E8EB;font-size:14px;font-weight:800;color:var(--ink)}
+
+.tabbar{background:rgba(255,255,255,.96);border-top:1px solid #E8EBED;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 10px}
+.tab{text-align:center;font-size:10.5px;font-weight:700;color:#AEB6BF;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab.on{color:var(--blue)}
+.tab i{font-style:normal;font-size:15px}
+</style></head>
+<body>
+<div id="mockup" class="phone">
+  <div class="in">
+    <div class="badge-top">3안 · 채워지는 파이 시계형 <span>· 남은 양이 면으로 줄어듦</span></div>
+    <div class="card">
+      <div class="dial-wrap">
+        <svg viewBox="0 0 200 200">
+          <!-- 배경 원 -->
+          <circle cx="100" cy="100" r="88" fill="#F2F4F6"/>
+          <!-- 파이처럼 줄어드는 면 (r=44, stroke-width=88 => 중심에서 바깥까지 꽉 참) -->
+          <circle cx="100" cy="100" r="44" fill="none" stroke="rgba(49,130,246,0.16)" stroke-width="88"
+            stroke-dasharray="276.46" stroke-dashoffset="105" transform="rotate(-90 100 100)"/>
+          <!-- 바깥 링 -->
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#3182F6" stroke-width="6" stroke-linecap="round"
+            stroke-dasharray="552.92" stroke-dashoffset="210" transform="rotate(-90 100 100)"/>
+          <!-- 중앙 흰 원 -->
+          <circle cx="100" cy="100" r="64" fill="#FFFFFF"/>
+        </svg>
+        <div class="dial-center">
+          <div class="dial-tag">2 / 5 세트</div>
+          <div class="dial-num">00:28</div>
+          <div class="dial-sub">운동 중 · 휴식 15초</div>
+        </div>
+      </div>
+      <div class="tm-btns">
+        <button class="btn-g">초기화</button>
+        <button class="btn-p">일시정지</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px">
+      <div class="grid3">
+        <div class="box"><div class="k">운동</div><div class="v">45초</div><div class="pm"><button>−</button><button>+</button></div></div>
+        <div class="box"><div class="k">휴식</div><div class="v">15초</div><div class="pm"><button>−</button><button>+</button></div></div>
+        <div class="box"><div class="k">세트</div><div class="v">5회</div><div class="pm"><button>−</button><button>+</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>▦</i>모음</div>
+    <div class="tab"><i>📅</i>달력</div>
+    <div class="tab on"><i>⏱</i>타이머</div>
+    <div class="tab"><i>✓</i>오늘</div>
+    <div class="tab"><i>⚙</i>설정</div>
+  </div>
+</div>
+</body></html>

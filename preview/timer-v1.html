@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --blue:#3182F6; --blue-dark:#1B64DA; --blue-soft:#EBF3FF;
+  --emerald:#00C471; --ink:#191F28; --sub:#6B7684; --sub2:#98A2AE;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#E5E7EB;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{width:390px;margin:16px auto;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 10px 32px rgba(15,23,42,.12)}
+.in{padding:14px 16px 14px}
+.badge-top{display:inline-flex;align-items:center;gap:6px;background:#191F28;color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:10px}
+.badge-top span{opacity:.72;font-weight:600}
+
+.timer-card{
+  background:linear-gradient(155deg,#191F28 0%,#242E3E 100%);color:#fff;
+  border-radius:24px;padding:18px 20px 20px;box-shadow:0 10px 26px rgba(25,31,40,.18);
+}
+.tm-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:rgba(255,255,255,.78)}
+.tm-pill{background:rgba(49,130,246,.26);color:#93C5FD;padding:4px 9px;border-radius:999px;font-weight:800;font-size:11px}
+
+.dial-wrap{position:relative;width:186px;height:186px;margin:14px auto 12px;display:flex;align-items:center;justify-content:center}
+.dial-wrap svg{width:186px;height:186px;display:block}
+.dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial-num{font-size:42px;font-weight:900;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.dial-sub{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.68);margin-top:6px}
+
+.tm-btns{display:flex;gap:8px;margin-top:10px}
+.tm-btns button{flex:1;height:42px;border-radius:13px;font-size:13.5px;font-weight:800;border:0}
+.tm-pause{background:rgba(255,255,255,.14);color:#fff}
+.tm-reset{background:#3182F6;color:#fff}
+
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:15px 17px;margin-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #F2F4F6}
+.row:first-of-type{border-top:0}
+.row .k{font-size:13.5px;font-weight:700}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:30px;height:30px;border-radius:9px;background:#F2F4F6;color:var(--ink);font-size:15px;font-weight:800;border:0}
+.step b{min-width:48px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.tabbar{background:rgba(255,255,255,.96);border-top:1px solid #E8EBED;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 10px}
+.tab{text-align:center;font-size:10.5px;font-weight:700;color:#AEB6BF;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab.on{color:var(--blue)}
+.tab i{font-style:normal;font-size:15px}
+</style></head>
+<body>
+<div id="mockup" class="phone">
+  <div class="in">
+    <div class="badge-top">1안 · 다크 원형 링 <span>· 깔끔한 시계 링</span></div>
+    <div class="timer-card">
+      <div class="tm-top">
+        <span>2 / 5 세트 · 운동 중</span>
+        <span class="tm-pill">총 3분 45초</span>
+      </div>
+      <div class="dial-wrap">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="82" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" stroke-width="12"/>
+          <circle cx="100" cy="100" r="82" fill="none" stroke="#3182F6" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="515.22" stroke-dashoffset="195" transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="dial-center">
+          <div class="dial-num">00:28</div>
+          <div class="dial-sub">다음: 휴식 15초</div>
+        </div>
+      </div>
+      <div class="tm-btns">
+        <button class="tm-pause">초기화</button>
+        <button class="tm-reset">일시정지</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row"><div class="k">운동 시간</div><div class="step"><button>−</button><b>45초</b><button>+</button></div></div>
+      <div class="row"><div class="k">휴식 시간</div><div class="step"><button>−</button><b>15초</b><button>+</button></div></div>
+      <div class="row"><div class="k">세트 수</div><div class="step"><button>−</button><b>5세트</b><button>+</button></div></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>▦</i>모음</div>
+    <div class="tab"><i>📅</i>달력</div>
+    <div class="tab on"><i>⏱</i>타이머</div>
+    <div class="tab"><i>✓</i>오늘</div>
+    <div class="tab"><i>⚙</i>설정</div>
+  </div>
+</div>
+</body></html>
