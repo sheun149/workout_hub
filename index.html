@@ -1515,9 +1515,10 @@ img{display:block}
   function openEdit(id) {
     var it = S.items.filter(function (i) { return i.id === id; })[0];
     if (!it) return;
+    var ytv = ytId(it.url);
     UI.edit = {
       id: it.id, url: it.url, title: it.title, part: it.part, memo: it.memo || '',
-      thumb: it.thumb || '', metaThumb: it.metaThumb || '', busy: false
+      thumb: it.thumb || '', metaThumb: it.metaThumb || (ytv ? 'https://i.ytimg.com/vi/' + ytv + '/hqdefault.jpg' : ''), busy: false
     };
     openSheet(
       '<div class="panel-hd"><div><h2>운동 수정</h2><p class="sub">제목·링크·운동부위·메모를 바꿀 수 있어요.</p></div>' +
