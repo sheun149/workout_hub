@@ -1,0 +1,158 @@
+{
+ "build": "v11 · v8 형식(좌 그림·우 타이머) · 11동작 30초 · MP3 10곡 연속 재생 · 알림음 1번(벨 차임)",
+ "errors": {
+  "timer_page": [],
+  "timer_console": [],
+  "hub_page": [],
+  "hub_console": []
+ },
+ "timer": {
+  "tracks": 10,
+  "order_len": 10,
+  "sheet_title": "음악 10곡",
+  "now_btn_aria": "음악 10곡 목록 열기",
+  "sfx": {
+   "chime": "sfx-bell.wav",
+   "tick": "tick.mp3",
+   "fanfare": "fanfare.mp3"
+  },
+  "after_start": {
+   "playing": true,
+   "track": 2,
+   "trackName": "레트로 디스코",
+   "src": "disco.mp3",
+   "musicOn": true,
+   "sfxOn": true
+  },
+  "seek_for_ended_test": [
+   "bgmA:97.1/98.1"
+  ],
+  "after_ended": {
+   "playing": true,
+   "track": 0,
+   "trackName": "펑키 팝",
+   "src": "funk.mp3"
+  },
+  "track_advanced_on_ended": true,
+  "track_kept_across_step_change": {
+   "same_track": true,
+   "step_before": 2,
+   "step_after": 4
+  },
+  "manual_next": {
+   "before": 0,
+   "after": 6,
+   "playing": true
+  },
+  "sfx_log_has_chime": true,
+  "overflow_elems": []
+ },
+ "hub": {
+  "mute_button": "🔊 음악 켜짐",
+  "now_playing": "♪ 시작하면 10곡을 섞어 틀어요",
+  "audio_elems": [
+   "sfxSilent:data:audio/wav;base64,",
+   "sfxBell:data:audio/wav;base64,"
+  ],
+  "bell_src": "data:audio/wav;base64,UklG",
+  "music_after_start": {
+   "paused": false,
+   "muted": false,
+   "volume": 0.9,
+   "t": 1.49,
+   "dur": 100.27,
+   "src": "dance-pop.mp3"
+  },
+  "now_running": "♪ 댄스 팝 · One More Dance",
+  "after_mute": {
+   "btn": "🔇 음소거",
+   "now": "🔇 음악 꺼짐 · 타이머 알림음은 그대로 울려요",
+   "audio": {
+    "paused": true,
+    "muted": false,
+    "volume": 0.9,
+    "t": 1.82,
+    "dur": 100.27,
+    "src": "dance-pop.mp3"
+   },
+   "ls": "1"
+  },
+  "after_unmute": {
+   "btn": "🔊 음악 켜짐",
+   "audio": {
+    "paused": false,
+    "muted": false,
+    "volume": 0.9,
+    "t": 2.72,
+    "dur": 100.27,
+    "src": "dance-pop.mp3"
+   },
+   "ls": "0"
+  },
+  "music_kept_on_tab_change": {
+   "paused": false,
+   "muted": false,
+   "volume": 0.9,
+   "t": 3.47,
+   "dur": 100.27,
+   "src": "dance-pop.mp3"
+  },
+  "after_pause": {
+   "toggle": "이어서 시작",
+   "audio": {
+    "paused": true,
+    "muted": false,
+    "volume": 0.9,
+    "t": 3.95,
+    "dur": 100.27,
+    "src": "dance-pop.mp3"
+   }
+  },
+  "after_resume_same_src": "dance-pop.mp3",
+  "after_reset": {
+   "audio": {
+    "paused": true,
+    "muted": false,
+    "volume": 0.9,
+    "t": 0,
+    "dur": 100.27,
+    "src": "dance-pop.mp3"
+   },
+   "now": "♪ 다음에 · 댄스 팝 · One More Dance"
+  },
+  "settings_used_for_done_test": {
+   "work": "5",
+   "sets": "1"
+  },
+  "after_done": {
+   "audio": {
+    "paused": true,
+    "muted": false,
+    "volume": 0.9,
+    "t": 0,
+    "dur": 97.52,
+    "src": "morning.mp3"
+   },
+   "now": "♪ 다음에 · 상큼 모닝 칠 · Aerobic Fashion",
+   "toast": "모든 세트를 마쳤어요 🎉",
+   "toggle": "다시 하기"
+  },
+  "overflow_elems": []
+ },
+ "mute_persisted": {
+  "stored": "1",
+  "mute_text_after_reload": "🔇 음소거",
+  "now_text_after_reload": "🔇 음악 꺼짐 · 타이머 알림음은 그대로 울려요"
+ },
+ "service_worker": {
+  "version": "lymph-timer-v11",
+  "installed": true,
+  "offline_reload_ok": true,
+  "precached_new_files": [
+   "sfx-bell.wav",
+   "dance-pop.mp3",
+   "party-beat.mp3"
+  ]
+ },
+ "note": "로컬 HTTP 서버(Range 지원) + Headless Chromium 390x844 DSF2 실측. 곡 종료는 실제 끝까지 재생해 ended 이벤트로 확인."
+}

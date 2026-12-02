@@ -1,5 +1,5 @@
-/* 아침 순환운동 타이머 · 오프라인 캐시 (v10 시안 · v8 형식 좌그림·우타이머 + 6번 일러스트 재작업) */
-const VERSION = 'lymph-timer-v10';
+/* 아침 순환운동 타이머 · 오프라인 캐시 (v11 · 음악 10곡 연속 재생 + 알림음 1번 벨 차임) */
+const VERSION = 'lymph-timer-v11';
 const CORE = [
   './',
   './index.html',
@@ -18,7 +18,10 @@ const CORE = [
   './images/08-plie.webp',
   './images/09-punches.webp',
   './images/10-kicks.webp',
-  './images/11-curtsey.webp'
+  './images/11-curtsey.webp',
+  './audio/sfx-bell.wav',
+  './audio/dance-pop.mp3',
+  './audio/party-beat.mp3'
 ];
 
 self.addEventListener('install', (e) => {
@@ -58,7 +61,7 @@ self.addEventListener('fetch', (e) => {
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res.ok && /\.(mp3|png|webp|json|html)$/.test(url.pathname)) {
+        if (res.ok && /\.(mp3|wav|png|webp|json|html)$/.test(url.pathname)) {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));
         }

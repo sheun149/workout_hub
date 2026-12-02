@@ -478,7 +478,7 @@ img{display:block;max-width:100%}
   </div>
 
   <div class="track-row">
-    <button class="now" id="nowBtn" aria-label="음악 8곡 목록 열기">
+    <button class="now" id="nowBtn" aria-label="음악 10곡 목록 열기">
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="now-txt"><b id="nowName">펑키 팝</b><span id="nowMeta">FUNK · POP · 1:47</span></span>
     </button>
@@ -533,7 +533,7 @@ img{display:block;max-width:100%}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
     <div class="sheet-head">
-      <h3 id="musicTitle">음악 8곡</h3>
+      <h3 id="musicTitle">음악 10곡</h3>
       <button id="musicClose">닫기</button>
     </div>
     <ol class="sheet-list" id="musicList"></ol>
@@ -605,7 +605,7 @@ const STEPS = [
 const N = STEPS.length;
 
 /* ==================================================================
-   2. 음원 8곡 + 알림음 (Mixkit Stock Music Free License · 상업·개인 무료)
+   2. 음원 10곡 + 알림음 (Mixkit Stock Music Free License · 상업·개인 무료)
    ================================================================== */
 const TRACKS = [
   { slug:'funk',      file:'audio/funk.mp3',      name:'펑키 팝',      title:'Midnight Funk',          genre:'Funk · Pop',    dur:107 },
@@ -615,11 +615,13 @@ const TRACKS = [
   { slug:'latin',     file:'audio/latin.mp3',     name:'라틴 그루브',   title:'Spanish Heart',          genre:'Latin',         dur:107 },
   { slug:'synthwave', file:'audio/synthwave.mp3', name:'신스웨이브',    title:'Electro Dreams',         genre:'Electro · House', dur:108 },
   { slug:'tropical',  file:'audio/tropical.mp3',  name:'트로피컬 댄스', title:'Summer Dream',           genre:'Tropical · EDM', dur:108 },
-  { slug:'swing',     file:'audio/swing.mp3',     name:'와우 펑크',     title:'My Mind Goes Wah Wah',   genre:'Funk · Wah',    dur:108 }
+  { slug:'swing',     file:'audio/swing.mp3',     name:'와우 펑크',     title:'My Mind Goes Wah Wah',   genre:'Funk · Wah',    dur:108 },
+  { slug:'dance-pop', file:'audio/dance-pop.mp3', name:'댄스 팝',       title:'One More Dance',         genre:'Dance · Pop',   dur:100 },
+  { slug:'party-beat',file:'audio/party-beat.mp3',name:'파티 비트',     title:'Dance-Pop Groove',       genre:'Dance · Pop',   dur:117 }
 ];
 
 const SFX_FILES = {
-  chime:   'audio/chime.mp3',     /* 동작 종료 — 딩동 차임 */
+  chime:   'audio/sfx-bell.wav',  /* 동작 전환 — 알림음 1번 · 맑은 벨 차임 */
   tick:    'audio/tick.mp3',      /* 3·2·1 카운트다운 비프 */
   fanfare: 'audio/fanfare.mp3',   /* 11동작 완주 팡파르 */
   silence: 'audio/silence.mp3'    /* 오디오 unlock 용 무음 */
@@ -631,7 +633,7 @@ function mmssOf(sec){
 }
 
 /* ==================================================================
-   3. 앱 — 타이머 · 음악 8곡 셔플/자동 전환 · 효과음 · 화면
+   3. 앱 — 타이머 · 음악 10곡 셔플/연속 재생 · 효과음 · 화면
    ================================================================== */
 (() => {
   'use strict';
@@ -768,6 +770,10 @@ function mmssOf(sec){
     A.els[1] = mkAudio('bgmB');
     A.volWritable = volumeWritable(A.els[0]);
     if (A.volWritable) A.els.forEach((e) => { try { e.volume = A.vol; } catch (err) {} });
+    /* 한 곡이 끝나면(ended) 다음 곡으로 — 동작이 바뀌어도 곡은 끊기지 않는다 */
+    A.els.forEach((e) => {
+      e.addEventListener('ended', () => { if (e === curEl()) onTrackEnd(); });
+    });
     return A.els;
   }
   const curEl = () => A.els[A.cur];
@@ -911,6 +917,11 @@ function mmssOf(sec){
   function musicAdvance(){
     if (!MUSIC.order.length) return;
     applyTrack(MUSIC.advance(), true);
+  }
+  /* 곡이 끝났을 때: 재생 중이면 셔플 순서의 다음 곡으로 이어서 */
+  function onTrackEnd(){
+    if (!A.on || !S.running) return;
+    musicAdvance();
   }
 
   /* ---------------- wake lock ---------------- */
@@ -1145,7 +1156,6 @@ function mmssOf(sec){
         setPhaseWork();
         S.endAt = performance.now() + S.remain;
         playSfx('chime');
-        musicAdvance();
         if (navigator.vibrate) navigator.vibrate(18);
         render();
         return;
@@ -1158,7 +1168,6 @@ function mmssOf(sec){
       setPhaseWork();
       S.endAt = performance.now() + S.remain;
       playSfx('chime');
-      musicAdvance();
       if (navigator.vibrate) navigator.vibrate(18);
       render();
     }
@@ -1298,7 +1307,7 @@ function mmssOf(sec){
         '<span class="r-time">' + mmssOf(t.dur) + '</span>' +
         '</button></li>';
     }).join('') +
-    '<li class="m-credit">실제 음원 · Mixkit 무료 라이선스(상업·개인 사용 무료). 8곡을 매번 새로 섞어 동작마다 바꿔 재생합니다.</li>';
+    '<li class="m-credit">실제 음원 · Mixkit 무료 라이선스(상업·개인 사용 무료). 10곡을 매번 새로 섞어 한 곡이 끝날 때까지 쭉 이어서, 끝나면 다음 곡으로 재생합니다.</li>';
   }
 
   /* ---------------- main loop ---------------- */
@@ -1454,7 +1463,7 @@ function mmssOf(sec){
 
   /* 검증용 읽기 전용 훅 */
   window.__lymph = {
-    build: 'v10 · v8 형식(좌 그림·우 타이머) · 11동작 30초 · MP3 8곡 · 실제 알림음',
+    build: 'v11 · v8 형식(좌 그림·우 타이머) · 11동작 30초 · MP3 10곡 연속 재생 · 알림음 1번(벨 차임)',
     get state(){
       return { step:S.i, phase:S.phase, running:S.running, remain:Math.round(S.remain),
                dur:S.dur, mode:S.mode, done:[...S.done], started:S.started };
