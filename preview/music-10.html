@@ -51,8 +51,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 <body>
 <div class="wrap">
   <div class="hd">
-    <h1>타이머 운동 음악 10곡</h1>
-    <p>원하는 곡을 눌러 바로 들어보실 수 있어요. (음소거 버튼 시안 포함)</p>
+    <h1>타이머 음악 10곡 &amp; 알림음 5종</h1>
+    <p>알림음 5가지와 신나는 음악 10곡을 직접 눌러 들어보세요.</p>
   </div>
 
   <div class="timer-preview">
@@ -65,10 +65,18 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     </div>
   </div>
 
+  <div class="card" id="sfxList" style="margin-bottom:14px"></div>
   <div class="card" id="list"></div>
 </div>
 
 <script>
+const SFX = [
+  { name:'알림음 1 · 맑은 벨 차임',     sub:'은은하고 깔끔한 종소리',         src:'audio/sfx-bell.wav' },
+  { name:'알림음 2 · 부드러운 마림바',   sub:'부담 없이 톡 울리는 나무음',     src:'audio/sfx-marimba.wav' },
+  { name:'알림음 3 · 경쾌한 딩동',       sub:'또렷하게 들리는 밝은 2음',       src:'audio/sfx-dingdong.wav' },
+  { name:'알림음 4 · 우드블록 톡톡',     sub:'짧고 리드미컬한 타격음',         src:'audio/sfx-wood.wav' },
+  { name:'알림음 5 · 밝은 3음 차임',     sub:'시작·완료에 잘 어울리는 화음',   src:'audio/sfx-triad.wav' }
+];
 const TRACKS = [
   { name:'1. 펑키 팝',      sub:'Midnight Funk · Funk/Pop',        src:'../timer/audio/funk.mp3' },
   { name:'2. 에너지 하우스', sub:'House Vibez · House',             src:'../timer/audio/house.mp3' },
@@ -82,12 +90,31 @@ const TRACKS = [
   { name:'10. 파티 비트 (신규)', sub:'Dance-Pop Groove · Dance-Pop',  src:'audio/party-beat.mp3' }
 ];
 
+const sfxEl = document.getElementById('sfxList');
 const listEl = document.getElementById('list');
 const nowEl = document.getElementById('nowPlaying');
 const muteBtn = document.getElementById('muteBtn');
 const audio = new Audio();
+const sfxAudio = new Audio();
 let cur = -1;
 let muted = false;
+
+sfxEl.innerHTML = SFX.map((s, i) => `
+  <div class="track">
+    <div class="num" style="color:#3182F6">🔔</div>
+    <div class="info">
+      <b>${s.name}</b>
+      <span>${s.sub}</span>
+    </div>
+    <button class="play" onclick="playSfx(${i})">▶ 듣기</button>
+  </div>
+`).join('');
+
+window.playSfx = function(i){
+  sfxAudio.src = SFX[i].src;
+  sfxAudio.currentTime = 0;
+  sfxAudio.play().catch(()=>{});
+};
 
 function render(){
   listEl.innerHTML = TRACKS.map((t, i) => `
