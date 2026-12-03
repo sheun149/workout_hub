@@ -460,6 +460,100 @@ img{display:block}
 .sfx-row{display:flex;justify-content:flex-end;margin-top:2px}
 .sfx-test{font-size:11.5px;font-weight:800;color:#3182F6;background:transparent;padding:6px 2px;letter-spacing:-0.01em}
 
+/* ---------- category picker : C안 (접기/펼치기) ---------- */
+.kchip{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  height:34px;padding:0 12px;border-radius:999px;background:#fff;color:#4E5968;
+  font-size:13px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(15,23,42,.05);transition:background .14s,color .14s;
+}
+.kchip .dt{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.kchip b{font-weight:700;color:#A2ABB5;font-size:11px;font-variant-numeric:tabular-nums;margin-left:1px}
+.kchip.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(25,31,40,.2)}
+.kchip.on b{color:rgba(255,255,255,.62)}
+.kchip.on .dt{background:#fff}
+.kchip.fav{background:#FFF8E6;color:#A16207}
+.kchip.fav.on{background:#F59E0B;color:#fff}
+.kchip.fav.on b{color:rgba(255,255,255,.75)}
+.kgear{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  height:34px;width:34px;border-radius:999px;background:#E9EDF2;color:#54606E;
+}
+.kgear:active{transform:scale(.96)}
+.pkC{margin:14px -16px 2px;padding:0 16px}
+.pkC-row{display:flex;align-items:center;gap:6px}
+.pkC-chips{
+  display:flex;gap:6px;min-width:0;flex:1 1 auto;overflow-x:auto;padding:2px 0;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 14px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 14px),rgba(0,0,0,0) 100%);
+}
+.pkC-chips::-webkit-scrollbar{display:none}
+.pkC-more{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:34px;padding:0 11px;border-radius:999px;background:#fff;color:#333D4B;
+  font-size:12.5px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+.pkC-more .cv{color:#9AA3AE;display:flex;transition:transform .24s ease}
+.pkC.open .pkC-more{background:var(--blue-soft);color:var(--blue-dark);box-shadow:none}
+.pkC.open .pkC-more .cv{transform:rotate(180deg);color:#7EA6EC}
+.pkC-exp{overflow:hidden;max-height:0;opacity:0;transition:max-height .3s cubic-bezier(.22,.8,.28,1),opacity .22s ease}
+.pkC.open .pkC-exp{max-height:320px;opacity:1}
+.pkC-wrap{display:flex;flex-wrap:wrap;gap:7px;padding-top:9px}
+
+/* ---------- library grid (2열) ---------- */
+.l2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.l2-card{display:block;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);text-align:left}
+.l2-card:active{transform:scale(.99)}
+.l2-th{display:block;position:relative;aspect-ratio:16/9;background:#E9ECEF;overflow:hidden}
+.l2-th img{width:100%;height:100%;object-fit:cover}
+.l2-th .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.l2-th .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.16) 0%,rgba(15,23,42,0) 42%,rgba(15,23,42,.28) 100%)}
+.l2-star{
+  position:absolute;right:6px;top:6px;z-index:3;width:28px;height:28px;border-radius:9px;
+  background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;
+  color:#C5CCD4;font-size:14px;line-height:1;box-shadow:0 2px 8px rgba(15,23,42,.16);
+}
+.l2-star.on{color:#F59E0B}
+.l2-cam{
+  position:absolute;left:6px;top:6px;z-index:3;width:26px;height:26px;border-radius:8px;
+  background:rgba(255,255,255,.92);color:#4E5968;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(15,23,42,.14);
+}
+.l2-b{display:block;padding:8px 10px 10px}
+.l2-ti{
+  font-size:12.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.32;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:33px;word-break:break-word;
+}
+.l2-me{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:10.5px;font-weight:700;color:var(--sub2)}
+.l2-me .done{color:#00905A;font-weight:800}
+
+/* ---------- category manager sheet ---------- */
+.cat-card{margin-top:14px;border-radius:18px;border:1px solid var(--line2);padding:0 14px}
+.cat-row .handle{
+  flex:0 0 auto;width:20px;height:34px;display:flex;align-items:center;justify-content:center;
+  color:#C3CAD2;touch-action:none;cursor:grab;
+}
+.cat-row .pen{
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#F4F6F8;color:#4E5968;
+  display:flex;align-items:center;justify-content:center;
+}
+.cat-row.dragging{background:#F7FAFF;border-radius:12px;box-shadow:0 8px 22px rgba(15,23,42,.14);position:relative;z-index:3}
+.ce{padding:4px 0 10px;flex:1}
+.ce input{
+  width:100%;height:44px;border-radius:13px;border:0;background:#F7F8FA;padding:0 13px;
+  font-size:14px;font-weight:700;letter-spacing:-0.01em;outline:none;
+}
+.ce input:focus{background:#F1F4F8;box-shadow:inset 0 0 0 1.5px #C9DCFB}
+.ce-tip{margin-top:7px;font-size:11px;font-weight:700;color:var(--sub2)}
+.swatches{display:flex;gap:8px;margin-top:11px}
+.swatches button{width:24px;height:24px;border-radius:8px;position:relative;flex:0 0 auto}
+.swatches button.on::after{content:"";position:absolute;inset:-4px;border-radius:11px;border:2px solid var(--ink)}
+.ce-acts{display:flex;gap:8px;margin-top:12px}
+.ce-acts .save{flex:1;height:44px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(49,130,246,.22)}
+.ce-acts .cancel{flex:0 0 auto;width:76px;height:44px;border-radius:12px;background:#F4F6F8;color:var(--sub);font-size:13.5px;font-weight:800}
+.ce-del{width:100%;height:40px;margin-top:8px;border-radius:12px;background:#FFF1F2;color:#D6336C;font-size:12.5px;font-weight:800;letter-spacing:-0.01em}
+
 /* ---------- toast ---------- */
 #toast{
   position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(78px + env(safe-area-inset-bottom));
@@ -490,7 +584,7 @@ img{display:block}
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q" type="search" placeholder="운동 이름이나 메모로 검색" autocomplete="off" enterkeyhint="search">
         </div>
-        <div class="chips-row"><div class="chips" id="partChips"></div><button class="chip-add" data-act="catSheet"><span class="plus">+</span>카테고리</button></div>
+        <div class="pkC" id="catBar"></div>
       </div>
       <div class="list" id="libBody"></div>
     </div>
@@ -682,10 +776,10 @@ img{display:block}
 
   /* ---------------- state ---------------- */
   var S = null;
-  var UI = { view: 'library', part: '전체', q: '', month: monthKey(new Date()), day: todayStr(), draft: null, edit: null, star: false, past: null };
+  var UI = { view: 'library', part: '전체', q: '', month: monthKey(new Date()), day: todayStr(), draft: null, edit: null, star: false, past: null, catOpen: false };
 
   /* ---------------- categories ---------------- */
-  function normalizeCats(list, items) {
+  function normalizeCats(list, items, managed) {
     var out = [], seen = {};
     function add(name, color, base) {
       name = String(name == null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 12);
@@ -694,15 +788,20 @@ img{display:block}
       out.push({ name: name, color: color || CAT_PALETTE[out.length % CAT_PALETTE.length], base: !!base });
     }
     var src = Array.isArray(list) ? list : [];
-    BASE_CATS.forEach(function (b) {
-      var hit = src.filter(function (c) { return c && c.name === b.name; })[0];
-      add(b.name, (hit && hit.color) || b.color, true);
-    });
-    src.forEach(function (c) {
-      if (!c || !c.name) return;
-      var isBase = BASE_CATS.some(function (b) { return b.name === c.name; });
-      if (!isBase) add(c.name, c.color, false);
-    });
+    if (managed) {
+      /* 사용자가 관리한 순서 그대로 — 기본 카테고리를 다시 끼워 넣지 않는다 */
+      src.forEach(function (c) { if (c && c.name) add(c.name, c.color, false); });
+    } else {
+      BASE_CATS.forEach(function (b) {
+        var hit = src.filter(function (c) { return c && c.name === b.name; })[0];
+        add(b.name, (hit && hit.color) || b.color, true);
+      });
+      src.forEach(function (c) {
+        if (!c || !c.name) return;
+        var isBase = BASE_CATS.some(function (b) { return b.name === c.name; });
+        if (!isBase) add(c.name, c.color, false);
+      });
+    }
     (items || []).forEach(function (it) { if (it && it.part) add(it.part, null, false); });
     return out;
   }
@@ -857,7 +956,8 @@ img{display:block}
         if (p && Array.isArray(p.items) && Array.isArray(p.logs)) {
           S = {
             v: 1, items: p.items, logs: p.logs,
-            cats: normalizeCats(p.cats, p.items),
+            cats: normalizeCats(p.cats, p.items, !!p.catsManaged),
+            catsManaged: !!p.catsManaged,
             settings: p.settings || { sbUrl: '', sbKey: '', sbRoom: '', sync: false },
             updatedAt: p.updatedAt || new Date().toISOString()
           };
@@ -899,17 +999,61 @@ img{display:block}
     return c;
   }
 
-  function renderChips() {
-    var c = countByPart();
-    var html = '<button class="chip' + (UI.part === '전체' ? ' on' : '') + '" data-act="filter" data-part="전체">전체<span class="n">' + S.items.length + '</span></button>';
+  /* ---------- 카테고리 고르기 (C안: 한 줄 + 전체 보기 ▾) ---------- */
+  var CHEV_DOWN = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>';
+  var GEAR_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.7a1.6 1.6 0 0 0 .3 1.8l.1.1a1.95 1.95 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a1.95 1.95 0 1 1-3.9 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a1.95 1.95 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a1.95 1.95 0 1 1 0-3.9h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a1.95 1.95 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a1.95 1.95 0 1 1 3.9 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a1.95 1.95 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a1.95 1.95 0 1 1 0 3.9h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>';
+
+  function chipAllHtml() {
+    return '<button class="kchip' + (UI.part === '전체' && !UI.star ? ' on' : '') + '" data-act="filter" data-part="전체">전체<b>' + S.items.length + '</b></button>';
+  }
+  function chipFavHtml() {
     var favN = S.items.filter(function (i) { return i.fav; }).length;
-    html += '<button class="chip fav-chip' + (UI.star ? ' on' : '') + '" data-act="filterStar">★ 즐겨찾기<span class="n">' + favN + '</span></button>';
-    html += cats().slice().sort(function (a, b) { return (c[b.name] || 0) - (c[a.name] || 0); }).map(function (p) {
-      var n = c[p.name] || 0;
-      return '<button class="chip' + (UI.part === p.name ? ' on' : '') + '" data-act="filter" data-part="' + escapeHtml(p.name) + '">' +
-        escapeHtml(p.name) + '<span class="n">' + n + '</span></button>';
-    }).join('');
-    document.getElementById('partChips').innerHTML = html;
+    return '<button class="kchip fav' + (UI.star ? ' on' : '') + '" data-act="filterStar">★ 즐겨찾기<b>' + favN + '</b></button>';
+  }
+  function chipCatHtml(p, c) {
+    return '<button class="kchip' + (UI.part === p.name && !UI.star ? ' on' : '') + '" data-act="filter" data-part="' + escapeHtml(p.name) + '">' +
+      '<i class="dt" style="background:' + p.color + '"></i>' + escapeHtml(p.name) + '<b>' + (c[p.name] || 0) + '</b></button>';
+  }
+  function chipsRowHtml(c) {
+    var h = chipAllHtml() + chipFavHtml();
+    /* 접힌 채로 다른 카테고리를 보고 있으면, 그 카테고리도 줄에 보여 준다 */
+    if (!UI.catOpen && !UI.star && UI.part !== '전체') {
+      var sel = cats().filter(function (p) { return p.name === UI.part; })[0];
+      if (sel) h += chipCatHtml(sel, c);
+    }
+    return h;
+  }
+
+  function renderChips() {
+    var bar = document.getElementById('catBar');
+    if (!bar) return;
+    var c = countByPart();
+    bar.className = 'pkC' + (UI.catOpen ? ' open' : '');
+    bar.innerHTML =
+      '<div class="pkC-row">' +
+        '<div class="pkC-chips">' + chipsRowHtml(c) + '</div>' +
+        '<button class="pkC-more" data-act="catToggle" aria-expanded="' + (UI.catOpen ? 'true' : 'false') + '">' +
+          (UI.catOpen ? '접기' : '전체 보기') + '<span class="cv">' + CHEV_DOWN + '</span></button>' +
+        '<button class="kgear" data-act="catSheet" aria-label="카테고리 관리">' + GEAR_SVG + '</button>' +
+      '</div>' +
+      '<div class="pkC-exp"><div class="pkC-wrap">' +
+        cats().map(function (p) { return chipCatHtml(p, c); }).join('') +
+      '</div></div>';
+  }
+
+  function catToggle() {
+    UI.catOpen = !UI.catOpen;
+    var bar = document.getElementById('catBar');
+    if (!bar) { renderChips(); return; }
+    var c = countByPart();
+    bar.classList.toggle('open', UI.catOpen);
+    var btn = bar.querySelector('.pkC-more');
+    if (btn) {
+      btn.setAttribute('aria-expanded', UI.catOpen ? 'true' : 'false');
+      btn.innerHTML = (UI.catOpen ? '접기' : '전체 보기') + '<span class="cv">' + CHEV_DOWN + '</span>';
+    }
+    var chips = bar.querySelector('.pkC-chips');
+    if (chips) chips.innerHTML = chipsRowHtml(c);
   }
 
   function tagHtml(part) {
@@ -982,20 +1126,55 @@ img{display:block}
       });
   }
 
-  function cardHtml(it, pinned) {
+  function platGlyph(plat, fg) {
+    if (plat === 'Instagram') return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="' + fg + '" stroke-width="1.9"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="' + fg + '" stroke="none"/></svg>';
+    if (plat === 'Threads') return '<span class="plat-ic" style="color:' + fg + ';font-size:26px">@</span>';
+    if (plat === 'TikTok') return '<span class="plat-ic" style="color:' + fg + ';font-size:26px">\u266a</span>';
+    if (plat === 'NAVER') return '<span class="plat-ic" style="color:' + fg + ';font-size:24px;font-weight:900">N</span>';
+    return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="' + fg + '" stroke-width="2" stroke-linecap="round"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.7 6.6"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg>';
+  }
+
+  /* 2열 그리드 카드: 16:9 썸네일 + 우상단 별 + 제목 2줄 + 카테고리 태그·오늘 ✓ */
+  function gridThumbHtml(it) {
+    var id = ytId(it.url);
+    var plat = platformOf(it.url);
+    var star = '<button class="l2-star' + (it.fav ? ' on' : '') + '" data-act="fav" data-id="' + it.id + '" aria-label="즐겨찾기" aria-pressed="' + (it.fav ? 'true' : 'false') + '">' + (it.fav ? '★' : '☆') + '</button>';
+
+    if (id) {
+      return '<div class="l2-th">' +
+        '<img src="' + escapeHtml(it.thumb || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg')) + '" alt="" loading="lazy" ' +
+        'onerror="var t=this.closest(\'.l2-th\');this.style.display=\'none\';">' +
+        star + '</div>';
+    }
+
+    var src = it.thumb || it.metaThumb || '';
+    if (src) {
+      return '<div class="l2-th">' +
+        '<img src="' + escapeHtml(src) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<span class="shade"></span>' + star +
+        '<button class="l2-cam" data-act="thumb" data-id="' + it.id + '" aria-label="썸네일 바꾸기">' + CAM_SVG + '</button>' +
+        '</div>';
+    }
+
+    var fg = plat === 'Instagram' ? '#E1306C' : plat === 'TikTok' ? '#191F28' : plat === 'NAVER' ? '#03A94F' : '#4E5968';
+    var bg = plat === 'Instagram' ? 'linear-gradient(135deg,#FFF0F5 0%,#F7EFFE 100%)'
+      : plat === 'TikTok' ? 'linear-gradient(135deg,#EAFCFC 0%,#FFEFF4 100%)'
+      : plat === 'NAVER' ? 'linear-gradient(135deg,#EBFBF1 0%,#DDF6E7 100%)'
+      : 'linear-gradient(135deg,#F6F7F9 0%,#ECEFF2 100%)';
+    return '<div class="l2-th" style="background:' + bg + '">' +
+      '<span class="ph">' + platGlyph(plat, fg) + '</span>' + star +
+      '<button class="l2-cam" data-act="thumb" data-id="' + it.id + '" aria-label="썸네일 사진 넣기">' + CAM_SVG + '</button>' +
+      '</div>';
+  }
+
+  function gridCardHtml(it) {
     var c = doneTodayCount(it.id);
-    return '<article class="ex' + (pinned ? ' pinned' : '') + '" data-act="open" data-id="' + it.id + '">' +
-      thumbHtml(it, pinned) +
-      '<div class="ex-body">' +
-        '<div class="ex-top">' + tagHtml(it.part) + '<span class="plat">' + escapeHtml(PLAT_KO[platformOf(it.url)] || platformOf(it.url)) + '</span></div>' +
-        '<h3>' + escapeHtml(it.title) + '</h3>' +
-        (it.memo ? '<p class="memo">' + escapeHtml(it.memo) + '</p>' : '') +
-        '<div class="ex-foot">' +
-          '<button class="btn-done' + (c ? ' on' : '') + '" data-act="done" data-id="' + it.id + '">' +
-            (c ? '✓ 오늘 완료' + (c > 1 ? ' ' + c + '회' : '') : '오늘 했어요 ✓') +
-          '</button>' +
-          '<button class="btn-date" data-act="pastLog" data-id="' + it.id + '">📅 날짜 기록</button>' +
-          '<span class="go"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>' +
+    return '<article class="l2-card" data-act="open" data-id="' + it.id + '">' +
+      gridThumbHtml(it) +
+      '<div class="l2-b">' +
+        '<div class="l2-ti">' + escapeHtml(it.title) + '</div>' +
+        '<div class="l2-me">' + tagHtml(it.part) +
+          (c ? '<span class="done">· 오늘 ✓' + (c > 1 ? ' ' + c : '') + '</span>' : '') +
         '</div>' +
       '</div>' +
     '</article>';
@@ -1026,16 +1205,16 @@ img{display:block}
     var html = '';
     if (UI.star) {
       html = '<div class="sec-lbl"><span class="l"><span class="star">★</span> 즐겨찾는 운동</span><span>' + favs.length + '개</span></div>' +
-        favs.map(function (it) { return cardHtml(it, false); }).join('');
+        '<div class="l2-grid">' + favs.map(gridCardHtml).join('') + '</div>';
     } else if (favs.length) {
       html = '<div class="sec-lbl"><span class="l"><span class="star">★</span> 즐겨찾는 운동 · 맨 위 고정</span><span>' + favs.length + '개</span></div>' +
-        favs.map(function (it) { return cardHtml(it, true); }).join('');
+        '<div class="l2-grid">' + favs.map(gridCardHtml).join('') + '</div>';
       if (rest.length) {
         html += '<div class="sec-lbl"><span class="l">나머지 운동</span><span>' + rest.length + '개</span></div>' +
-          rest.map(function (it) { return cardHtml(it, false); }).join('');
+          '<div class="l2-grid">' + rest.map(gridCardHtml).join('') + '</div>';
       }
     } else {
-      html = list.map(function (it) { return cardHtml(it, false); }).join('');
+      html = '<div class="l2-grid">' + list.map(gridCardHtml).join('') + '</div>';
     }
     body.innerHTML = html;
   }
@@ -1758,6 +1937,10 @@ img{display:block}
       (last ? '<span>마지막 ' + last.date.slice(5, 7).replace(/^0/, '') + '월 ' + last.date.slice(8).replace(/^0/, '') + '일</span>' : '<span>아직 기록 없음</span>') +
       '</div>';
 
+    body += '<div class="dt-acts" style="margin-top:12px">' +
+      '<button data-act="pastLog" data-id="' + it.id + '">📅 날짜 기록</button>' +
+      '</div>';
+
     body += '<div class="panel-foot">' +
       '<button class="btn ' + (todayLogs.length ? 'ghost' : 'primary') + '" data-act="doneFromSheet" data-id="' + it.id + '">' +
         (todayLogs.length ? '✓ 오늘 완료 (' + todayLogs.length + '회) · 다시 누르면 취소' : '오늘 했어요 ✓') + '</button>' +
@@ -1927,26 +2110,116 @@ img{display:block}
   function stopPolling() { clearInterval(pollTimer); pollTimer = null; }
 
   /* ---------------- 카테고리 관리 ---------------- */
+  var catEditing = null;      /* 이름을 고치는 중인 카테고리 */
+  var catDraftName = '';
+  var catDraftColor = '';
+  var GRIP_SVG = '<svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><circle cx="4" cy="3.4" r="1.5"/><circle cx="10" cy="3.4" r="1.5"/><circle cx="4" cy="8" r="1.5"/><circle cx="10" cy="8" r="1.5"/><circle cx="4" cy="12.6" r="1.5"/><circle cx="10" cy="12.6" r="1.5"/></svg>';
+  var PEN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 6.5 3 3"/></svg>';
+
+  function swatchesHtml(sel) {
+    return '<div class="swatches">' + CAT_PALETTE.map(function (c) {
+      return '<button data-act="catColor" data-c="' + c + '" class="' + (c === sel ? 'on' : '') + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>';
+    }).join('') + '</div>';
+  }
+
   function catSheetHtml() {
     var c = countByPart();
     var rows = cats().map(function (p) {
-      return '<div class="cat-row">' +
+      if (catEditing === p.name) {
+        return '<div class="cat-row" data-cat="' + escapeHtml(p.name) + '">' +
+          '<div class="ce">' +
+            '<input id="catNameInput" class="ce-input" value="' + escapeHtml(catDraftName) + '" maxlength="12" autocomplete="off" placeholder="카테고리 이름">' +
+            '<div class="ce-tip">운동 ' + (c[p.name] || 0) + '개에 함께 적용돼요</div>' +
+            swatchesHtml(catDraftColor) +
+            '<div class="ce-acts"><button class="save" data-act="catSave">저장</button><button class="cancel" data-act="catCancel">취소</button></div>' +
+            '<button class="ce-del" data-act="catDel" data-cat="' + escapeHtml(p.name) + '">이 카테고리 삭제</button>' +
+          '</div></div>';
+      }
+      return '<div class="cat-row" data-cat="' + escapeHtml(p.name) + '">' +
+        '<span class="handle" aria-label="순서 바꾸기">' + GRIP_SVG + '</span>' +
         '<span class="dot" style="background:' + p.color + '"></span>' +
         '<span class="nm">' + escapeHtml(p.name) + '</span>' +
         '<span class="cnt">' + (c[p.name] || 0) + '개</span>' +
-        (p.base ? '<span class="keep">기본</span>'
-          : '<button class="del" data-act="delCat" data-cat="' + escapeHtml(p.name) + '" aria-label="삭제">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>') +
+        '<button class="pen" data-act="catEdit" data-cat="' + escapeHtml(p.name) + '" aria-label="이름 바꾸기">' + PEN_SVG + '</button>' +
         '</div>';
     }).join('');
-    return '<div class="panel-hd"><div><h2>카테고리</h2><p class="sub">내 운동에 맞는 카테고리를 직접 만들 수 있어요. 기본 카테고리는 지울 수 없어요.</p></div>' +
+    return '<div class="panel-hd"><div><h2>카테고리 관리</h2><p class="sub">이름·순서를 바꾸고, 새 카테고리를 만들 수 있어요.</p></div>' +
       '<button class="icon-x" data-act="closeSheet" aria-label="닫기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-      '<div class="card" style="margin-top:16px;padding:2px 18px">' + rows + '</div>' +
+      '<div class="cat-card">' + rows + '</div>' +
       '<div class="inl-add"><input id="newCatTop" placeholder="새 카테고리 (예: 유산소, 거북목)" maxlength="12" autocomplete="off"><button data-act="addCat">추가</button></div>' +
-      '<p class="hint">여기서 만든 카테고리는 운동을 추가할 때 바로 고를 수 있고, 이 기기에 저장돼요.</p>';
+      '<p class="hint">≡ 를 잡고 위아래로 끌면 순서가 바뀌어요. 카테고리를 지우면 그 안의 운동은 ‘기타’로 옮겨요.</p>';
   }
 
-  function openCatSheet() { openSheet(catSheetHtml()); }
+  function openCatSheet(opts) {
+    openSheet(catSheetHtml());
+    var inp = document.getElementById('catNameInput');
+    if (inp) {
+      inp.addEventListener('input', function () { catDraftName = this.value; });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); saveCatName(); }
+      });
+      if (opts && opts.focusEdit) {
+        inp.focus();
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (err) {}
+      }
+    }
+    var ni = document.getElementById('newCatTop');
+    if (ni) {
+      ni.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCatFromInput('newCatTop'); } });
+    }
+  }
+
+  function catEditStart(name) {
+    catEditing = name;
+    catDraftName = name;
+    catDraftColor = catColor(name);
+    openCatSheet({ focusEdit: true });
+  }
+
+  function catEditCancel() {
+    catEditing = null;
+    openCatSheet();
+  }
+
+  function saveCatName() {
+    var cur = catEditing;
+    if (!cur) return;
+    var inp = document.getElementById('catNameInput');
+    var nm = String((inp ? inp.value : catDraftName) || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (!nm) { toast('이름을 넣어 주세요'); return; }
+    if (nm !== cur && catNames().indexOf(nm) >= 0) { toast('이미 있는 이름이에요'); return; }
+    var col = catDraftColor || catColor(cur);
+    S.cats = cats().map(function (x) { return x.name === cur ? { name: nm, color: col, base: false } : x; });
+    S.items.forEach(function (i) { if (i.part === cur) i.part = nm; });
+    S.logs.forEach(function (l) { if (l.part === cur) l.part = nm; });
+    S.catsManaged = true;
+    if (UI.part === cur) UI.part = nm;
+    catEditing = null;
+    save();
+    renderAll();
+    openCatSheet();
+    toast('‘' + nm + '’(으)로 바꿨어요');
+  }
+
+  function delCatManaged(name) {
+    if (!name) return;
+    if (cats().length <= 1) { toast('카테고리는 하나는 남겨 두세요'); return; }
+    var n = S.items.filter(function (i) { return i.part === name; }).length;
+    confirmSheet('‘' + name + '’ 카테고리를 지울까요?\n이 카테고리의 운동 ' + n + '개는 ‘기타’로 옮겨요.', '지우기', function () {
+      if (n) {
+        S.items.forEach(function (i) { if (i.part === name) i.part = '기타'; });
+        if (catNames().indexOf('기타') < 0) S.cats.push({ name: '기타', color: '#6B7684', base: false });
+      }
+      S.cats = cats().filter(function (x) { return x.name !== name; });
+      S.catsManaged = true;
+      if (UI.part === name) UI.part = '전체';
+      catEditing = null;
+      save();
+      renderAll();
+      openCatSheet();
+      toast('‘' + name + '’ 카테고리를 지웠어요');
+    });
+  }
 
   function addCatByName(raw) {
     var nm = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim().slice(0, 12);
@@ -1954,9 +2227,10 @@ img{display:block}
     if (catNames().indexOf(nm) >= 0) { toast('이미 있는 카테고리예요'); return ''; }
     S.cats = cats().slice();
     S.cats.push({ name: nm, color: CAT_PALETTE[S.cats.length % CAT_PALETTE.length], base: false });
+    S.catsManaged = true;
     save();
     renderChips();
-    if (document.getElementById('newCatTop')) openSheet(catSheetHtml());
+    if (document.getElementById('newCatTop')) openCatSheet();
     toast('‘' + nm + '’ 카테고리를 추가했어요');
     return nm;
   }
@@ -1967,28 +2241,55 @@ img{display:block}
     if (nm && el) el.value = '';
   }
 
-  function delCatByName(name) {
-    if (!name) return;
-    if (catOf(name).base) { toast('기본 카테고리는 지울 수 없어요'); return; }
-    var move = S.items.filter(function (i) { return i.part === name; });
-    var doIt = function () {
-      move.forEach(function (i) { i.part = '기타'; });
-      S.cats = cats().filter(function (x) { return x.name !== name; });
-      if (move.length && S.cats.map(function (x) { return x.name; }).indexOf('기타') < 0) {
-        S.cats.push({ name: '기타', color: '#6B7684', base: false });
+  /* 순서 바꾸기: ≡ 를 잡고 위아래로 끌기 */
+  var dragRow = null;
+  document.addEventListener('pointerdown', function (e) {
+    var h = e.target.closest && e.target.closest('#sheetPanel .handle');
+    if (!h) return;
+    var row = h.closest('.cat-row');
+    if (!row || !row.parentElement) return;
+    dragRow = row;
+    row.classList.add('dragging');
+    try { h.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!dragRow) return;
+    var list = dragRow.parentElement;
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.querySelectorAll('.cat-row'));
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r === dragRow) continue;
+      var b = r.getBoundingClientRect();
+      if (e.clientY > b.top && e.clientY < b.bottom) {
+        var after = e.clientY > b.top + b.height / 2;
+        list.insertBefore(dragRow, after ? r.nextSibling : r);
+        break;
       }
-      if (UI.part === name) UI.part = '전체';
-      save();
-      renderAll();
-      openCatSheet();
-      toast('카테고리를 지웠어요');
-    };
-    if (move.length) {
-      confirmSheet('‘' + name + '’ 카테고리를 지울까요?\n이 카테고리의 운동 ' + move.length + '개는 ‘기타’로 옮겨요.', '지우기', doIt);
-    } else {
-      doIt();
     }
-  }
+    e.preventDefault();
+  });
+  document.addEventListener('pointerup', function () {
+    if (!dragRow) return;
+    var list = dragRow.parentElement;
+    dragRow.classList.remove('dragging');
+    dragRow = null;
+    if (!list) return;
+    var order = Array.prototype.slice.call(list.querySelectorAll('.cat-row')).map(function (r) { return r.getAttribute('data-cat'); });
+    if (!order.length) return;
+    S.cats = cats().slice().sort(function (a, b) {
+      var ia = order.indexOf(a.name), ib = order.indexOf(b.name);
+      if (ia < 0) ia = order.length;
+      if (ib < 0) ib = order.length;
+      return ia - ib;
+    });
+    S.catsManaged = true;
+    save();
+    renderAll();
+    openCatSheet();
+    toast('카테고리 순서를 바꿨어요');
+  });
 
   /* ---------------- 썸네일 사진 ---------------- */
   var thumbTarget = null;
@@ -2709,8 +3010,29 @@ img{display:block}
       case 'addCat':
         addCatFromInput('newCatTop');
         break;
+      case 'catToggle':
+        catToggle();
+        break;
+      case 'catEdit':
+        catEditStart(el.getAttribute('data-cat'));
+        break;
+      case 'catColor':
+        (function () {
+          var inp = document.getElementById('catNameInput');
+          if (inp) catDraftName = inp.value;
+          catDraftColor = el.getAttribute('data-c');
+          openCatSheet({ focusEdit: true });
+        })();
+        break;
+      case 'catSave':
+        saveCatName();
+        break;
+      case 'catCancel':
+        catEditCancel();
+        break;
+      case 'catDel':
       case 'delCat':
-        delCatByName(el.getAttribute('data-cat'));
+        delCatManaged(el.getAttribute('data-cat') || catEditing);
         break;
       case 'catInline':
         renderCatInline();
