@@ -682,6 +682,8 @@ ul{padding:0;list-style:none}
       editing = null;
       confirmFor = null;
       renderAll();
+      // 폰에서 열었을 때 시트 바닥이 화면에 오도록
+      try { stage.scrollIntoView({ block: 'end' }); } catch (err) {}
       return;
     }
     if (act === 'sheet-close') {
@@ -843,7 +845,7 @@ ul{padding:0;list-style:none}
     var s4 = document.getElementById('stage4');
     sheetIn = s4.id;
     renderAll();
-    setTimeout(function () { s4.scrollIntoView({ block: 'start' }); }, 60);
+    setTimeout(function () { s4.scrollIntoView({ block: 'end' }); }, 60);
   }
 })();
 </script>
