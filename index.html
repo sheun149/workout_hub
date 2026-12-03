@@ -497,7 +497,8 @@ img{display:block}
 .pkC.open .pkC-more{background:var(--blue-soft);color:var(--blue-dark);box-shadow:none}
 .pkC.open .pkC-more .cv{transform:rotate(180deg);color:#7EA6EC}
 .pkC-exp{overflow:hidden;max-height:0;opacity:0;transition:max-height .3s cubic-bezier(.22,.8,.28,1),opacity .22s ease}
-.pkC.open .pkC-exp{max-height:320px;opacity:1}
+.pkC.open .pkC-exp{max-height:min(58vh,520px);opacity:1;overflow-y:auto;scrollbar-width:none}
+.pkC.open .pkC-exp::-webkit-scrollbar{display:none}
 .pkC-wrap{display:flex;flex-wrap:wrap;gap:7px;padding-top:9px}
 
 /* ---------- library grid (2열) ---------- */
