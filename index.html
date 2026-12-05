@@ -40,15 +40,29 @@ img{display:block}
 
 /* ---------- header ---------- */
 .hd{padding:22px 0 10px}
-.hd-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hd h1{font-size:23px;font-weight:800;letter-spacing:-0.02em}
-.hd .sub{color:var(--sub);font-size:13.5px;margin-top:5px;font-weight:500}
+.hd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd h1{font-size:23px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hd .sub{color:var(--sub);font-size:13.5px;margin-top:5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .btn-add{
   flex:0 0 auto;background:var(--blue);color:#fff;font-weight:700;font-size:14px;
-  padding:10px 15px;border-radius:14px;letter-spacing:-0.01em;
+  padding:10px 15px;border-radius:14px;letter-spacing:-0.01em;white-space:nowrap;
   box-shadow:0 4px 12px rgba(49,130,246,.24);
 }
 .btn-add:active{transform:scale(.97)}
+.btn-quick{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue-dark);font-weight:800;font-size:13px;
+  padding:10px 11px;border-radius:14px;letter-spacing:-0.02em;
+}
+.btn-quick .bolt{font-size:12px;line-height:1;color:#F59E0B;margin-top:-1px}
+.btn-quick:active{transform:scale(.97)}
+@media (max-width: 374px){
+  .hd-row{gap:8px}
+  .hd-acts{gap:5px}
+  .btn-quick{font-size:12.5px;padding:10px 10px}
+  .btn-add{font-size:13.5px;padding:10px 13px}
+}
 
 /* ---------- search + chips ---------- */
 .search{position:relative;margin-top:16px}
@@ -558,11 +572,41 @@ img{display:block}
 /* ---------- toast ---------- */
 #toast{
   position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(78px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;gap:10px;
   background:rgba(25,31,40,.94);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-0.01em;
   padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:80;
-  max-width:calc(100vw - 48px);text-align:center;
+  max-width:calc(100vw - 32px);text-align:center;
 }
-#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast .u{
+  flex:0 0 auto;font-size:12.5px;font-weight:800;color:#6FB0FF;padding:5px 9px;border-radius:9px;
+  background:rgba(111,176,255,.16);letter-spacing:-0.01em;white-space:nowrap;
+}
+#toast .u:active{background:rgba(111,176,255,.3)}
+
+/* ---------- 2안 : 빠른 기록 시트 ---------- */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.qtile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  padding:12px 13px 11px;border-radius:15px;background:#F7F8FA;text-align:left;
+  border:1.2px solid transparent;transition:background .16s,border-color .16s,transform .1s;
+}
+.qtile:active{transform:scale(.98)}
+.qtile .top{display:flex;align-items:center;gap:6px;max-width:100%}
+.qtile .dt{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.qtile .nm{font-size:13px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qtile .b{font-size:11px;font-weight:800;color:#919BA7;letter-spacing:-0.01em;display:inline-flex;align-items:center;gap:3px}
+.qtile .b .pl{font-size:12px;line-height:1;color:#B0B8C1}
+.qtile.on{background:var(--emerald-soft);border-color:#C6EFDD}
+.qtile.on .nm{color:#00875A}
+.qtile.on .dt{background:var(--emerald) !important}
+.qtile.on .b{color:#00875A}
+.qtile.on .b .pl{color:#00875A}
+.qtile.on .b .n{background:#fff;border-radius:6px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.qtile.just{animation:qpop .32s ease}
+@keyframes qpop{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+.qhint{margin-top:14px;font-size:11.5px;line-height:1.55;color:var(--sub2);font-weight:600;text-align:center}
 </style>
 </head>
 <body>
@@ -575,12 +619,13 @@ img{display:block}
     <div class="wrap">
       <div class="hd">
         <div class="hd-row">
-          <div>
-            <h1>운동 모음</h1>
-            <p class="sub" id="libSub">저장한 운동 0개</p>
+          <h1>운동 모음</h1>
+          <div class="hd-acts">
+            <button class="btn-quick" data-act="openQuick" aria-label="빠른 기록 열기"><span class="bolt">⚡</span>빠른 기록</button>
+            <button class="btn-add" data-act="add">+ 추가하기</button>
           </div>
-          <button class="btn-add" data-act="add">+ 추가하기</button>
         </div>
+        <p class="sub" id="libSub">저장한 운동 0개</p>
         <div class="search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q" type="search" placeholder="운동 이름이나 메모로 검색" autocomplete="off" enterkeyhint="search">
@@ -777,7 +822,7 @@ img{display:block}
 
   /* ---------------- state ---------------- */
   var S = null;
-  var UI = { view: 'library', part: '전체', q: '', month: monthKey(new Date()), day: todayStr(), draft: null, edit: null, star: false, past: null, catOpen: false };
+  var UI = { view: 'library', part: '전체', q: '', month: monthKey(new Date()), day: todayStr(), draft: null, edit: null, star: false, past: null, catOpen: false, quickSheet: false };
 
   /* ---------------- categories ---------------- */
   function normalizeCats(list, items, managed) {
@@ -1475,18 +1520,38 @@ img{display:block}
     else renderSettings();
   }
 
-  /* ---------------- toast ---------------- */
+  /* ---------------- toast (되돌리기 포함) ---------------- */
   var toastTimer = null;
-  function toast(msg) {
+  var toastUndoFn = null;
+  function placeToast() {
     var t = document.getElementById('toast');
-    t.textContent = msg;
+    var root = document.getElementById('sheetRoot');
+    if (root && root.classList.contains('on')) {
+      var panel = document.getElementById('sheetPanel');
+      var top = panel ? panel.getBoundingClientRect().top : 0;
+      var h = window.innerHeight - top;
+      t.style.bottom = (h < window.innerHeight * 0.62 ? h + 10 : 84) + 'px';
+    } else {
+      t.style.bottom = '';
+    }
+  }
+  function toast(msg, undoFn) {
+    var t = document.getElementById('toast');
+    toastUndoFn = undoFn || null;
+    t.innerHTML = '<span class="tx"></span>' + (undoFn ? '<button class="u" data-act="toastUndo">되돌리기</button>' : '');
+    t.querySelector('.tx').textContent = msg;
+    placeToast();
     t.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 1900);
+    toastTimer = setTimeout(function () {
+      t.classList.remove('on');
+      toastUndoFn = null;
+    }, undoFn ? 3800 : 1900);
   }
 
   /* ---------------- sheet ---------------- */
   function openSheet(html) {
+    UI.quickSheet = false;
     var root = document.getElementById('sheetRoot');
     document.getElementById('sheetPanel').innerHTML = '<div class="grab"></div>' + html;
     root.classList.add('on');
@@ -1499,6 +1564,64 @@ img{display:block}
     root.setAttribute('aria-hidden', 'true');
     document.getElementById('sheetPanel').innerHTML = '';
     document.body.style.overflow = '';
+    UI.quickSheet = false;
+  }
+
+  /* ---------------- 2안 : 빠른 기록 (카테고리 한 번=오늘 기록) ---------------- */
+  function quickCount(cat) {
+    var t = todayStr();
+    return S.logs.filter(function (l) { return l.itemId === 'q:' + cat && l.date === t; }).length;
+  }
+  function quickTileHtml(p) {
+    var n = quickCount(p.name);
+    return '<button class="qtile' + (n ? ' on' : '') + '" data-act="quickLog" data-cat="' + escapeHtml(p.name) + '" aria-pressed="' + (n ? 'true' : 'false') + '">' +
+      '<span class="top"><i class="dt" style="background:' + p.color + '"></i><span class="nm">' + escapeHtml(p.name) + '</span></span>' +
+      (n ? '<span class="b"><span class="pl">✓</span>오늘 <span class="n">' + n + '회</span></span>'
+         : '<span class="b"><span class="pl">＋</span>바로 기록</span>') +
+    '</button>';
+  }
+  function quickSheetHtml() {
+    return '<div class="panel-hd"><div><h2>빠른 기록</h2><p class="sub">영상 없이도, 오늘 한 운동을 카테고리로 남겨요</p></div>' +
+      '<button class="icon-x" data-act="closeSheet" aria-label="닫기">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<div class="qgrid">' + cats().map(quickTileHtml).join('') + '</div>' +
+      '<p class="qhint">한 번 누르면 지금 시각으로 바로 기록돼요 · 달력·오늘·부위 비율에 함께 잡혀요</p>';
+  }
+  function openQuick() {
+    openSheet(quickSheetHtml());
+    UI.quickSheet = true;
+  }
+  function refreshQuick() {
+    if (!UI.quickSheet) return;
+    var root = document.getElementById('sheetRoot');
+    if (!root.classList.contains('on')) return;
+    var panel = document.getElementById('sheetPanel');
+    if (!panel || !panel.querySelector('.qgrid')) return;
+    panel.innerHTML = '<div class="grab"></div>' + quickSheetHtml();
+  }
+  function quickLog(cat) {
+    var now = new Date();
+    var log = {
+      id: uid(), itemId: 'q:' + cat, title: cat + ' 운동', part: cat,
+      date: todayStr(), time: hm(now), at: now.toISOString()
+    };
+    S.logs.push(log);
+    save();
+    refreshQuick();
+    var tiles = document.querySelectorAll('#sheetPanel .qtile');
+    for (var i = 0; i < tiles.length; i++) {
+      if (tiles[i].getAttribute('data-cat') === cat) { tiles[i].classList.add('just'); break; }
+    }
+    if (UI.view === 'library') renderLibrary();
+    else if (UI.view === 'today') renderToday();
+    else if (UI.view === 'calendar') renderCalendar();
+    toast(hm(now) + ' · ' + cat + ' 오늘 기록 완료', function () {
+      S.logs = S.logs.filter(function (l) { return l.id !== log.id; });
+      save();
+      refreshQuick();
+      renderAll();
+      toast('방금 기록을 되돌렸어요');
+    });
   }
 
   /* ---------------- actions ---------------- */
@@ -1531,6 +1654,7 @@ img{display:block}
   }
 
   function openAdd() {
+    UI.quickSheet = false;
     var start = (UI.part !== '전체' && catNames().indexOf(UI.part) >= 0) ? UI.part : catNames()[0];
     UI.draft = { url: '', title: '', part: start, memo: '', thumb: '', metaThumb: '', busy: false };
     openSheet(
@@ -3004,6 +3128,21 @@ img{display:block}
         break;
       case 'add':
         openAdd();
+        break;
+      case 'openQuick':
+        openQuick();
+        break;
+      case 'quickLog':
+        quickLog(el.getAttribute('data-cat'));
+        break;
+      case 'toastUndo':
+        (function () {
+          var fn = toastUndoFn;
+          toastUndoFn = null;
+          clearTimeout(toastTimer);
+          document.getElementById('toast').classList.remove('on');
+          if (fn) fn();
+        })();
         break;
       case 'catSheet':
         openCatSheet();
