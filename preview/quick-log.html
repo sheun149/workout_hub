@@ -80,8 +80,7 @@ img{display:block}
 }
 .search input::placeholder{color:var(--sub2)}
 .pkC{margin:14px -16px 2px;padding:0 16px}
-.pkC-row{display:flex;align-items:center;gap:5px}
-.pkC-chips{
+.pkC-row{display:flex;align-items:center;gap:5px}.pkC-chips{
   display:flex;gap:6px;min-width:0;flex:1 1 auto;overflow-x:auto;padding:2px 0;scrollbar-width:none;
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 14px),rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 14px),rgba(0,0,0,0) 100%);
@@ -106,7 +105,13 @@ img{display:block}
   height:34px;padding:0 11px;border-radius:999px;background:#fff;color:#333D4B;
   font-size:12.5px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 1px 2px rgba(15,23,42,.05);
 }
-.pkC-more .cv{color:#9AA3AE;display:flex}
+.pkC-more .cv{color:#9AA3AE;display:flex;transition:transform .22s ease}
+.pkC.open .pkC-more{background:var(--blue-soft);color:var(--blue-dark);box-shadow:none}
+.pkC.open .pkC-more .cv{transform:rotate(180deg);color:#7EA6EC}
+.pkC-exp{overflow:hidden;max-height:0;opacity:0;transition:max-height .3s cubic-bezier(.22,.8,.28,1),opacity .22s ease}
+.pkC.open .pkC-exp{max-height:min(58vh,520px);opacity:1;overflow-y:auto;scrollbar-width:none}
+.pkC.open .pkC-exp::-webkit-scrollbar{display:none}
+.pkC-wrap{display:flex;flex-wrap:wrap;gap:7px;padding-top:10px}
 .kgear{
   flex:0 0 auto;display:flex;align-items:center;justify-content:center;
   height:34px;width:34px;border-radius:999px;background:#E9EDF2;color:#54606E;
@@ -364,6 +369,7 @@ img{display:block}
   var quick = { '유산소': 1 };
   var OPT = 1;
   var FILTER = '전체';
+  var CATOPEN = false;
   var lastAdded = null;
 
   function catOf(name) {
@@ -402,16 +408,21 @@ img{display:block}
     } else {
       h += '<button class="kchip fav" data-act="filter" data-cat="★">★ 즐겨찾기<b>' + ITEMS.filter(function (i) { return i.fav; }).length + '</b></button>';
     }
+    bar.className = 'pkC' + (CATOPEN ? ' open' : '');
     bar.innerHTML =
       '<div class="pkC-row">' +
         '<div class="pkC-chips">' + h + '</div>' +
-        '<button class="pkC-more" data-act="catAll">전체 보기<span class="cv">' +
+        '<button class="pkC-more" data-act="catAll" aria-expanded="' + (CATOPEN ? 'true' : 'false') + '">' +
+          (CATOPEN ? '접기' : '전체 보기') + '<span class="cv">' +
           '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>' +
         '</span></button>' +
         '<button class="kgear" aria-label="카테고리 관리">' +
           '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.87 1.2V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 7.3 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 3 14.7a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 7.3a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>' +
         '</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="pkC-exp"><div class="pkC-wrap">' +
+        CATS.map(function (p) { return chipCat(p); }).join('') +
+      '</div></div>';
   }
 
   /* ---------- 1안 : 오늘 바로 기록 줄 ---------- */
@@ -627,9 +638,11 @@ img{display:block}
     if (act === 'filter') {
       var c = t.getAttribute('data-cat');
       FILTER = (c === FILTER) ? '전체' : c;
+      CATOPEN = false;
       render();
     } else if (act === 'catAll') {
-      showToast('카테고리 전체 펼치기는 그대로예요');
+      CATOPEN = !CATOPEN;
+      render();
     } else if (act === 'quick') {
       var c2 = t.getAttribute('data-cat');
       t.classList.add('just');
