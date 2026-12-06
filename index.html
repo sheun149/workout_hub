@@ -164,9 +164,9 @@ img{display:block}
 .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
 .dow span{text-align:center;font-size:11px;font-weight:700;color:var(--sub2)}
 .dow span:first-child{color:#E8607A}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:stretch}
 .cell{
-  height:68px;border-radius:11px;background:#F4F6F8;border:1px solid transparent;
+  height:auto;min-height:68px;border-radius:11px;background:#F4F6F8;border:1px solid transparent;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   padding:4px 2px 3px;gap:3px;font-size:11px;font-weight:700;color:var(--sub2);
 }
@@ -659,7 +659,7 @@ img{display:block}
         </div>
         <div class="dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
         <div class="grid" id="calGrid"></div>
-        <div class="legend"><span>부위 이름 최대 3개 바로 표시 · 4개 이상은 날짜 옆 +N</span></div>
+        <div class="legend"><span>그날 한 운동 전부 표시 · 많을수록 칸이 그만큼 길어져요</span></div>
       </div>
       <div class="card" id="calDay" style="margin-top:12px"></div>
     </div>
@@ -1357,7 +1357,7 @@ img{display:block}
           : '<p class="hint" style="margin-top:10px">이 달에는 아직 기록이 없어요.</p>') +
       '</div>';
 
-    // 히트맵 — 그날 한 운동의 부위 태그(최대 3개) + 4개 이상은 날짜 옆 +N
+    // 히트맵 — 그날 한 운동을 빠짐없이(개수 제한 없음), 칸은 내용만큼 늘어남
     var cells = [];
     for (var b = 0; b < st.firstDow; b++) cells.push('<div class="cell blank"></div>');
     var todayK = todayStr();
@@ -1366,18 +1366,17 @@ img{display:block}
       var logs = (st.byDate[key] || []).slice().sort(function (a, b2) { return a.time < b2.time ? -1 : 1; });
       var n = logs.length;
       var parts = [];
-      logs.forEach(function (l) { if (l.part && parts.indexOf(l.part) < 0) parts.push(l.part); });
+      logs.forEach(function (l) { if (l.part) parts.push(l.part); });
       var isFuture = key > todayK;
       var cls = 'cell' + (n ? ' has' : '') + (isFuture ? ' future' : '') + (key === UI.day ? ' sel' : '') + (key === todayK ? ' today' : '');
-      var shown = isFuture ? [] : parts.slice(0, 3);
-      var more = isFuture ? 0 : Math.max(0, parts.length - 3);
+      var shown = isFuture ? [] : parts;
       var tags = shown.map(function (p) {
         var col = catColor(p);
         return '<span class="ptag" style="background:' + col + '1f;color:' + col + '">' + escapeHtml(String(p).slice(0, 2)) + '</span>';
       }).join('');
       cells.push('<button class="' + cls + '" data-act="pickDay" data-date="' + key + '"' + (isFuture ? ' disabled' : '') +
         ' aria-label="' + d + '일' + (n ? ' 운동 ' + n + '개' : '') + '">' +
-        '<span class="drow"><span>' + d + '</span>' + (more ? '<span class="pmore">+' + more + '</span>' : '') + '</span>' +
+        '<span class="drow"><span>' + d + '</span></span>' +
         '<span class="tags">' + tags + '</span></button>');
     }
     document.getElementById('calGrid').innerHTML = cells.join('');
