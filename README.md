@@ -1,20 +1,20 @@
 # 💪 운동 허브 — 수현님 전용 운동 아카이브 · 월간 트래커
 
-`downloads/workout-hub-web/index.html` **파일 하나**로 동작하는 운동 아카이브 PWA입니다.
+`index.html` 한 장이 화면·데이터·디자인을 모두 담고, 설치형 PWA용 `manifest.json`·`sw.js` 를 곁들인 운동 아카이브 PWA입니다.
 유튜브·인스타·스레드 링크를 모아 두고, 앱 안에서 바로 보고, 누른 날은 달력에 자동으로 쌓입니다.
-외부 라이브러리·CDN·빌드 없이 HTML 한 파일(약 285KB, 아이콘·매니페스트까지 data URL 로 내장)입니다.
+외부 라이브러리·CDN·빌드 없이 정적 파일만으로 돕니다(`index.html` 약 292KB).
 
-- 파일: `index.html` (이거 하나만 올리면 끝)
-- 아이콘: `icon-512.png` (index.html 안에도 들어 있음)
+- 파일: `index.html` (화면 전부) · `manifest.json` (앱 이름·아이콘·공유 받기 설정) · `sw.js` (오프라인 캐시 + 공유 수신)
+- 아이콘: `icon-512.png` · `icon-192.png` · `apple-touch-icon.png`
 - 디자인: 토스 모던 미니멀 2안 — `#F2F4F6` 바탕, 순백 24px 카드, 블루 `#3182F6` · 에메랄드 `#00C471`, 큼직한 숫자 타이포
 
 ## 1. 쓰는 방법
 
 | 곳 | 방법 |
 | --- | --- |
-| GitHub Pages | 저장소에 `index.html` 커밋 → Settings → Pages → main / root |
+| GitHub Pages | 저장소에 4개 파일(`index.html` `manifest.json` `sw.js` 아이콘) 커밋 → Settings → Pages → main / root |
 | Netlify | app.netlify.com 에 폴더째 드래그&드롭 |
-| Neocities | 대시보드에 `index.html` 업로드 |
+| Neocities | 대시보드에 파일 업로드 |
 
 휴대폰에서 주소를 연 뒤 **홈 화면에 추가**하면 앱처럼(전체 화면) 열립니다.
 
@@ -27,7 +27,8 @@
 
 ### 모음 (아카이브)
 - `+ 추가하기` → **URL + 제목 + 카테고리 + 핵심 동작 메모** 저장
-- **2열 그리드 카드**: 16:9 썸네일 · 우상단 ☆ 즐겨찾기 · 제목 2줄 · 카테고리 태그 · `오늘 ✓` (한 화면에 6~8개)
+- **2열 그리드 카드**: 16:9 썸네일 · 우상단 ☆ 즐겨찾기 · 제목 2줄 · 카테고리 칩 + 바로 옆 **`+ 오늘` 필 버튼** (한 화면에 6~8개)
+  - `+ 오늘` 을 누르면 그 자리에서 **`✓ 완료`**(두 번 했으면 `✓ 2회`)로 바뀌고 달력·오늘 탭에 바로 기록됩니다. 한 번 더 누르면 오늘 기록 취소, 카드는 열리지 않습니다(버튼 탭과 카드 탭 분리)
 - 카테고리 줄: `전체` `★ 즐겨찾기` `전체 보기 ▾` `⚙` — 카테고리가 많아도 한 줄로 접혀 있고, **전체 보기**를 누르면 아래로 전부 펼쳐집니다(고른 뒤에도 펼친 채 유지, 접으면 지금 고른 카테고리가 줄에 남음)
 - **⚙ 카테고리 관리**: 이름 변경(+8색) · `≡` 끌어서 순서 변경 · 새 카테고리 추가 · 삭제(소속 운동은 `기타`로 이동). 정한 순서가 칩 줄에 그대로 반영되고, 기본 카테고리를 지워도 다시 살아나지 않습니다
 - 제목·메모 검색
@@ -51,7 +52,18 @@
 - **Supabase 동기화(선택)**: URL·anon key·방 코드만 넣으면 다른 기기와 기록을 맞춤(15초 폴링)
 - **데모 데이터로 되돌리기** / **전체 기록 지우기**
 
-## 3. Supabase 동기화 (선택)
+## 3. 공유로 바로 담기 (안드로이드 · 아이폰)
+
+`manifest.json` 의 `share_target` 과 `sw.js` 로, 다른 앱에서 **공유 → 운동 허브** 를 누르면
+운동 추가 시트가 링크·제목이 채워진 채로 자동으로 열립니다. 카테고리만 골라 **저장하기** 를 누르면 끝.
+
+- 주소 형태: `https://sheun149.github.io/workout_hub/?url=...&title=...` (`?url=` `?text=` `?share_url=` 모두 인식, 유튜브 주소를 우선 찾고 없으면 첫 링크 사용)
+- 시트를 연 뒤 주소에서 쿼리를 지우므로 새로고침해도 다시 열리지 않습니다.
+- **안드로이드(Chrome)**: 앱 설치 후 유튜브 앱 → 공유 → **운동 허브**
+- **아이폰(Safari)**: 공유 시트에 PWA가 뜨지 않아 **단축어**로 `https://sheun149.github.io/workout_hub/?url=[공유한 URL]` 을 열면 됩니다.
+- 홈 화면에 설치하면 `manifest.json`(standalone·portrait)로 전체 화면 앱처럼 뜨고, `sw.js` 가 화면·아이콘을 캐시해 인터넷이 약할 때도 앱이 뜹니다.
+
+## 4. Supabase 동기화 (선택)
 
 1. [supabase.com](https://supabase.com) 무료 프로젝트 생성
 2. SQL Editor 에서 실행 (방 코드는 원하는 값으로)
@@ -74,14 +86,20 @@ create policy "workout_hub" on public.workouts
 - 15초마다 + 앱을 열 때 최신 내용 확인, `updated_at` 이 더 최신인 쪽을 사용
 - ⚠️ anon key는 페이지 소스에 그대로 담깁니다. 가족만 아는 주소에 두고, 위 SQL처럼 방 코드 하나만 열어 두세요.
 
-## 4. 검증한 것 (실제 Chrome, 390×844)
+## 5. 검증한 것 (실제 Chrome, 390×844)
 
 `tools/verify.py` — Playwright Chromium(Chrome 159 엔진)을 **390×844 · iPhone 흉내(mobile, touch, ko-KR, Asia/Seoul)** 로 띄워
 실제 화면을 조작하며 **59개 항목 전부 통과**했습니다.
 
+배포 뒤에는 라이브 페이지(`https://sheun149.github.io/workout_hub/`)에서 같은 조건(390×844)으로 다시 확인했습니다 (**24개 항목 전부 통과**).
+
 | 검증 | 결과 |
 | --- | --- |
 | 첫 화면 시드 5개 · 썸네일 로드 | 통과 |
+| **카드 칩 옆 `+ 오늘` → `✓ 완료` 전환 · 달력 오늘 칸·그날 목록·오늘 탭 반영 · 다시 누르면 취소** | 통과 |
+| `+ 오늘` 눌러도 카드 상세가 열리지 않음(탭 영역 분리) | 통과 |
+| **manifest.json · sw.js HTTP 200 · JSON 파싱 · 서비스 워커 active** | 통과 |
+| **`?url=https://youtu.be/...&title=테스트` → 운동 추가 시트 자동 오픈 · URL/제목 채움 · 새로고침 재오픈 없음** | 통과 |
 | 부위 필터(상체 → 1개) · 검색(`순환` → 1개) | 통과 |
 | 유튜브 **shorts URL** 추가 → video ID 파싱 | 통과 |
 | 상세 모달 **YouTube iframe**(`embed/hJuO1AUqLUc`) · 원본↔한국어판 전환 | 통과 |
@@ -101,29 +119,27 @@ create policy "workout_hub" on public.workouts
 화면 캡처(`preview/`): `01-library.png` `02-calendar.png` `03-player.png` `04-linkcard.png` `05-today.png` `06-settings.png`
 (+ `-full`, `02-calendar-day.png`, `07-narrow-360.png`)
 
-> 실행: `LD_LIBRARY_PATH=/workspace/.pwlibs/libs python3 tools/verify.py`
-> (이 환경에는 Chrome 실행에 필요한 라이브러리가 없어 `tools/setup_browser_libs.py` 로 Debian 패키지를 풀어 `~/.pwlibs` 에 모았습니다.)
+> 실행: `LD_LIBRARY_PATH=/workspace/.chromelibs python3 verify.py <base_url>`
+> (이 환경에는 Chrome 실행에 필요한 라이브러리가 없어 Debian 패키지를 풀어 `/workspace/.chromelibs` 에 모아 두었습니다.)
 
-## 5. 설계 메모
+## 6. 설계 메모
 
 - **자동재생 대신 "한 번 누르면 재생"**: `autoplay=1` 은 iOS 사파리가 막고(소리 있는 자동재생 차단), 유튜브가 자동화 브라우저로 판단하면
   "봇이 아님을 확인하세요" 화면을 띄웁니다. 그래서 모달에는 플레이어를 바로 띄우고 한 번 탭에 재생되도록 했습니다.
   `autoplay=1` 로 되돌리려면 `openDetail` 의 iframe 주소에 파라미터만 붙이면 됩니다.
 - **인스타·스레드**: 플랫폼이 iframe 삽입을 막기 때문에 깨진 플레이어 대신 링크 카드로 정리했습니다.
-- **오프라인**: 파일 하나라 한 번 열면 앱은 뜨지만, 완전 오프라인 캐시는 서비스 워커가 필요합니다(단일 파일 배포라 미포함).
-  유튜브 재생·썸네일은 어차피 인터넷이 필요합니다.
+- **오프라인**: `sw.js` 가 화면 이동은 네트워크 우선(공유 쿼리를 그대로 앱에 전달), 아이콘·매니페스트는 캐시 우선으로 잡아 둡니다. 완전히 오프라인이면 마지막으로 받은 `index.html` 로 앱이 뜹니다.
+   유튜브 재생·썸네일은 어차피 인터넷이 필요합니다.
+- **공유 받기**: 안드로이드 크롬만 `share_target` 을 그대로 지원합니다. 아이폰은 공유 시트에 웹앱이 뜨지 않아서, 같은 `?url=` 주소를 여는 단축어로 우회했습니다(서버·빌드 없이 되는 가장 간단한 방법).
 
-## 6. 파일
+## 7. 파일
 
 ```
-downloads/workout-hub-web/
-├── index.html          ← 올릴 파일 (아이콘·매니페스트 내장)
-├── icon-512.png        ← 앱 아이콘 원본
+workout_hub/
+├── index.html          ← 화면 전부 (아이콘은 URL 로 불러옴)
+├── manifest.json       ← 설치형 PWA 설정 + share_target
+├── sw.js               ← 오프라인 캐시 + 공유 수신 처리
+├── icon-512.png · icon-192.png · apple-touch-icon.png
 ├── preview/            ← 390×844 화면 캡처
-└── tools/
-    ├── verify.py           ← Chrome 실제 조작 검증 + 캡처 (54항목)
-    ├── verify-report.json  ← 검증 결과 원본
-    ├── make_icon.py        ← 아이콘 생성
-    ├── embed_assets.py     ← 아이콘·manifest data URL 주입
-    └── setup_browser_libs.py ← 이 환경의 Chrome 실행 라이브러리 준비
+└── timer/              ← 타이머 실험 화면
 ```
