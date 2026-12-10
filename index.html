@@ -623,6 +623,57 @@ img{display:block}
 .qtile.just{animation:qpop .32s ease}
 @keyframes qpop{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
 .qhint{margin-top:14px;font-size:11.5px;line-height:1.55;color:var(--sub2);font-weight:600;text-align:center}
+
+/* ---------- 첫 화면 메모·다짐 바 ---------- */
+.memo{margin-top:12px}
+.memo-card{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  background:#fff;border-radius:16px;box-shadow:var(--shadow);
+  padding:11px 13px;border:1px solid transparent;
+  transition:box-shadow .18s,transform .1s;
+}
+.memo-card:active{transform:scale(.995)}
+.memo-body{flex:1 1 auto;min-width:0}
+.memo-row{display:flex;align-items:center;gap:7px;min-width:0}
+.memo-row + .memo-row{margin-top:4px}
+.memo-dot{width:4.5px;height:4.5px;border-radius:50%;background:#C6CDD6;flex:0 0 auto}
+.memo-row:first-child .memo-dot{background:var(--blue)}
+.memo-t{
+  font-size:13px;font-weight:700;color:#333D4B;letter-spacing:-0.02em;line-height:1.42;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.memo-empty{
+  display:block;font-size:13px;font-weight:700;color:#6B7684;letter-spacing:-0.02em;
+  line-height:1.34;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.memo-ex{
+  display:block;margin-top:2px;font-size:11px;font-weight:600;color:#B3BCC6;
+  letter-spacing:-0.02em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.memo-side{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.memo-plus{
+  height:19px;padding:0 6px;border-radius:7px;background:var(--blue-soft);color:var(--blue-dark);
+  font-size:10.5px;font-weight:800;letter-spacing:-0.02em;display:inline-flex;align-items:center;
+  font-variant-numeric:tabular-nums;
+}
+.memo-pen{color:#BCC4CD;display:flex}
+.memo-card.editing{display:block;padding:11px 12px}
+.memo-ta{
+  width:100%;min-height:84px;border:0;background:#F5F7F9;border-radius:12px;
+  padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.58;color:var(--ink);
+  letter-spacing:-0.01em;resize:none;outline:none;display:block;
+}
+.memo-ta::placeholder{color:#AFB8C2;font-weight:600}
+.memo-ta:focus{background:#F1F4F8;box-shadow:inset 0 0 0 1.6px #C9DCFB}
+.memo-foot{display:flex;align-items:center;gap:6px;margin-top:9px}
+.memo-hint{
+  flex:1 1 auto;min-width:0;font-size:10.6px;line-height:1.4;color:#9AA3AE;
+  font-weight:700;letter-spacing:-0.03em;
+}
+.memo-btn{flex:0 0 auto;height:34px;padding:0 13px;border-radius:11px;font-size:12.5px;font-weight:800;letter-spacing:-0.01em}
+.memo-btn.cancel{background:#F2F4F7;color:#6B7684}
+.memo-btn.save{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(49,130,246,.24)}
+.memo-btn.save:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -642,6 +693,7 @@ img{display:block}
           </div>
         </div>
         <p class="sub" id="libSub">저장한 운동 0개</p>
+        <div class="memo" id="memoHost"></div>
         <div class="search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q" type="search" placeholder="운동 이름이나 메모로 검색" autocomplete="off" enterkeyhint="search">
@@ -1005,6 +1057,7 @@ img{display:block}
         { name: '거북목', color: '#0EA5A3', base: false }
       ], items),
       settings: { sbUrl: '', sbKey: '', sbRoom: '', sync: false },
+      memo: [],
       updatedAt: new Date().toISOString()
     };
   }
@@ -1018,6 +1071,7 @@ img{display:block}
         if (p && Array.isArray(p.items) && Array.isArray(p.logs)) {
           S = {
             v: 1, items: p.items, logs: p.logs,
+            memo: normMemo(p.memo),
             cats: normalizeCats(p.cats, p.items, !!p.catsManaged),
             catsManaged: !!p.catsManaged,
             settings: p.settings || { sbUrl: '', sbKey: '', sbRoom: '', sync: false },
@@ -1249,6 +1303,7 @@ img{display:block}
     renderChips();
     var list = libraryItems();
     document.getElementById('libSub').textContent = '저장한 운동 ' + S.items.length + '개 · 기록 ' + S.logs.length + '건';
+    if (typeof MEMO !== 'undefined' && MEMO && MEMO.sync) MEMO.sync();
     var body = document.getElementById('libBody');
     if (!list.length) {
       var searching = !!UI.q;
@@ -2115,7 +2170,7 @@ img{display:block}
 
   /* ---------------- backup ---------------- */
   function doExport() {
-    var data = { app: 'workout-hub', v: 1, exportedAt: new Date().toISOString(), items: S.items, logs: S.logs };
+    var data = { app: 'workout-hub', v: 1, exportedAt: new Date().toISOString(), items: S.items, logs: S.logs, memo: S.memo || [] };
     var text = JSON.stringify(data, null, 2);
     try {
       var blob = new Blob([text], { type: 'application/json' });
@@ -2140,6 +2195,7 @@ img{display:block}
     if (!p || !Array.isArray(p.items) || !Array.isArray(p.logs)) { toast('운동 허브 백업 파일이 아니에요'); return; }
     S.items = p.items;
     S.logs = p.logs;
+    if (Array.isArray(p.memo)) S.memo = normMemo(p.memo);
     save();
     closeSheet();
     renderAll();
@@ -2173,7 +2229,7 @@ img{display:block}
     return fetch(sbBase() + '/rest/v1/workouts', {
       method: 'POST',
       headers: Object.assign(sbHeaders(), { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-      body: JSON.stringify([{ id: settings.sbRoom, data: { items: S.items, logs: S.logs }, updated_at: S.updatedAt }])
+      body: JSON.stringify([{ id: settings.sbRoom, data: { items: S.items, logs: S.logs, memo: S.memo || [] }, updated_at: S.updatedAt }])
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       settings.lastSync = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
@@ -2204,6 +2260,7 @@ img{display:block}
         if (row.data && Array.isArray(row.data.items) && Array.isArray(row.data.logs)) {
           S.items = row.data.items;
           S.logs = row.data.logs;
+          if (Array.isArray(row.data.memo)) S.memo = normMemo(row.data.memo);
           S.updatedAt = remoteAt || new Date().toISOString();
           try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
           renderAll();
@@ -3461,12 +3518,119 @@ img{display:block}
     navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 
+  /* ---------------- 첫 화면 메모·다짐 바 ---------------- */
+  var MEMO_MAX = 8;
+  var MEMO_PEN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 19.5H21"/><path d="M16.6 4.4a2.05 2.05 0 0 1 2.9 2.9L8.2 18.6l-3.9.9.9-3.9Z"/></svg>';
+
+  /* 한 줄 = 다짐 하나. S.memo 에 담겨 백업·동기화와 함께 움직인다. */
+  function normMemo(list) {
+    return (Array.isArray(list) ? list : [])
+      .map(function (s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { return !!s; })
+      .slice(0, MEMO_MAX);
+  }
+
+  var MEMO = (function () {
+    var editing = false;
+
+    function items() { return (S && Array.isArray(S.memo)) ? S.memo : []; }
+
+    function editHtml() {
+      return '<div class="memo-card editing">' +
+          '<textarea class="memo-ta" id="memoTa" rows="3" placeholder="예: 전방경사 교정 위주로 하기 / 매일 아침 전신 순환 운동">' + escapeHtml(items().join('\n')) + '</textarea>' +
+          '<div class="memo-foot"><span class="memo-hint">한 줄에 하나씩 · 최대 8줄</span>' +
+            '<button class="memo-btn cancel" data-memo="cancel">취소</button>' +
+            '<button class="memo-btn save" data-memo="save">저장</button></div></div>';
+    }
+
+    function viewHtml() {
+      var list = items();
+      if (!list.length) {
+        return '<button class="memo-card" data-memo="open" aria-label="운동 메모·다짐 쓰기">' +
+          '<span class="memo-body">' +
+            '<span class="memo-empty">탭해서 운동 메모·다짐 쓰기</span>' +
+            '<span class="memo-ex">예: 전방경사 교정, 매일 아침 순환운동</span>' +
+          '</span>' +
+          '<span class="memo-side"><span class="memo-pen">' + MEMO_PEN_SVG + '</span></span></button>';
+      }
+      var rows = list.slice(0, 2).map(function (t) {
+        return '<span class="memo-row"><i class="memo-dot"></i><span class="memo-t">' + escapeHtml(t) + '</span></span>';
+      }).join('');
+      return '<button class="memo-card" data-memo="open" aria-label="운동 메모·다짐 편집">' +
+        '<span class="memo-body">' + rows + '</span>' +
+        '<span class="memo-side">' +
+          (list.length > 2 ? '<span class="memo-plus">+' + (list.length - 2) + '</span>' : '') +
+          '<span class="memo-pen">' + MEMO_PEN_SVG + '</span>' +
+        '</span></button>';
+    }
+
+    function render() {
+      var host = document.getElementById('memoHost');
+      if (!host) return;
+      host.innerHTML = editing ? editHtml() : viewHtml();
+    }
+
+    function focusTa() {
+      var t = document.getElementById('memoTa');
+      if (!t) return;
+      try { t.focus(); var n = t.value.length; t.setSelectionRange(n, n); } catch (e) {}
+    }
+
+    function openEditor() {
+      editing = true;
+      render();
+      focusTa();
+    }
+
+    function saveDraft() {
+      var t = document.getElementById('memoTa');
+      var raw = t ? t.value : '';
+      var given = String(raw).split('\n').filter(function (s) { return !!s.trim(); }).length;
+      S.memo = normMemo(String(raw).split('\n'));
+      save();
+      editing = false;
+      render();
+      if (given > MEMO_MAX) toast('다짐은 최대 ' + MEMO_MAX + '줄까지 담겨요');
+      else toast(S.memo.length ? '운동 메모·다짐을 저장했어요' : '메모를 비웠어요');
+    }
+
+    function close() { editing = false; render(); }
+
+    /* 데이터가 바뀌었을 때(가져오기·동기화) 다시 그린다. 편집 중인 초안은 건드리지 않는다. */
+    function sync() { if (!editing) render(); }
+
+    function onClick(e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-memo]') : null;
+      if (!el) return;
+      var act = el.getAttribute('data-memo');
+      if (act === 'open') { e.preventDefault(); openEditor(); return; }
+      if (act === 'cancel') { e.preventDefault(); close(); return; }
+      if (act === 'save') { e.preventDefault(); saveDraft(); return; }
+    }
+
+    function onKey(e) {
+      if (!editing) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveDraft(); }
+    }
+
+    function init() {
+      if (!Array.isArray(S.memo)) S.memo = [];
+      render();
+      document.addEventListener('click', onClick);
+      document.addEventListener('keydown', onKey);
+    }
+
+    return { init: init, render: render, close: close, sync: sync };
+  })();
+
   /* ---------------- boot ---------------- */
   load();
   loadTimerSettings();
   if (settings.sync) startPolling();
   renderChips();
   renderLibrary();
+  MEMO.init();
   registerSW();
   handleShared();
 })();
