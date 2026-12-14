@@ -1,7 +1,7 @@
 /* 운동 허브 · 오프라인 캐시 + 공유 수신(GET) 처리
    - 설치형 PWA 요건(매니페스트 + fetch 핸들러 있는 서비스워커) 충족
    - 공유 수신은 network-first 로 최신 index.html 을 받아 쿼리(?url=...)를 그대로 앱에 전달 */
-const VERSION = 'workout-hub-v2-cat';
+const VERSION = 'workout-hub-v2-cat2';
 const CORE = [
   './',
   './index.html',

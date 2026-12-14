@@ -561,6 +561,7 @@ img{display:block}
 
 /* ---------- library: 카테고리별 흰 카드 + 가로 리스트 (2안) ---------- */
 .cg{margin-top:12px;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:2px 12px 8px}
+.cg-fav{margin-top:8px}
 .cg-h{display:flex;align-items:center;gap:7px;padding:13px 2px 9px}
 .cg-h .d{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 .cg-h b{font-size:14.5px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1345,7 +1346,12 @@ img{display:block}
       }
       g.items.push(it);
     });
-    return out.filter(function (g) { return g.items.length > 0; });
+    /* 카테고리 안에서도 즐겨찾기한 영상이 맨 위 — 그 안에서는 기존(최신순) 순서 유지 */
+    return out.filter(function (g) { return g.items.length > 0; }).map(function (g) {
+      g.items = g.items.filter(function (it) { return it.fav; })
+        .concat(g.items.filter(function (it) { return !it.fav; }));
+      return g;
+    });
   }
 
   /* 리스트 행 썸네일 94×53 + 우상단 ☆ */
@@ -1414,20 +1420,24 @@ img{display:block}
       return;
     }
     var favs = list.filter(function (it) { return it.fav; });
-    var rest = list.filter(function (it) { return !it.fav; });
     var html = '';
+    function favCardHtml() {
+      return '<section class="cg cg-fav">' +
+        favs.map(function (it, i) { return cgRowHtml(it, i === 0); }).join('') +
+      '</section>';
+    }
     if (UI.star) {
-      /* ★ 즐겨찾기 모아보기 — 2열 그리드 그대로 */
+      /* ★ 즐겨찾기 모아보기 — 아래 카테고리 카드와 같은 흰 카드 + 가로 리스트 */
       html = '<div class="sec-lbl"><span class="l"><span class="star">★</span> 즐겨찾는 운동</span><span>' + favs.length + '개</span></div>' +
-        '<div class="l2-grid">' + favs.map(gridCardHtml).join('') + '</div>';
+        favCardHtml();
     } else {
-      /* 즐겨찾기는 맨 위 2열 그리드로 고정 */
+      /* 즐겨찾기는 맨 위 흰 카드로 고정 (아래 카테고리에도 그대로 남는다) */
       if (favs.length) {
         html += '<div class="sec-lbl"><span class="l"><span class="star">★</span> 즐겨찾는 운동 · 맨 위 고정</span><span>' + favs.length + '개</span></div>' +
-          '<div class="l2-grid">' + favs.map(gridCardHtml).join('') + '</div>';
+          favCardHtml();
       }
-      /* 그 아래는 카테고리별 흰 카드 + 가로 리스트 */
-      var groups = catGroups(rest);
+      /* 그 아래는 카테고리별 흰 카드 + 가로 리스트 — 즐겨찾기한 영상도 빼지 않고 카테고리 안 맨 위에 */
+      var groups = catGroups(list);
       html += groups.map(function (g) {
         return '<section class="cg">' +
           '<div class="cg-h"><span class="d" style="background:' + g.color + '"></span>' +
